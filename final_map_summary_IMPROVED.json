@@ -1,0 +1,29 @@
+{
+  "generated": "2026-04-08T16:39:25.707106",
+  "battery_projects": {
+    "total": 278,
+    "with_valid_coordinates": 278,
+    "coverage_percentage": 100.0,
+    "state_distribution": {
+      "SA": 41,
+      "VIC": 54,
+      "WA": 51,
+      "NSW": 76,
+      "ACT": 4,
+      "NT": 11,
+      "QLD": 37,
+      "TAS": 4
+    }
+  },
+  "terminal_stations": {
+    "total": 46,
+    "with_coordinates": 46
+  },
+  "map_features": {
+    "battery_marker_size": "5px radius (small circles)",
+    "terminal_marker": "red triangle with lightning bolt (30px)",
+    "clustering": "enabled for battery projects",
+    "layer_control": "enabled",
+    "improvements": "Terminal stations are larger and more visible than battery markers"
+  }
+}

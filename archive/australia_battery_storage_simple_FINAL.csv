@@ -1,0 +1,279 @@
+title,status,size_mw,size_mwh,year_operational,technology,owner,categories
+Hornsdale,Operating,150.0,194.0,2017,Tesla,Neoen,1
+Dalrymple North,Operating,30.0,8.0,2018,Samsung,ElectraNet,1
+Lake Bonney ,Operating,25.0,52.0,2019,Tesla,Infigen,1
+Gannawarra,Operating,25.0,50.0,2019,Tesla,Edify,1
+Ballarat,Operating,30.0,30.0,2019,Fluence,Ausnet,1
+Mt Newman,Operating,30.0,11.4,2018,Kokam,Alinta,1
+Lincoln Gap,Operating,10.0,10.0,2021,Fluence,Nexif,1
+Wandoan South,Operating,100.0,150.0,2021,Doosan ,Vena Energy,1
+Victoria Big Battery,Operating,300.0,450.0,2021,Tesla Megapack,Neoen,1
+Bulgana,Operating,20.0,34.0,2021,Tesla,Neoen,1
+Wallgrove,Operating,50.0,75.0,2021,Tesla Megapack,Transgrid,1
+New England,Construction,50.0,60.0,2022,Energy Vault,UPC/AC,3
+Playford Utility Battery,Announced,100.0,100.0,2022,,GFG,2
+Torrens Island,Operating,250.0,250.0,2023,N/A,AGL,1
+Capital Battery,Operating,50.0,100.0,2023,Doosan,Neoen,1
+Queanbeyan,Operating,10.0,20.0,2022,Ingeteam,GPG,1
+Darwin,Construction,35.0,18.0,2022,Hitachi Energy,Tender,3
+Sapphire,Announced,30.0,30.0,2022,,CWP,2
+Loy Yang,Announced,200.0,800.0,,,AGL,2
+Wooreen,Construction,350.0,1400.0,2026,,EnergyAustralia,3
+Sunraysia,Announced,50.0,100.0,2023,,Maoneng,2
+NSW diverse,Announced,150.0,300.0,2023,,Maoneng,2
+Liddell,Construction,150.0,150.0,2025,,AGL,3
+Eraring,Operating,700.0,2800.0,2022,Wartsila,Origin,1
+Wagerup,Construction,100.0,,2025,Shanghai Electric,Alinta,3
+Kwinana,Operating,100.0,200.0,2022,CATL,Synergy,1
+Kurri Kurri,Announced,1200.0,,,,CEP Energy,2
+Sun Cable,Announced,,,,,Sun Cable,2
+Broken Hill,Operating,50.0,,2024,Fluence,AGL,1
+Western Downs,Operating,1000.0,,2025,Tesla,Neoen,1
+Wallerawang 9,Proposed,500.0,,2024,Lithium ion,Neoen,4
+Crystal Brook,Proposed,130.0,400.0,2023,,Neoen,4
+Goyder South,Proposed,800.0,1800.0,,,Neoen,4
+Mortlake,Construction,300.0,,2026,Fluence,Origin Energy,3
+Yoorndoo Ilga ,Proposed,250.0,500.0,,,AMP Energy,4
+Robertstown,Proposed,250.0,,,,AMP Energy,4
+Riverina,Operating,125.0,260.0,2023,N/A,Edify,1
+Steel River,Proposed,28.0,56.0,,N/A,Edify,4
+Chichester,Operating,42.0,13.0,2023,N/A,Fortescue Metals,11
+Darlington Point,Operating,336.0,,2021,N/A,Edify,11
+Tamworth ,Proposed,19.0,19.0,,N/A?,Tamworth Solar ,4
+Banana Range,Proposed,50.0,50.0,,N/A,EDF Renewables,4
+Frasers,Proposed,20.0,40.0,,N/A,South Energy,4
+Wattle Point,Operating,86.0,,2018,Samsung,ElectraNet,11
+Kaban,Operating,100.0,,2023,Vestas,Neoen,11
+ACT hydrogen refuelling station,Operating,50.0,100.0,2023,Nel electrolyser,Neoen,11
+Christmas Creek Renewable Hydrogen Mobility,Announced,42.0,13.0,2023,N/A,Fortescue Metals,14
+Tarong,Construction,300.0,600.0,2025,N/A,Stanwell Corp,3
+Bouldercombe,Operating,50.0,100.0,,Tesla Megapack.,Genex,1
+Great Western,Construction,330.0,3500.0,,N/A,Neoen,3
+Merredin,Operating,100.0,,2020,Risen,Sun Energy,11
+Numurkah,Operating,112.0,,2019,N/A,Neoen,11
+Kiamal,Operating,200.0,,2020,Single axis tracking,Total Eren,11
+Beryl,Operating,87.0,,2019,N/A,New Energy Solar,11
+Kennedy,Operating,15.0,,2022,N/A,Windlab,11
+Kidston,Operating,50.0,,2020,N/A,Genex,11
+Katherine,Operating,25.0,,2024,N/A,ENI,11
+Snowtown,Operating,101.0,,2008,Suzlon,Tilt,11
+Wambo,Proposed,50.0,200.0,,N/A,Renewable Energy Partners and Cubico.,4
+Ulinda Park,Operating,350.0,78.0,,Powiń,Akaysha Energy,1
+Oven Mountain,Proposed,600.0,,,,OMPS and Alinta,12
+Muja ,Proposed,,,,,Seven,12
+Big-T,Announced,400.0,,2024,,BE Power,14
+Lake Cethana,Proposed,750.0,,2031,,Hydro Tasmania,12
+Gudai Darri,Operating,34.0,,2021,N/A,Rio Tinto,11
+Ord River,Proposed,250.0,,2023,Pumped h ydro,Pacific Hydro,12
+Buronga,Proposed,250.0,,2026,Flow Battery,Energy Estate,4
+Hume,Proposed,20.0,40.0,,,Meridian Energy,4
+Latrobe Valley,Operating,200.0,800.0,,Fluence,Tilt,1
+Agnew Gold Mine,Operating,18.0,,2020,Goldwind,EDL,11
+Tom Price,Construction,45.0,12.0,2022,n/a,Rio Tinto,3
+Gould Creek,Proposed,225.0,450.0,2023,n/a,Maoneng,4
+Port Hedland,Operating,35.0,36.7,2024,UGL,Alinta,1
+Mornington,Announced,240.0,580.0,2029,n/a,Verdant,2
+Childers,Proposed,25.0,50.0,2022,n/a,Elliott Green Power,4
+Armidale,Proposed,150.0,300.0,2022,n/a,Maoneng,4
+Lismore,Proposed,100.0,200.0,2026,n/a,Maoneng,4
+Melbourne Renewable Energy Hub,Operating,600.0,1600.0,2025,Tesla,"Equis Development, SEC.",1
+Deer Park ,Announced,275.0,100.0,2027,n/a,Akaysha Energy,2
+Hazelwood,Operating,150.0,150.0,2023,Fluence,Engie and Eku Energy.,1
+Blyth,Operating,237.5,477.0,2025,"CATL, Power Electronics",Neoen,1
+Uaroo Renewable Energy Hub,Proposed,100.0,100.0,2030,n/a,Fortescue Future Industries,4
+Kogan Renewable Hydrogen Project,Unknown,,,2022,Renewable hydrogen electrolyser and fuel cell,CS Energy,
+Waratah Super Battery,Operating,850.0,1680.0,2025,Powin,Akaysha Energy,1
+Chinchilla,Operating,100.0,200.0,2024,Tesla Megapack,CS Energy,1
+Collie Battery,Proposed,800.0,800.0,2024,N/A,Sunshot Energy,4
+Golden Plains,Construction,150.0,600.0,2027,Tesla,"TAG Energy, West wind",3
+Merriwa Energy Hub,Unknown,400.0,1600.0,2025,N/A,Maoneng,
+Greenbank,Operating,200.0,400.0,2024,N/A,CS Energy,1
+Tailem Bend hybrid,Operating,41.5,41.5,2024,Doosan,Vena Energy,1
+Tailem Bend 2,Operating,87.0,,2024,N/A,Vena Energy,11
+Bulli Creek,Announced,400.0,1600.0,2025,N/A,Genex Power,2
+Orana,Construction,415.0,1660.0,2025,N/A,BlackRock/Akaysha Energy,3
+Palmerston,Proposed,100.0,200.0,,N/A,BlackRock/Akaysha Energy,4
+Dugald River,Operating,88.0,,2023,N/A,APA,11
+Gruyere Micro Grid,Operating,13.2,,2022,N/A,APA,11
+Latitude solar battery,Operating,5.0,11.0,2017,Tesla,Byron Bay Solar Farm Holdings,1
+Solomon,Operating,16.0,5.0,2024,N/A,Fortescue Metals,1
+Iron Bridge,Operating,26.0,8.0,2023,N/A,Fortescue,1
+Cunderdin,Operating,55.0,220.0,2024,Sungrow,Naturgy,1
+Koorangie Energy Storage System,Operating,185.0,370.0,2025,Tesla Megapack,Sostoneo,1
+Terang,Construction,100.0,200.0,2025,Lithium-ion,FRV,3
+Swanbank,Construction,250.0,500.0,2024,Lithium-ion,CleanCo,3
+Stanwell,Construction,300.0,1200.0,2027,Tesla Megapack,Stanwell,3
+Mount Piper Big Battery,Announced,500.0,2000.0,2028,Not specified,EnergyAustralia,2
+Bulabul Battery Energy Storage System,Construction,400.0,1000.0,2027,Fluence,Ampyr Energy JV,3
+Uungula,Announced,150.0,300.0,2026,Not specified,Squadron Energy,2
+Mount Fox,Announced,300.0,600.0,2025,Not specified,TagEnergy,2
+Gnarwarre,Announced,250.0,500.0,2025,Not specified,FRV,2
+Yabulu,Proposed,200.0,400.0,2024,Not specified,Ace Energy,4
+Rangebank,Operating,200.0,400.0,2024,Fluence,"Shell, Eku Energy.",1
+Williamsdale,Construction,250.0,500.0,2026,Tesla,Eku Energy.,3
+Tungkillo,Proposed,270.0,1480.0,2025,N/A,RES,4
+Dinawan,Construction,300.0,1200.0,2029,N/A,Spark Renewables,3
+Mallee,Proposed,350.0,700.0,2026,N/A,Spark Renewables,4
+Wattle Creek,Proposed,800.0,1600.0,2027,N/A,Spark Renewables,4
+Mates Gully,Proposed,150.0,300.0,2027,N/A,Spark Renewables,4
+Limondale,Announced,50.0,400.0,2025,N/A,RWE,2
+Muchea ,Construction,150.0,615.0,2027,Unspecified,Neoen,3
+Fulham,Construction,80.0,100.0,2025,SMA,Octopus,3
+Derby Battery,Construction,100.0,100.0,2024,N/A,Sungrow,3
+SEC Renewable Energy Hub,Construction,100.0,200.0,2027,Energy Vault.,SEC.,3
+Tomago,Construction,500.0,2000.0,2027,Fluence,AGL,3
+Elaine,Construction,315.0,1244.0,,Tesla,Akaysha Energy,3
+Blind Creek,Construction,243.0,486.0,2027,"Wartsila, SMA","Octopus Australia, CEFC",3
+Brinkworth,Proposed,300.0,1200.0,,,Akaysha Energy,4
+Mobilong,Proposed,200.0,800.0,,,Akaysha Energy,4
+Brendale,Operating,205.0,410.0,2025,Tesla Megapack,Akaysha Energy,1
+Marulan,Announced,150.0,600.0,,,Terrain Solar,2
+Templers,Operating,138.0,330.0,2025,Sungrow,Zen Energy,1
+Collie BESS,Operating,500.0,2000.0,2025,CATL,Synergy,1
+Blackstone,Announced,500.0,1000.0,2025,Lithium-ion,Octopus,2
+Smithfield,Operating,65.0,130.0,2025,,Iberdrola,1
+Summerfield,Construction,240.0,480.0,2027,Canadian Solar,CIP,3
+Mugga Lane,Construction,12.0,24.0,2024,Tesla Megapack,LGI,3
+Bennetts Creek,Construction,100.0,223.0,2027,Wartsila.,Flow Power,3
+Yanco Delta,Proposed,400.0,800.0,2027,N/A,Origin Energy,4
+Koolunga,Announced,200.0,800.0,2028,N/A,Equis,2
+Calala,Construction,250.0,500.0,2027,Tesla,Equis Developments,3
+Lower Wonga,Announced,200.0,800.0,2027,N/A,Equis Developments,2
+Myrtle Creek ,Construction,275.0,2200.0,2026,LFP,Ark Energy,3
+Goulburn River,Construction,49.0,392.0,2026,,Lightsource Development,3
+Wurdong,Announced,400.0,1600.0,,,Akaysha Energy,2
+Hallett,Construction,50.0,245.0,2027,NHOA,EnergyAustralia,3
+Kwinana 2,Operating,200.0,900.0,2025,CATL,Synergy,1
+Bellevue Gold,Operating,15.0,33.0,2025,,Bellevue Gold,1
+Supernode,Construction,250.0,500.0,2025,Tesla Megapack,Quinbrook,3
+West Wyalong,Announced,50.0,90.0,2026,N/A,Lightsource bp.,2
+Merredin BESS,Construction,,,,,,3
+Punchs Creek,Construction,400.0,600.0,2028,N/A,EDPR,3
+Dedarang,Proposed,200.0,400.0,2027,N/A,Mint Renewables,4
+Bendemeer,Announced,,,2028,N/A,Athena Renewables,2
+Territory,Proposed,300.0,600.0,2028,N/A,Neoen,4
+Moorabool,Proposed,300.0,600.0,2028,N/A,Neoen,4
+Great Lakes,Proposed,280.0,560.0,2028,N/A,Neoen,4
+Darling Downs,Announced,500.0,2000.0,2027,,Origin Energy,2
+Templers Creek,Proposed,200.0,800.0,,,Origin Energy,4
+Wellington Town,Proposed,50.0,400.0,2027,N/A,RWE,4
+Kathleen Valley,Operating,17.0,19.0,2024,N/A,Liontown Resources,1
+Clements Gap,Construction,60.0,130.0,2026,N/A,Pacific Blue,3
+Quorn Park Hybrid,Construction,20.0,40.0,2026,N/A,Enel Green Power Australia.,3
+Cobbora,Announced,400.0,1600.0,,,Pacific Partnerships.,2
+Hughes Road,Announced,200.0,800.0,,,Bay-Wa,2
+Wimmera Plains,Announced,100.0,400.0,,,Bay-Wa,2
+Gin Gin,Proposed,500.0,400.0,,,Iberdrola,4
+Kingswood,Construction,100.0,1080.0,,,Iberdrola,3
+Mortlake Energy Hub,Announced,300.0,600.0,2026,,BrightNight,2
+Tallawang,Announced,500.0,1000.0,,,Enel Green Power,2
+Waroona,Announced,80.0,320.0,,,Frontier Energy,2
+Limestone Coast,Construction,250.0,750.0,2026,Trina,Pacific Green.,3
+Springvale Energy Hub,Construction,115.0,230.0,2027,,Progress Power.,3
+Broadsound,Construction,180.0,360.0,2026,,Iberdrola.,3
+Kemerton,Announced,660.0,640.0,,,Trina Solar,2
+Portland Energy Park,Announced,,500.0,,,Pacific Green,2
+Pottinger Energy Park,Announced,400.0,600.0,,,Someva Renewables and AGL Energy.,2
+The Plains,Announced,400.0,600.0,,,Engie,2
+Goyder North,Construction,226.0,866.0,2029,,Neoen,3
+Tramway Road,Announced,300.0,1200.0,2026,N/A,Eku Energy.,2
+Solar River,Construction,170.0,653.0,2026,,Zen Energy,3
+Conargo,Proposed,150.0,1200.0,2029,,Squadron Energy,4
+Maison Dieu,Announced,40.0,80.0,2027,,Terrain Solar,2
+Capricorn,Announced,300.0,200.0,,,Potentia Energy,2
+Barwon ,Construction,250.0,500.0,2027,,Elgin Energy,3
+Glanmire,Construction,52.0,104.0,2027,,Elgin Energy,3
+Barnawartha,Construction,64.0,148.0,2027,,Petronas,3
+Junction Rivers,Construction,250.0,500.0,2027,,Windlab,3
+Majors Creek ,Construction,150.0,600.0,2027,,Edify Energy,3
+Emeroo,Announced,200.0,900.0,2027,N/A,Potentia Energy,2
+Clare,Proposed,100.0,200.0,,,Potentia Energy,4
+Samsung Romani,Announced,350.0,400.0,,Samsung,Samsung,2
+Cooma,Proposed,80.0,320.0,,,Acen Renewables,4
+Deargee,Announced,700.0,2800.0,,,Acen Renewables,2
+West Mokoan,Construction,160.0,560.0,2027,,Lightsource BP,3
+Ganymirra,Construction,150.0,600.0,2027,,Edify Energy,3
+Swallow Tail,Announced,375.0,1500.0,2027,,Ampyr Energy,2
+Wunghnu,Operating,76.0,,2024,N/A,Lightsource bp,11
+Glenellen,Construction,,,2025,N/A,GPG,13
+Horsham,Construction,118.0,,2025,N/A,SEC,13
+Wellington North,Operating,112.0,,2024,N/A,:Lightsource bp,11
+Derby,Construction,95.0,,2025,N/A,Sungrow,13
+Quorn Park,Construction,80.0,,2026,N/A,Potentia Energy,13
+Meadow Creek,Announced,250.0,1000.0,,Energy Vault,Meadow Creek Solar,2
+Cellars Hill,Announced,600.0,2400.0,,N/A,Cellars Hill Wind Farm,2
+Bremer,Announced,850.0,400.0,,N/A,Libra Energy,2
+St Ives,Construction,42.0,,2026,Goldwind,Goldfields,13
+Baranduda,Announced,400.0,1800.0,,Catl,Birdwood Energy,2
+Armidale East BESS,Construction,315.0,1440.0,,Not yet announced,FRV Australia,3
+Sunny Corner,Proposed,500.0,2000.0,,Not yet announced,"Mainstream, Someva",4
+Griffith,Construction,100.0,800.0,,Not yet announced,Eku Energy,3
+Stoney Creek ,Construction,125.0,1000.0,2027,Energy Vault,Enervest,3
+Phoenix,Construction,800.0,1200.0,2031,,Acen Renewables.,13
+Barn Hill,Announced,270.0,1090.0,2028,N/A,AGL Energy.,2
+Bell Bay,Announced,100.0,400.0,2027,N/A,Equis Energy.,2
+Bundey,Construction,300.0,1200.0,2029,N/A,Genaspi Energy Group,3
+Bungaban,Announced,350.0,1400.0,2027,N/A,Windland.,2
+Theodore,Announced,240.0,960.0,2029,N/A,RWE,2
+Gara,Announced,400.0,1760.0,2026,N/A,ACEnergy,2
+Denman,Announced,400.0,800.0,2028,N/A,Metlen Group,2
+Maryvale,Construction,172.0,408.0,2026,Catl,Gentari,3
+Smoky Creek and Guthrie's Gap,Announced,600.0,400.0,2028,,Edify Energy,2
+Valley of the Winds,Announced,320.0,640.0,2026,,Acen Renewables,2
+Boddington,Construction,324.0,200.0,2027,,PGS,3
+Aurora,Announced,140.0,2800.0,2029,,"Vast Solar, 1414",2
+Bookham,Announced,250.0,1000.0,2027,Not specified,Squadron Energy,2
+Burroway,Announced,100.0,400.0,,Not specified,Edify Energy,2
+Tropicana ,Operating,13.0,4.0,2025,n/a,"Ashanti, Pacific Energy.",1
+Peninsula,Announced,80.0,160.0,,Not specified,Edify Energy,2
+Pleystowe,Announced,200.0,800.0,,Not specified,Trina Solar,2
+Mccullys Gap,Proposed,300.0,1600.0,2028,Not specified,BW ESS,4
+Bannaby,Construction,233.0,2676.0,,Not specified,BW BESS,3
+Mannum,Construction,100.0,200.0,2025,,Epic Energy,3
+Blue Grass,Construction,148.0,296.0,2025,,X-Elio,3
+South Coree,Announced,80.0,320.0,,,Samsung,2
+Joel Joel,Announced,250.0,1000.0,2027,N/A,ACEnergy,2
+Pottinger ,Construction,832.0,,,,Someva Renewables and AGL Energy.,13
+Eurimbula,Construction,666.0,1332.0,2027,SMA,Elements Green,3
+Reeves Plains Energy Hub,Construction,500.0,2000.0,2028,CATL,Alinta Energy,3
+Tarrone,Announced,200.0,400.0,2027,,GPG,2
+Tall Tree,Announced,200.0,800.0,2027,,Acciona,2
+Culcairn,Announced,350.0,904.0,2027,,Neoen,2
+Kiar,Announced,1000.0,4000.0,2027,,Bid Energy,2
+Canyonleigh,Announced,300.0,1200.0,2027,Not specified,X-Elio,2
+Nowingi,Announced,300.0,2400.0,2027,Not specified,Edify Energy,2
+Summerville,Announced,90.0,3600.0,2027,Not specified,OX2,2
+Sunshine State,Announced,128.0,256.0,2029,Not specified,OX2,2
+Bowmans Creek,Construction,250.0,2414.0,2028,n/a,Ark Energy,3
+Teebar,Construction,400.0,1600.0,,n/a,Atmos Renewables,3
+Heywood,Announced,300.0,1200.0,2027,n/a,Atmos Renewables,2
+Mulwala,Construction,20.0,40.0,2026,n/a,European Energy,3
+Forest Glen,Construction,25.0,25.0,2026,n/a,X-Elio,3
+Port Latta,Construction,21.0,,2026,N/A,Aquila Group,13
+Kerang,Announced,103.0,206.0,,n/a,Banpu,2
+Kerang Solar Hybrid,Announced,55.0,110.0,2027,n/a,Ace Power,2
+Blanche,Announced,125.0,500.0,2027,N/A,Potentia Energy,2
+Harrogate,Announced,270.0,1080.0,2028,N/A,Potentia Energy,2
+Exmouth Power Project,Construction,10.0,49.0,2026,N/A,Pacific Energy,3
+Belah,Announced,400.0,1600.0,2028,N/A,LP Renewables and Eku Energy,2
+Jundee,Operating,12.0,12.0,2025,n/a,Pacific Energy.,1
+Mt Weld,Construction,12.0,12.0,2025,n/a,Pacific Energy.,3
+Middlebrook,Construction,320.0,813.0,2029,N/A,TotalEnergies.,3
+Corop,Construction,290.0,704.0,2029,N/A,BNRG Leeson.,3
+Merino,Construction,450.0,800.0,2029,N/A,EDPR,3
+Gawara Baya,Construction,104.0,217.0,2029,N/A,Windlab.,3
+Pelican Point,Construction,200.0,400.0,2027,Sungrow,Engie.,3
+Eliwana,Announced,120.0,120.0,,,Fortescue,2
+North Star Junction,Construction,50.0,250.0,,,Fortescue,3
+Tailem Bend 3,Construction,41.5,41.5,2027,Canadian Solar e-Storage,Vena Energy,3
+Kalgoorlie Regional Renewable Energy Project,Announced,130.0,300.0,2027,n/a,Zenith Energy,2
+Tully,Announced,200.0,800.0,2028,N/A,RWE,2
+Meering West,Announced,500.0,,2028,N/A,Meering West-Virya Energy.,2
+Paterson,Announced,150.0,600.0,2027,N/A,TagEnergy,2
+Strontian,Announced,333.0,364.0,2028,n/a,Grupo Cobra,2
+Carmody's Hill,Construction,257.0,,2027,,Aula Energy,13
+Hazelwood East,Announced,500.0,,2028,Voyager Renewables,Voyager Renewables,2
+Ebor,Construction,100.0,870.0,2028,n/a,"Bridge, Energy Vault",3
+Vales Point,Announced,400.0,800.0,2028,Samsung,Delta Energy,2
+Dunmore,Announced,150.0,300.0,2029,Lithium-ion,Octopus,2
+Hanworth,Announced,1200.0,4800.0,2029,Lithium-ion,Octopus,2

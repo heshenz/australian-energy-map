@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_58e5de60d299a4571eabad31d503b5ba {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.css"/>
+</head>
+<body>
+    
+    
+    <div style="position: fixed; 
+                bottom: 50px; left: 50px; width: 250px; height: 320px; 
+                background-color: white; border:2px solid grey; z-index:9999; 
+                font-size:14px; padding: 10px; border-radius: 5px;">
+        <h4 style="margin-top: 0;">Legend</h4>
+        
+        <div style="margin-bottom: 10px; font-weight: bold;">Battery Projects (42/278):</div>
+        
+        <div style="display: flex; align-items: center; margin: 5px 0;">
+            <div style="width: 15px; height: 15px; background-color: green; 
+                        border-radius: 50%; margin-right: 10px;"></div>
+            <span>Known Real Location (11)</span>
+        </div>
+        <div style="display: flex; align-items: center; margin: 5px 0;">
+            <div style="width: 15px; height: 15px; background-color: blue; 
+                        border-radius: 50%; margin-right: 10px;"></div>
+            <span>Researched (13)</span>
+        </div>
+        <div style="display: flex; align-items: center; margin: 5px 0;">
+            <div style="width: 15px; height: 15px; background-color: orange; 
+                        border-radius: 50%; margin-right: 10px;"></div>
+            <span>Pattern Match (18)</span>
+        </div>
+        
+        <div style="display: flex; align-items: center; margin: 10px 0 5px 0;">
+            <div style="width: 15px; height: 15px; background-color: red; 
+                        margin-right: 10px; text-align: center; line-height: 15px;">
+                <i class="fa fa-bolt" style="color: white; font-size: 10px;"></i>
+            </div>
+            <span>Terminal Station</span>
+        </div>
+        
+        <div style="margin-top: 15px; padding: 8px; background-color: #fff3cd; 
+                    border-radius: 4px; border-left: 4px solid #ffc107;">
+            <strong>⚠️ Research Status</strong><br>
+            <small>42 projects located (15%)</small><br>
+            <small>236 projects need research</small>
+        </div>
+        
+        <div style="margin-top: 10px; font-size: 12px; color: #666;">
+            <strong>Controls:</strong><br>
+            • Top-right: Light/Dark/Terrain<br>
+            • Top-right: Toggle layers<br>
+            • Click markers for details
+        </div>
+    </div>
+    
+    
+            <div class="folium-map" id="map_58e5de60d299a4571eabad31d503b5ba" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_58e5de60d299a4571eabad31d503b5ba = L.map(
+                "map_58e5de60d299a4571eabad31d503b5ba",
+                {
+                    center: [-25.2744, 133.7751],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 4,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_58e5de60d299a4571eabad31d503b5ba);
+
+            
+
+        
+    
+            var tile_layer_e9e200c88e239128f645ddf5815b6c80 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u00a9 OpenStreetMap contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_e9e200c88e239128f645ddf5815b6c80.addTo(map_58e5de60d299a4571eabad31d503b5ba);
+        
+    
+            var tile_layer_beee6f038dd31437c79367683bf3ad37 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u00a9 OpenStreetMap contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_beee6f038dd31437c79367683bf3ad37.addTo(map_58e5de60d299a4571eabad31d503b5ba);
+        
+    
+            var tile_layer_8cfcca46b1f57be2eece14b3fefb61f5 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u00a9 CARTO",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_8cfcca46b1f57be2eece14b3fefb61f5.addTo(map_58e5de60d299a4571eabad31d503b5ba);
+        
+    
+            var tile_layer_155bbc1ad7e9f662363d9b647b1280d3 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u00a9 CARTO",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_155bbc1ad7e9f662363d9b647b1280d3.addTo(map_58e5de60d299a4571eabad31d503b5ba);
+        
+    
+            var tile_layer_9b94729d816284526d7d31fda5b6bffa = L.tileLayer(
+                "Stamen Terrain",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Map tiles by Stamen Design, under CC BY 3.0. Data by OpenStreetMap, under ODbL.",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_9b94729d816284526d7d31fda5b6bffa.addTo(map_58e5de60d299a4571eabad31d503b5ba);
+        
+    
+            var feature_group_1110a5b3c988191405026080dc1d798b = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_cluster_25d0e47c82f6c485b14f90368b740706 = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_bb6ab03bcbd278c33da5e4ef52216d46 = L.circleMarker(
+                [-33.237, 138.5901],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_7bf95ad8840773cd5f2bd7df1e284b00 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_823d9e68a1cee06449b1b95efd594100 = $(`<div id="html_823d9e68a1cee06449b1b95efd594100" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Hornsdale</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Operating</td></tr>                     <tr><td><strong>Size:</strong></td><td>150.0 MW / 194.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2017.0</td></tr>                     <tr><td><strong>State:</strong></td><td>SA</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>known_real</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-33.2370, 138.5901</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_7bf95ad8840773cd5f2bd7df1e284b00.setContent(html_823d9e68a1cee06449b1b95efd594100);
+            
+        
+
+        circle_marker_bb6ab03bcbd278c33da5e4ef52216d46.bindPopup(popup_7bf95ad8840773cd5f2bd7df1e284b00)
+        ;
+
+        
+    
+    
+            circle_marker_bb6ab03bcbd278c33da5e4ef52216d46.bindTooltip(
+                `<div>
+                     Hornsdale (SA) - known_real
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_88229e92074b6e6cdd7713d40a4325bf = L.circleMarker(
+                [-33.8663, 137.8095],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_633791b2e29a6b86d2552d26f69aa9ac = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_121dd713914267a230c44799dc1fa3b3 = $(`<div id="html_121dd713914267a230c44799dc1fa3b3" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Dalrymple North</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Operating</td></tr>                     <tr><td><strong>Size:</strong></td><td>30.0 MW / 8.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2018.0</td></tr>                     <tr><td><strong>State:</strong></td><td>SA</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>known_real</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-33.8663, 137.8095</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_633791b2e29a6b86d2552d26f69aa9ac.setContent(html_121dd713914267a230c44799dc1fa3b3);
+            
+        
+
+        circle_marker_88229e92074b6e6cdd7713d40a4325bf.bindPopup(popup_633791b2e29a6b86d2552d26f69aa9ac)
+        ;
+
+        
+    
+    
+            circle_marker_88229e92074b6e6cdd7713d40a4325bf.bindTooltip(
+                `<div>
+                     Dalrymple North (SA) - known_real
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_17f2e24b62237c216312a10f7050e429 = L.circleMarker(
+                [-34.9285, 138.6007],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_81bf9496a1fc3085f79b83112b4b5f7c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_280f3d37ba8ee90f736ad0c4192bb1b5 = $(`<div id="html_280f3d37ba8ee90f736ad0c4192bb1b5" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Lake Bonney </h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Operating</td></tr>                     <tr><td><strong>Size:</strong></td><td>25.0 MW / 52.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2019.0</td></tr>                     <tr><td><strong>State:</strong></td><td>SA</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>pattern_match</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-34.9285, 138.6007</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_81bf9496a1fc3085f79b83112b4b5f7c.setContent(html_280f3d37ba8ee90f736ad0c4192bb1b5);
+            
+        
+
+        circle_marker_17f2e24b62237c216312a10f7050e429.bindPopup(popup_81bf9496a1fc3085f79b83112b4b5f7c)
+        ;
+
+        
+    
+    
+            circle_marker_17f2e24b62237c216312a10f7050e429.bindTooltip(
+                `<div>
+                     Lake Bonney  (SA) - pattern_match
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_71a2a7b1de4b1de083837b28f2dfc890 = L.circleMarker(
+                [-35.6051, 143.8137],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_1f7adf6f5d2884250a4bd0d6bb904b0e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_00c9488ade98f123c039e08130d26f89 = $(`<div id="html_00c9488ade98f123c039e08130d26f89" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Gannawarra</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Operating</td></tr>                     <tr><td><strong>Size:</strong></td><td>25.0 MW / 50.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2019.0</td></tr>                     <tr><td><strong>State:</strong></td><td>VIC</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>known_real</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-35.6051, 143.8137</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_1f7adf6f5d2884250a4bd0d6bb904b0e.setContent(html_00c9488ade98f123c039e08130d26f89);
+            
+        
+
+        circle_marker_71a2a7b1de4b1de083837b28f2dfc890.bindPopup(popup_1f7adf6f5d2884250a4bd0d6bb904b0e)
+        ;
+
+        
+    
+    
+            circle_marker_71a2a7b1de4b1de083837b28f2dfc890.bindTooltip(
+                `<div>
+                     Gannawarra (VIC) - known_real
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_aa9a20fdd360faeb9465353183c0faad = L.circleMarker(
+                [-37.7549, 143.9117],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_4fc0433b4fdbad8327da773c4f7e1450 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d8eb52fd615a0dd08d3f412d87444244 = $(`<div id="html_d8eb52fd615a0dd08d3f412d87444244" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Ballarat</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Operating</td></tr>                     <tr><td><strong>Size:</strong></td><td>30.0 MW / 30.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2019.0</td></tr>                     <tr><td><strong>State:</strong></td><td>VIC</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>known_real</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-37.7549, 143.9117</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_4fc0433b4fdbad8327da773c4f7e1450.setContent(html_d8eb52fd615a0dd08d3f412d87444244);
+            
+        
+
+        circle_marker_aa9a20fdd360faeb9465353183c0faad.bindPopup(popup_4fc0433b4fdbad8327da773c4f7e1450)
+        ;
+
+        
+    
+    
+            circle_marker_aa9a20fdd360faeb9465353183c0faad.bindTooltip(
+                `<div>
+                     Ballarat (VIC) - known_real
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e17b25f49b96d67960d04589be43d183 = L.circleMarker(
+                [-23.3561, 119.7372],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_441642336730efc76bd0c4904c60820a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_badb9925b9e51015c3f43367778f4b4a = $(`<div id="html_badb9925b9e51015c3f43367778f4b4a" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Mt Newman</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Operating</td></tr>                     <tr><td><strong>Size:</strong></td><td>30.0 MW / 11.4 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2018.0</td></tr>                     <tr><td><strong>State:</strong></td><td>WA</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>known_real</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-23.3561, 119.7372</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_441642336730efc76bd0c4904c60820a.setContent(html_badb9925b9e51015c3f43367778f4b4a);
+            
+        
+
+        circle_marker_e17b25f49b96d67960d04589be43d183.bindPopup(popup_441642336730efc76bd0c4904c60820a)
+        ;
+
+        
+    
+    
+            circle_marker_e17b25f49b96d67960d04589be43d183.bindTooltip(
+                `<div>
+                     Mt Newman (WA) - known_real
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b0cbfc79dd78172ebb92784466b85aa1 = L.circleMarker(
+                [-32.5, 137.7667],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_e17216e99c9dda02a14e6ed73112a28d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_571f7dc28ed7236246041c52f76839f5 = $(`<div id="html_571f7dc28ed7236246041c52f76839f5" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Lincoln Gap</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Operating</td></tr>                     <tr><td><strong>Size:</strong></td><td>10.0 MW / 10.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2021.0</td></tr>                     <tr><td><strong>State:</strong></td><td>SA</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>researched</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-32.5000, 137.7667</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_e17216e99c9dda02a14e6ed73112a28d.setContent(html_571f7dc28ed7236246041c52f76839f5);
+            
+        
+
+        circle_marker_b0cbfc79dd78172ebb92784466b85aa1.bindPopup(popup_e17216e99c9dda02a14e6ed73112a28d)
+        ;
+
+        
+    
+    
+            circle_marker_b0cbfc79dd78172ebb92784466b85aa1.bindTooltip(
+                `<div>
+                     Lincoln Gap (SA) - researched
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5f490644081c71db20f2ea8817f6895d = L.circleMarker(
+                [-26.1333, 149.9667],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_1dc75eeef95038718d0b7a7a57ba8c34 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_80846cf9faf78f88bd58d97bd935eed3 = $(`<div id="html_80846cf9faf78f88bd58d97bd935eed3" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Wandoan South</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Operating</td></tr>                     <tr><td><strong>Size:</strong></td><td>100.0 MW / 150.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2021.0</td></tr>                     <tr><td><strong>State:</strong></td><td>QLD</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>known_real</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-26.1333, 149.9667</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_1dc75eeef95038718d0b7a7a57ba8c34.setContent(html_80846cf9faf78f88bd58d97bd935eed3);
+            
+        
+
+        circle_marker_5f490644081c71db20f2ea8817f6895d.bindPopup(popup_1dc75eeef95038718d0b7a7a57ba8c34)
+        ;
+
+        
+    
+    
+            circle_marker_5f490644081c71db20f2ea8817f6895d.bindTooltip(
+                `<div>
+                     Wandoan South (QLD) - known_real
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6618155280c407dc19c4232de8aebd4d = L.circleMarker(
+                [-38.0733, 146.3537],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_0054044a76971b13be84c45356bba1ff = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_86da69d854cc57eacf289811f3b066a0 = $(`<div id="html_86da69d854cc57eacf289811f3b066a0" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Victoria Big Battery</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Operating</td></tr>                     <tr><td><strong>Size:</strong></td><td>300.0 MW / 450.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2021.0</td></tr>                     <tr><td><strong>State:</strong></td><td>VIC</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>researched</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-38.0733, 146.3537</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_0054044a76971b13be84c45356bba1ff.setContent(html_86da69d854cc57eacf289811f3b066a0);
+            
+        
+
+        circle_marker_6618155280c407dc19c4232de8aebd4d.bindPopup(popup_0054044a76971b13be84c45356bba1ff)
+        ;
+
+        
+    
+    
+            circle_marker_6618155280c407dc19c4232de8aebd4d.bindTooltip(
+                `<div>
+                     Victoria Big Battery (VIC) - researched
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_85daf161edada01244131dc0c6871f5a = L.circleMarker(
+                [-37.3744, 142.6348],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_d486b78652a756952b69416e5cd9b5ec = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9d64275b628e131fb883a9a41431a38c = $(`<div id="html_9d64275b628e131fb883a9a41431a38c" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Bulgana</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Operating</td></tr>                     <tr><td><strong>Size:</strong></td><td>20.0 MW / 34.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2021.0</td></tr>                     <tr><td><strong>State:</strong></td><td>VIC</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>researched</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-37.3744, 142.6348</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_d486b78652a756952b69416e5cd9b5ec.setContent(html_9d64275b628e131fb883a9a41431a38c);
+            
+        
+
+        circle_marker_85daf161edada01244131dc0c6871f5a.bindPopup(popup_d486b78652a756952b69416e5cd9b5ec)
+        ;
+
+        
+    
+    
+            circle_marker_85daf161edada01244131dc0c6871f5a.bindTooltip(
+                `<div>
+                     Bulgana (VIC) - researched
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0b37c74c333e2ad19f23c5812caf75c1 = L.circleMarker(
+                [-33.7833, 150.85],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_0b2616c775d85527f006edc39bb90dfe = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d903240d777a1b2d0155c4065fc7aebd = $(`<div id="html_d903240d777a1b2d0155c4065fc7aebd" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Wallgrove</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Operating</td></tr>                     <tr><td><strong>Size:</strong></td><td>50.0 MW / 75.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2021.0</td></tr>                     <tr><td><strong>State:</strong></td><td>NSW</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>researched</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-33.7833, 150.8500</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_0b2616c775d85527f006edc39bb90dfe.setContent(html_d903240d777a1b2d0155c4065fc7aebd);
+            
+        
+
+        circle_marker_0b37c74c333e2ad19f23c5812caf75c1.bindPopup(popup_0b2616c775d85527f006edc39bb90dfe)
+        ;
+
+        
+    
+    
+            circle_marker_0b37c74c333e2ad19f23c5812caf75c1.bindTooltip(
+                `<div>
+                     Wallgrove (NSW) - researched
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6a9a870ecbd1f300c92132ca6e908727 = L.circleMarker(
+                [-30.5, 151.6667],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_ec3194b42db1144d36bedc26f1b2797a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d2a62d5b9e8b0f4f93bdd8e28abe3d7e = $(`<div id="html_d2a62d5b9e8b0f4f93bdd8e28abe3d7e" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">New England</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Construction</td></tr>                     <tr><td><strong>Size:</strong></td><td>50.0 MW / 60.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2022.0</td></tr>                     <tr><td><strong>State:</strong></td><td>NSW</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>researched</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-30.5000, 151.6667</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_ec3194b42db1144d36bedc26f1b2797a.setContent(html_d2a62d5b9e8b0f4f93bdd8e28abe3d7e);
+            
+        
+
+        circle_marker_6a9a870ecbd1f300c92132ca6e908727.bindPopup(popup_ec3194b42db1144d36bedc26f1b2797a)
+        ;
+
+        
+    
+    
+            circle_marker_6a9a870ecbd1f300c92132ca6e908727.bindTooltip(
+                `<div>
+                     New England (NSW) - researched
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e76eb690c7cbbb2f413ae5e695e2b41b = L.circleMarker(
+                [-34.85, 138.5],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_a7011699b0c650280b7a643bb6f27b7c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1d27bb976186aa39b0f787b775d7b3f3 = $(`<div id="html_1d27bb976186aa39b0f787b775d7b3f3" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Playford Utility Battery</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Announced</td></tr>                     <tr><td><strong>Size:</strong></td><td>100.0 MW / 100.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2022.0</td></tr>                     <tr><td><strong>State:</strong></td><td>SA</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>researched</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-34.8500, 138.5000</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_a7011699b0c650280b7a643bb6f27b7c.setContent(html_1d27bb976186aa39b0f787b775d7b3f3);
+            
+        
+
+        circle_marker_e76eb690c7cbbb2f413ae5e695e2b41b.bindPopup(popup_a7011699b0c650280b7a643bb6f27b7c)
+        ;
+
+        
+    
+    
+            circle_marker_e76eb690c7cbbb2f413ae5e695e2b41b.bindTooltip(
+                `<div>
+                     Playford Utility Battery (SA) - researched
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8e0a69e6d4c3bb9a6081d8e9c191a6ba = L.circleMarker(
+                [-34.8056, 138.5228],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_e6c81e474a5fa30b0ad73b429c0198fe = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5572f19134dc0d4c9dd603d7f82975f4 = $(`<div id="html_5572f19134dc0d4c9dd603d7f82975f4" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Torrens Island</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Operating</td></tr>                     <tr><td><strong>Size:</strong></td><td>250.0 MW / 250.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2023.0</td></tr>                     <tr><td><strong>State:</strong></td><td>SA</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>researched</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-34.8056, 138.5228</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_e6c81e474a5fa30b0ad73b429c0198fe.setContent(html_5572f19134dc0d4c9dd603d7f82975f4);
+            
+        
+
+        circle_marker_8e0a69e6d4c3bb9a6081d8e9c191a6ba.bindPopup(popup_e6c81e474a5fa30b0ad73b429c0198fe)
+        ;
+
+        
+    
+    
+            circle_marker_8e0a69e6d4c3bb9a6081d8e9c191a6ba.bindTooltip(
+                `<div>
+                     Torrens Island (SA) - researched
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_805d70db9e5da8abfcaa590a6c910aef = L.circleMarker(
+                [-35.2809, 149.13],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_03733f7175e5497c8e4a6931b2dba843 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6f0efe4f5a433be565cfdef520fe5ec0 = $(`<div id="html_6f0efe4f5a433be565cfdef520fe5ec0" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Capital Battery</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Operating</td></tr>                     <tr><td><strong>Size:</strong></td><td>50.0 MW / 100.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2023.0</td></tr>                     <tr><td><strong>State:</strong></td><td>ACT</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>researched</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-35.2809, 149.1300</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_03733f7175e5497c8e4a6931b2dba843.setContent(html_6f0efe4f5a433be565cfdef520fe5ec0);
+            
+        
+
+        circle_marker_805d70db9e5da8abfcaa590a6c910aef.bindPopup(popup_03733f7175e5497c8e4a6931b2dba843)
+        ;
+
+        
+    
+    
+            circle_marker_805d70db9e5da8abfcaa590a6c910aef.bindTooltip(
+                `<div>
+                     Capital Battery (ACT) - researched
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6315998f08dc040648db5cad48b4f968 = L.circleMarker(
+                [-35.3542, 149.232],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_7bcd5365c2752e5eae020ca4e571bef5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_600dd2a375f8bb9e1c6af9375b3a7f9c = $(`<div id="html_600dd2a375f8bb9e1c6af9375b3a7f9c" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Queanbeyan</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Operating</td></tr>                     <tr><td><strong>Size:</strong></td><td>10.0 MW / 20.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2022.0</td></tr>                     <tr><td><strong>State:</strong></td><td>NSW</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>researched</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-35.3542, 149.2320</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_7bcd5365c2752e5eae020ca4e571bef5.setContent(html_600dd2a375f8bb9e1c6af9375b3a7f9c);
+            
+        
+
+        circle_marker_6315998f08dc040648db5cad48b4f968.bindPopup(popup_7bcd5365c2752e5eae020ca4e571bef5)
+        ;
+
+        
+    
+    
+            circle_marker_6315998f08dc040648db5cad48b4f968.bindTooltip(
+                `<div>
+                     Queanbeyan (NSW) - researched
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3ade663beba028983d909530edac8874 = L.circleMarker(
+                [-12.4634, 130.8456],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_8d829fd49fb45edde659cb3c2a46a3f2 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4a3f6387dc850f67389234c076958ce4 = $(`<div id="html_4a3f6387dc850f67389234c076958ce4" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Darwin</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Construction</td></tr>                     <tr><td><strong>Size:</strong></td><td>35.0 MW / 18.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2022.0</td></tr>                     <tr><td><strong>State:</strong></td><td>NT</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>researched</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-12.4634, 130.8456</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_8d829fd49fb45edde659cb3c2a46a3f2.setContent(html_4a3f6387dc850f67389234c076958ce4);
+            
+        
+
+        circle_marker_3ade663beba028983d909530edac8874.bindPopup(popup_8d829fd49fb45edde659cb3c2a46a3f2)
+        ;
+
+        
+    
+    
+            circle_marker_3ade663beba028983d909530edac8874.bindTooltip(
+                `<div>
+                     Darwin (NT) - researched
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cda0e08b17953ad86d7300c88ea8925d = L.circleMarker(
+                [-29.4333, 153.35],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_3a5142825e1179a904713006da91d35a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_131dca10d2f275d1514370898d70dfbf = $(`<div id="html_131dca10d2f275d1514370898d70dfbf" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Sapphire</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Announced</td></tr>                     <tr><td><strong>Size:</strong></td><td>30.0 MW / 30.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2022.0</td></tr>                     <tr><td><strong>State:</strong></td><td>NSW</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>researched</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-29.4333, 153.3500</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_3a5142825e1179a904713006da91d35a.setContent(html_131dca10d2f275d1514370898d70dfbf);
+            
+        
+
+        circle_marker_cda0e08b17953ad86d7300c88ea8925d.bindPopup(popup_3a5142825e1179a904713006da91d35a)
+        ;
+
+        
+    
+    
+            circle_marker_cda0e08b17953ad86d7300c88ea8925d.bindTooltip(
+                `<div>
+                     Sapphire (NSW) - researched
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_73e9a6837c9631e10a8a8b1b45ca08a0 = L.circleMarker(
+                [-38.2425, 146.575],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.0, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_5b07a544217a413dd0597c7d621efc37 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_acd63296787a9946cbca0d73941bb71f = $(`<div id="html_acd63296787a9946cbca0d73941bb71f" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Loy Yang</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Announced</td></tr>                     <tr><td><strong>Size:</strong></td><td>200.0 MW / 800.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>nan</td></tr>                     <tr><td><strong>State:</strong></td><td>VIC</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>researched</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-38.2425, 146.5750</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_5b07a544217a413dd0597c7d621efc37.setContent(html_acd63296787a9946cbca0d73941bb71f);
+            
+        
+
+        circle_marker_73e9a6837c9631e10a8a8b1b45ca08a0.bindPopup(popup_5b07a544217a413dd0597c7d621efc37)
+        ;
+
+        
+    
+    
+            circle_marker_73e9a6837c9631e10a8a8b1b45ca08a0.bindTooltip(
+                `<div>
+                     Loy Yang (VIC) - researched
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bca94aa3578315d0a7799f18cfe1e441 = L.circleMarker(
+                [-31.9505, 115.8605],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_bcff9a29ea518b40136c9046c38f0ea6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3fd43bec4ce0380db18c213a817aed81 = $(`<div id="html_3fd43bec4ce0380db18c213a817aed81" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Wagerup</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Construction</td></tr>                     <tr><td><strong>Size:</strong></td><td>100.0 MW / nan MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2025.0</td></tr>                     <tr><td><strong>State:</strong></td><td>WA</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>pattern_match</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-31.9505, 115.8605</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_bcff9a29ea518b40136c9046c38f0ea6.setContent(html_3fd43bec4ce0380db18c213a817aed81);
+            
+        
+
+        circle_marker_bca94aa3578315d0a7799f18cfe1e441.bindPopup(popup_bcff9a29ea518b40136c9046c38f0ea6)
+        ;
+
+        
+    
+    
+            circle_marker_bca94aa3578315d0a7799f18cfe1e441.bindTooltip(
+                `<div>
+                     Wagerup (WA) - pattern_match
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ac9e9faad02dae49dc597d68aa81a1ad = L.circleMarker(
+                [-32.25, 115.7833],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_2229ceee1ad5fd1a76bef65ae6334f40 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2e799392533a41afcf07a091a5e6d838 = $(`<div id="html_2e799392533a41afcf07a091a5e6d838" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Kwinana</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Operating</td></tr>                     <tr><td><strong>Size:</strong></td><td>100.0 MW / 200.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2022.0</td></tr>                     <tr><td><strong>State:</strong></td><td>WA</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>known_real</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-32.2500, 115.7833</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_2229ceee1ad5fd1a76bef65ae6334f40.setContent(html_2e799392533a41afcf07a091a5e6d838);
+            
+        
+
+        circle_marker_ac9e9faad02dae49dc597d68aa81a1ad.bindPopup(popup_2229ceee1ad5fd1a76bef65ae6334f40)
+        ;
+
+        
+    
+    
+            circle_marker_ac9e9faad02dae49dc597d68aa81a1ad.bindTooltip(
+                `<div>
+                     Kwinana (WA) - known_real
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b59b455335aa8ae1fca18477a31725ea = L.circleMarker(
+                [-12.4634, 130.8456],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_d49b0b327d49106fc4bb727572c3490b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_61c66a5b351558ef4d0926ff67569677 = $(`<div id="html_61c66a5b351558ef4d0926ff67569677" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Sun Cable</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Announced</td></tr>                     <tr><td><strong>Size:</strong></td><td>nan MW / nan MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>nan</td></tr>                     <tr><td><strong>State:</strong></td><td>NT</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>pattern_match</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-12.4634, 130.8456</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_d49b0b327d49106fc4bb727572c3490b.setContent(html_61c66a5b351558ef4d0926ff67569677);
+            
+        
+
+        circle_marker_b59b455335aa8ae1fca18477a31725ea.bindPopup(popup_d49b0b327d49106fc4bb727572c3490b)
+        ;
+
+        
+    
+    
+            circle_marker_b59b455335aa8ae1fca18477a31725ea.bindTooltip(
+                `<div>
+                     Sun Cable (NT) - pattern_match
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b4379b098607b3c02e549855c58b3c39 = L.circleMarker(
+                [-34.9285, 138.6007],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_d09955cca238ccfd2152182bf8be5963 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_91121769299a757777b3a360f9a368bf = $(`<div id="html_91121769299a757777b3a360f9a368bf" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Crystal Brook</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Proposed</td></tr>                     <tr><td><strong>Size:</strong></td><td>130.0 MW / 400.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2023.0</td></tr>                     <tr><td><strong>State:</strong></td><td>SA</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>pattern_match</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-34.9285, 138.6007</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_d09955cca238ccfd2152182bf8be5963.setContent(html_91121769299a757777b3a360f9a368bf);
+            
+        
+
+        circle_marker_b4379b098607b3c02e549855c58b3c39.bindPopup(popup_d09955cca238ccfd2152182bf8be5963)
+        ;
+
+        
+    
+    
+            circle_marker_b4379b098607b3c02e549855c58b3c39.bindTooltip(
+                `<div>
+                     Crystal Brook (SA) - pattern_match
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_459e5acd56bf76c1a6ecb49360022f78 = L.circleMarker(
+                [-34.9285, 138.6007],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_3749fa98c6729289b931747641a67f79 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0076a9447c36430197c476cd827390c3 = $(`<div id="html_0076a9447c36430197c476cd827390c3" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Goyder South</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Proposed</td></tr>                     <tr><td><strong>Size:</strong></td><td>800.0 MW / 1800.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>nan</td></tr>                     <tr><td><strong>State:</strong></td><td>SA</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>pattern_match</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-34.9285, 138.6007</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_3749fa98c6729289b931747641a67f79.setContent(html_0076a9447c36430197c476cd827390c3);
+            
+        
+
+        circle_marker_459e5acd56bf76c1a6ecb49360022f78.bindPopup(popup_3749fa98c6729289b931747641a67f79)
+        ;
+
+        
+    
+    
+            circle_marker_459e5acd56bf76c1a6ecb49360022f78.bindTooltip(
+                `<div>
+                     Goyder South (SA) - pattern_match
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a2edf48b872a25d71ec0a3b3510d66df = L.circleMarker(
+                [-38.0833, 142.8],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_3846dfe68a9db6272e8bb80a8ca2269e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6625b46d752c8c9b766df237c8945606 = $(`<div id="html_6625b46d752c8c9b766df237c8945606" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Mortlake</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Construction</td></tr>                     <tr><td><strong>Size:</strong></td><td>300.0 MW / nan MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2026.0</td></tr>                     <tr><td><strong>State:</strong></td><td>VIC</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>researched</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-38.0833, 142.8000</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_3846dfe68a9db6272e8bb80a8ca2269e.setContent(html_6625b46d752c8c9b766df237c8945606);
+            
+        
+
+        circle_marker_a2edf48b872a25d71ec0a3b3510d66df.bindPopup(popup_3846dfe68a9db6272e8bb80a8ca2269e)
+        ;
+
+        
+    
+    
+            circle_marker_a2edf48b872a25d71ec0a3b3510d66df.bindTooltip(
+                `<div>
+                     Mortlake (VIC) - researched
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ae3e8fe9d0052fb876134e1a188e870f = L.circleMarker(
+                [-31.9505, 115.8605],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_103edbc955b7fecf347ddcc0f5055065 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_88fa98f43d5989ef9bd1a9265e27a0ec = $(`<div id="html_88fa98f43d5989ef9bd1a9265e27a0ec" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Yoorndoo Ilga </h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Proposed</td></tr>                     <tr><td><strong>Size:</strong></td><td>250.0 MW / 500.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>nan</td></tr>                     <tr><td><strong>State:</strong></td><td>WA</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>pattern_match</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-31.9505, 115.8605</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_103edbc955b7fecf347ddcc0f5055065.setContent(html_88fa98f43d5989ef9bd1a9265e27a0ec);
+            
+        
+
+        circle_marker_ae3e8fe9d0052fb876134e1a188e870f.bindPopup(popup_103edbc955b7fecf347ddcc0f5055065)
+        ;
+
+        
+    
+    
+            circle_marker_ae3e8fe9d0052fb876134e1a188e870f.bindTooltip(
+                `<div>
+                     Yoorndoo Ilga  (WA) - pattern_match
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_da400c2872cf8c427a9b5aadb575bff3 = L.circleMarker(
+                [-34.9285, 138.6007],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_8ffd5ddc65b74dee25bb745a9b8a0028 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_064aa2dcc2af0fdf5dfd7f4453f4379a = $(`<div id="html_064aa2dcc2af0fdf5dfd7f4453f4379a" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Robertstown</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Proposed</td></tr>                     <tr><td><strong>Size:</strong></td><td>250.0 MW / nan MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>nan</td></tr>                     <tr><td><strong>State:</strong></td><td>SA</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>pattern_match</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-34.9285, 138.6007</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_8ffd5ddc65b74dee25bb745a9b8a0028.setContent(html_064aa2dcc2af0fdf5dfd7f4453f4379a);
+            
+        
+
+        circle_marker_da400c2872cf8c427a9b5aadb575bff3.bindPopup(popup_8ffd5ddc65b74dee25bb745a9b8a0028)
+        ;
+
+        
+    
+    
+            circle_marker_da400c2872cf8c427a9b5aadb575bff3.bindTooltip(
+                `<div>
+                     Robertstown (SA) - pattern_match
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_be83d2764459d79724a99a48accffd94 = L.circleMarker(
+                [-34.5667, 145.9833],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_bf1fac1ec520c91585a2f3f62fe1eede = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0f1b120bb2229f21d5983909b943f91d = $(`<div id="html_0f1b120bb2229f21d5983909b943f91d" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Darlington Point</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Operating</td></tr>                     <tr><td><strong>Size:</strong></td><td>336.0 MW / nan MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2021.0</td></tr>                     <tr><td><strong>State:</strong></td><td>NSW</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>known_real</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-34.5667, 145.9833</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_bf1fac1ec520c91585a2f3f62fe1eede.setContent(html_0f1b120bb2229f21d5983909b943f91d);
+            
+        
+
+        circle_marker_be83d2764459d79724a99a48accffd94.bindPopup(popup_bf1fac1ec520c91585a2f3f62fe1eede)
+        ;
+
+        
+    
+    
+            circle_marker_be83d2764459d79724a99a48accffd94.bindTooltip(
+                `<div>
+                     Darlington Point (NSW) - known_real
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6eda06173f829a71419f822ffda8e4f1 = L.circleMarker(
+                [-34.9285, 138.6007],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_cacb37216eb7dfc06a2beda4abb25459 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2ffd3d9ba7a3059361fca643dc56f5a2 = $(`<div id="html_2ffd3d9ba7a3059361fca643dc56f5a2" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Wattle Point</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Operating</td></tr>                     <tr><td><strong>Size:</strong></td><td>86.0 MW / nan MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2018.0</td></tr>                     <tr><td><strong>State:</strong></td><td>SA</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>pattern_match</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-34.9285, 138.6007</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_cacb37216eb7dfc06a2beda4abb25459.setContent(html_2ffd3d9ba7a3059361fca643dc56f5a2);
+            
+        
+
+        circle_marker_6eda06173f829a71419f822ffda8e4f1.bindPopup(popup_cacb37216eb7dfc06a2beda4abb25459)
+        ;
+
+        
+    
+    
+            circle_marker_6eda06173f829a71419f822ffda8e4f1.bindTooltip(
+                `<div>
+                     Wattle Point (SA) - pattern_match
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_04b66c036f33d4f680731cf7f5794c98 = L.circleMarker(
+                [-31.9505, 115.8605],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_845625edeb35431240cb8f4e78cc3e52 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_49c0c82061cfe563c1cbb72222c980f4 = $(`<div id="html_49c0c82061cfe563c1cbb72222c980f4" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Merredin</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Operating</td></tr>                     <tr><td><strong>Size:</strong></td><td>100.0 MW / nan MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2020.0</td></tr>                     <tr><td><strong>State:</strong></td><td>WA</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>pattern_match</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-31.9505, 115.8605</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_845625edeb35431240cb8f4e78cc3e52.setContent(html_49c0c82061cfe563c1cbb72222c980f4);
+            
+        
+
+        circle_marker_04b66c036f33d4f680731cf7f5794c98.bindPopup(popup_845625edeb35431240cb8f4e78cc3e52)
+        ;
+
+        
+    
+    
+            circle_marker_04b66c036f33d4f680731cf7f5794c98.bindTooltip(
+                `<div>
+                     Merredin (WA) - pattern_match
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9e8f58bdfffa94eacfcb5bae238ce9ae = L.circleMarker(
+                [-14.4667, 132.2667],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_a1776082863c8f6deae7d9cc232abc65 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_74d07a679ade80cd23db82f8193ead55 = $(`<div id="html_74d07a679ade80cd23db82f8193ead55" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Katherine</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Operating</td></tr>                     <tr><td><strong>Size:</strong></td><td>25.0 MW / nan MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2024.0</td></tr>                     <tr><td><strong>State:</strong></td><td>NT</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>known_real</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-14.4667, 132.2667</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_a1776082863c8f6deae7d9cc232abc65.setContent(html_74d07a679ade80cd23db82f8193ead55);
+            
+        
+
+        circle_marker_9e8f58bdfffa94eacfcb5bae238ce9ae.bindPopup(popup_a1776082863c8f6deae7d9cc232abc65)
+        ;
+
+        
+    
+    
+            circle_marker_9e8f58bdfffa94eacfcb5bae238ce9ae.bindTooltip(
+                `<div>
+                     Katherine (NT) - known_real
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_49c5d43e828b1a9c215e0c704d5a95df = L.circleMarker(
+                [-37.8136, 144.9631],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.0, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_d7f091cbacddf6cea237dd8c258eb6aa = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a849c7855f1d1ddfcfcbaffc9fa6452d = $(`<div id="html_a849c7855f1d1ddfcfcbaffc9fa6452d" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Latrobe Valley</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Operating</td></tr>                     <tr><td><strong>Size:</strong></td><td>200.0 MW / 800.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>nan</td></tr>                     <tr><td><strong>State:</strong></td><td>VIC</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>pattern_match</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-37.8136, 144.9631</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_d7f091cbacddf6cea237dd8c258eb6aa.setContent(html_a849c7855f1d1ddfcfcbaffc9fa6452d);
+            
+        
+
+        circle_marker_49c5d43e828b1a9c215e0c704d5a95df.bindPopup(popup_d7f091cbacddf6cea237dd8c258eb6aa)
+        ;
+
+        
+    
+    
+            circle_marker_49c5d43e828b1a9c215e0c704d5a95df.bindTooltip(
+                `<div>
+                     Latrobe Valley (VIC) - pattern_match
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b646249fc2a9d324f21649774ccc35f9 = L.circleMarker(
+                [-31.9505, 115.8605],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_a3ffabd4de993f25bb66b9db79767507 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_70f5c2973b658d074a25a8331951ad2d = $(`<div id="html_70f5c2973b658d074a25a8331951ad2d" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Port Hedland</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Operating</td></tr>                     <tr><td><strong>Size:</strong></td><td>35.0 MW / 36.7 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2024.0</td></tr>                     <tr><td><strong>State:</strong></td><td>WA</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>pattern_match</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-31.9505, 115.8605</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_a3ffabd4de993f25bb66b9db79767507.setContent(html_70f5c2973b658d074a25a8331951ad2d);
+            
+        
+
+        circle_marker_b646249fc2a9d324f21649774ccc35f9.bindPopup(popup_a3ffabd4de993f25bb66b9db79767507)
+        ;
+
+        
+    
+    
+            circle_marker_b646249fc2a9d324f21649774ccc35f9.bindTooltip(
+                `<div>
+                     Port Hedland (WA) - pattern_match
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5960761738bba3d6e113ea0805db82ca = L.circleMarker(
+                [-37.8136, 144.9631],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_f5258c0dee26bab57805404142141a5d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ba3bd4d2899ffeb91a943fc263ee3079 = $(`<div id="html_ba3bd4d2899ffeb91a943fc263ee3079" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Melbourne Renewable Energy Hub</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Operating</td></tr>                     <tr><td><strong>Size:</strong></td><td>600.0 MW / 1600.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2025.0</td></tr>                     <tr><td><strong>State:</strong></td><td>VIC</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>known_real</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-37.8136, 144.9631</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_f5258c0dee26bab57805404142141a5d.setContent(html_ba3bd4d2899ffeb91a943fc263ee3079);
+            
+        
+
+        circle_marker_5960761738bba3d6e113ea0805db82ca.bindPopup(popup_f5258c0dee26bab57805404142141a5d)
+        ;
+
+        
+    
+    
+            circle_marker_5960761738bba3d6e113ea0805db82ca.bindTooltip(
+                `<div>
+                     Melbourne Renewable Energy Hub (VIC) - known_real
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e524dcc9c37472340bf31e4a142ce653 = L.circleMarker(
+                [-31.9505, 115.8605],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_890a60bc7b7e8b154b2f0ffa50dc3fca = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3fa46e933c5d030be0a1763ecd12444c = $(`<div id="html_3fa46e933c5d030be0a1763ecd12444c" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Collie Battery</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Proposed</td></tr>                     <tr><td><strong>Size:</strong></td><td>800.0 MW / 800.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2024.0</td></tr>                     <tr><td><strong>State:</strong></td><td>WA</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>pattern_match</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-31.9505, 115.8605</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_890a60bc7b7e8b154b2f0ffa50dc3fca.setContent(html_3fa46e933c5d030be0a1763ecd12444c);
+            
+        
+
+        circle_marker_e524dcc9c37472340bf31e4a142ce653.bindPopup(popup_890a60bc7b7e8b154b2f0ffa50dc3fca)
+        ;
+
+        
+    
+    
+            circle_marker_e524dcc9c37472340bf31e4a142ce653.bindTooltip(
+                `<div>
+                     Collie Battery (WA) - pattern_match
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2540de73f5f90382c1fffe05abd61389 = L.circleMarker(
+                [-12.4634, 130.8456],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_b359e343f5dcaf9ccc88fb1797883bb8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c955ca2ab22b140786b66339c6fbacf5 = $(`<div id="html_c955ca2ab22b140786b66339c6fbacf5" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Palmerston</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Proposed</td></tr>                     <tr><td><strong>Size:</strong></td><td>100.0 MW / 200.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>nan</td></tr>                     <tr><td><strong>State:</strong></td><td>NT</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>pattern_match</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-12.4634, 130.8456</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_b359e343f5dcaf9ccc88fb1797883bb8.setContent(html_c955ca2ab22b140786b66339c6fbacf5);
+            
+        
+
+        circle_marker_2540de73f5f90382c1fffe05abd61389.bindPopup(popup_b359e343f5dcaf9ccc88fb1797883bb8)
+        ;
+
+        
+    
+    
+            circle_marker_2540de73f5f90382c1fffe05abd61389.bindTooltip(
+                `<div>
+                     Palmerston (NT) - pattern_match
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e1547fd0af585e820f05e0e4b2f95e9b = L.circleMarker(
+                [-31.9505, 115.8605],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_6ed7ba0c53714c2ada9e6069353e3006 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_cace7bc2ef0b25a69d649cafe5351c3f = $(`<div id="html_cace7bc2ef0b25a69d649cafe5351c3f" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Collie BESS</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Operating</td></tr>                     <tr><td><strong>Size:</strong></td><td>500.0 MW / 2000.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2025.0</td></tr>                     <tr><td><strong>State:</strong></td><td>WA</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>pattern_match</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-31.9505, 115.8605</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_6ed7ba0c53714c2ada9e6069353e3006.setContent(html_cace7bc2ef0b25a69d649cafe5351c3f);
+            
+        
+
+        circle_marker_e1547fd0af585e820f05e0e4b2f95e9b.bindPopup(popup_6ed7ba0c53714c2ada9e6069353e3006)
+        ;
+
+        
+    
+    
+            circle_marker_e1547fd0af585e820f05e0e4b2f95e9b.bindTooltip(
+                `<div>
+                     Collie BESS (WA) - pattern_match
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_83e70300d35ecd93610aa92cc632a065 = L.circleMarker(
+                [-31.9505, 115.8605],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_07fcac02f7fb3271cee18edbd3030e1d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_62e559c5e12b50cf2c451265f6e3c314 = $(`<div id="html_62e559c5e12b50cf2c451265f6e3c314" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Merredin BESS</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Construction</td></tr>                     <tr><td><strong>Size:</strong></td><td>nan MW / nan MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>nan</td></tr>                     <tr><td><strong>State:</strong></td><td>WA</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>pattern_match</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-31.9505, 115.8605</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_07fcac02f7fb3271cee18edbd3030e1d.setContent(html_62e559c5e12b50cf2c451265f6e3c314);
+            
+        
+
+        circle_marker_83e70300d35ecd93610aa92cc632a065.bindPopup(popup_07fcac02f7fb3271cee18edbd3030e1d)
+        ;
+
+        
+    
+    
+            circle_marker_83e70300d35ecd93610aa92cc632a065.bindTooltip(
+                `<div>
+                     Merredin BESS (WA) - pattern_match
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0f0ac8c344a895db01a892e42f26a2b2 = L.circleMarker(
+                [-34.9285, 138.6007],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.3, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_f9cfe914c1d23e0d9759172565d7e72d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_020de653c191f8c4167794fa726e8b56 = $(`<div id="html_020de653c191f8c4167794fa726e8b56" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Goyder North</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Construction</td></tr>                     <tr><td><strong>Size:</strong></td><td>226.0 MW / 866.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2029.0</td></tr>                     <tr><td><strong>State:</strong></td><td>SA</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>pattern_match</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-34.9285, 138.6007</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_f9cfe914c1d23e0d9759172565d7e72d.setContent(html_020de653c191f8c4167794fa726e8b56);
+            
+        
+
+        circle_marker_0f0ac8c344a895db01a892e42f26a2b2.bindPopup(popup_f9cfe914c1d23e0d9759172565d7e72d)
+        ;
+
+        
+    
+    
+            circle_marker_0f0ac8c344a895db01a892e42f26a2b2.bindTooltip(
+                `<div>
+                     Goyder North (SA) - pattern_match
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_142d28d3206902953172e1337d2a2707 = L.circleMarker(
+                [-34.9285, 138.6007],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_6055b048c608032abaf9571b80df7496 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d8e45e597ca9f0d03f674fc0e0e80f43 = $(`<div id="html_d8e45e597ca9f0d03f674fc0e0e80f43" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Clare</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Proposed</td></tr>                     <tr><td><strong>Size:</strong></td><td>100.0 MW / 200.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>nan</td></tr>                     <tr><td><strong>State:</strong></td><td>SA</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>pattern_match</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-34.9285, 138.6007</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_6055b048c608032abaf9571b80df7496.setContent(html_d8e45e597ca9f0d03f674fc0e0e80f43);
+            
+        
+
+        circle_marker_142d28d3206902953172e1337d2a2707.bindPopup(popup_6055b048c608032abaf9571b80df7496)
+        ;
+
+        
+    
+    
+            circle_marker_142d28d3206902953172e1337d2a2707.bindTooltip(
+                `<div>
+                     Clare (SA) - pattern_match
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3240d3e1167842b1f4d95f8ca077799f = L.circleMarker(
+                [-35.7333, 143.9167],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.15, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_02879f6dca54bd2a4781168d98ff70e4 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_982a99089da8a382db4994e6d3413dda = $(`<div id="html_982a99089da8a382db4994e6d3413dda" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Kerang</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Announced</td></tr>                     <tr><td><strong>Size:</strong></td><td>103.0 MW / 206.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>nan</td></tr>                     <tr><td><strong>State:</strong></td><td>VIC</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>known_real</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-35.7333, 143.9167</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_02879f6dca54bd2a4781168d98ff70e4.setContent(html_982a99089da8a382db4994e6d3413dda);
+            
+        
+
+        circle_marker_3240d3e1167842b1f4d95f8ca077799f.bindPopup(popup_02879f6dca54bd2a4781168d98ff70e4)
+        ;
+
+        
+    
+    
+            circle_marker_3240d3e1167842b1f4d95f8ca077799f.bindTooltip(
+                `<div>
+                     Kerang (VIC) - known_real
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9d849071c092b031c4089777f382a4cc = L.circleMarker(
+                [-31.9505, 115.8605],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.5, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_25d0e47c82f6c485b14f90368b740706);
+        
+    
+        var popup_a9c4c01f45a74c6330ef73d0703e043e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_bb07de5dd897f01cd574e25b4a4f0bab = $(`<div id="html_bb07de5dd897f01cd574e25b4a4f0bab" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h4 style="margin-top: 0; color: #2c3e50;">Kalgoorlie Regional Renewable Energy Project</h4>                 <table style="width: 100%; border-collapse: collapse;">                     <tr><td><strong>Status:</strong></td><td>Announced</td></tr>                     <tr><td><strong>Size:</strong></td><td>130.0 MW / 300.0 MWh</td></tr>                     <tr><td><strong>Year:</strong></td><td>2027.0</td></tr>                     <tr><td><strong>State:</strong></td><td>WA</td></tr>                     <tr><td><strong>Data Source:</strong></td><td>pattern_match</td></tr>                     <tr><td><strong>Coordinates:</strong></td><td>-31.9505, 115.8605</td></tr>                 </table>             </div>             </div>`)[0];
+                popup_a9c4c01f45a74c6330ef73d0703e043e.setContent(html_bb07de5dd897f01cd574e25b4a4f0bab);
+            
+        
+
+        circle_marker_9d849071c092b031c4089777f382a4cc.bindPopup(popup_a9c4c01f45a74c6330ef73d0703e043e)
+        ;
+
+        
+    
+    
+            circle_marker_9d849071c092b031c4089777f382a4cc.bindTooltip(
+                `<div>
+                     Kalgoorlie Regional Renewable Energy Project (WA) - pattern_match
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            marker_cluster_25d0e47c82f6c485b14f90368b740706.addTo(feature_group_1110a5b3c988191405026080dc1d798b);
+        
+    
+            feature_group_1110a5b3c988191405026080dc1d798b.addTo(map_58e5de60d299a4571eabad31d503b5ba);
+        
+    
+            var feature_group_e4ab764425c950c0308dea8a2ca4ffed = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_96e518a9ca04d5f47d6109d4ca6943bc = L.marker(
+                [-12.4634, 130.8456],
+                {
+}
+            ).addTo(feature_group_e4ab764425c950c0308dea8a2ca4ffed);
+        
+    
+            var icon_602a3574d6a38ca6ac725383ee8c3d4f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "bolt",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e7e94ba39a55cc3b0d5ae7bafce81146 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_51b616372b245e4e066a03610b3d6695 = $(`<div id="html_51b616372b245e4e066a03610b3d6695" style="width: 100.0%; height: 100.0%;"><b>Darwin-Katherine Grid Terminal</b><br>State: Northern Territory<br>Voltage: 132 kV</div>`)[0];
+                popup_e7e94ba39a55cc3b0d5ae7bafce81146.setContent(html_51b616372b245e4e066a03610b3d6695);
+            
+        
+
+        marker_96e518a9ca04d5f47d6109d4ca6943bc.bindPopup(popup_e7e94ba39a55cc3b0d5ae7bafce81146)
+        ;
+
+        
+    
+    
+            marker_96e518a9ca04d5f47d6109d4ca6943bc.bindTooltip(
+                `<div>
+                     Terminal: Darwin-Katherine Grid Terminal
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_96e518a9ca04d5f47d6109d4ca6943bc.setIcon(icon_602a3574d6a38ca6ac725383ee8c3d4f);
+            
+    
+            var marker_0fed20ca8765d3290e3ec64e178c2182 = L.marker(
+                [-12.55, 130.8667],
+                {
+}
+            ).addTo(feature_group_e4ab764425c950c0308dea8a2ca4ffed);
+        
+    
+            var icon_014546cf7d1ff04f03864043e8c2a565 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "bolt",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_00767f4ae05a9ac5dce21d1941d1d320 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_878a9bc081ec12e264ee67cb5fcd43de = $(`<div id="html_878a9bc081ec12e264ee67cb5fcd43de" style="width: 100.0%; height: 100.0%;"><b>Channel Island Power Station Terminal</b><br>State: Northern Territory<br>Voltage: 132 kV</div>`)[0];
+                popup_00767f4ae05a9ac5dce21d1941d1d320.setContent(html_878a9bc081ec12e264ee67cb5fcd43de);
+            
+        
+
+        marker_0fed20ca8765d3290e3ec64e178c2182.bindPopup(popup_00767f4ae05a9ac5dce21d1941d1d320)
+        ;
+
+        
+    
+    
+            marker_0fed20ca8765d3290e3ec64e178c2182.bindTooltip(
+                `<div>
+                     Terminal: Channel Island Power Station Terminal
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0fed20ca8765d3290e3ec64e178c2182.setIcon(icon_014546cf7d1ff04f03864043e8c2a565);
+            
+    
+            var marker_1cccd652b643eae43a674b82aea5c157 = L.marker(
+                [-14.4667, 132.2667],
+                {
+}
+            ).addTo(feature_group_e4ab764425c950c0308dea8a2ca4ffed);
+        
+    
+            var icon_f746e5a753e3c0490f1cdf793689ded1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "bolt",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2fb380a29f2c374c6444968c0e915c86 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_2df8ced0c39e4b716c849e610cc2db23 = $(`<div id="html_2df8ced0c39e4b716c849e610cc2db23" style="width: 100.0%; height: 100.0%;"><b>Katherine Terminal</b><br>State: Northern Territory<br>Voltage: 66 kV</div>`)[0];
+                popup_2fb380a29f2c374c6444968c0e915c86.setContent(html_2df8ced0c39e4b716c849e610cc2db23);
+            
+        
+
+        marker_1cccd652b643eae43a674b82aea5c157.bindPopup(popup_2fb380a29f2c374c6444968c0e915c86)
+        ;
+
+        
+    
+    
+            marker_1cccd652b643eae43a674b82aea5c157.bindTooltip(
+                `<div>
+                     Terminal: Katherine Terminal
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1cccd652b643eae43a674b82aea5c157.setIcon(icon_f746e5a753e3c0490f1cdf793689ded1);
+            
+    
+            var marker_05dc0f1ebcd1a5959e9f44e92a0eef73 = L.marker(
+                [-23.698, 133.8807],
+                {
+}
+            ).addTo(feature_group_e4ab764425c950c0308dea8a2ca4ffed);
+        
+    
+            var icon_3fed6a83f88eaa9afa454534a4a52203 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "bolt",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a66c563f70f491877a1306eb0024c141 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_7c82fb78a9352ac4072e2528dcacf379 = $(`<div id="html_7c82fb78a9352ac4072e2528dcacf379" style="width: 100.0%; height: 100.0%;"><b>Alice Springs Terminal</b><br>State: Northern Territory<br>Voltage: 132 kV</div>`)[0];
+                popup_a66c563f70f491877a1306eb0024c141.setContent(html_7c82fb78a9352ac4072e2528dcacf379);
+            
+        
+
+        marker_05dc0f1ebcd1a5959e9f44e92a0eef73.bindPopup(popup_a66c563f70f491877a1306eb0024c141)
+        ;
+
+        
+    
+    
+            marker_05dc0f1ebcd1a5959e9f44e92a0eef73.bindTooltip(
+                `<div>
+                     Terminal: Alice Springs Terminal
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_05dc0f1ebcd1a5959e9f44e92a0eef73.setIcon(icon_3fed6a83f88eaa9afa454534a4a52203);
+            
+    
+            var marker_8528780f80e7c21a07c1ed6b0403eda1 = L.marker(
+                [-19.65, 134.2],
+                {
+}
+            ).addTo(feature_group_e4ab764425c950c0308dea8a2ca4ffed);
+        
+    
+            var icon_d9c55cb31101dfd86bddbc6b587ac041 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "bolt",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fa4b337e4b2b5b13218e9a86a18870cd = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_eaa12a54cafd51ef515bac906fdd939f = $(`<div id="html_eaa12a54cafd51ef515bac906fdd939f" style="width: 100.0%; height: 100.0%;"><b>Tennant Creek Terminal</b><br>State: Northern Territory<br>Voltage: 66 kV</div>`)[0];
+                popup_fa4b337e4b2b5b13218e9a86a18870cd.setContent(html_eaa12a54cafd51ef515bac906fdd939f);
+            
+        
+
+        marker_8528780f80e7c21a07c1ed6b0403eda1.bindPopup(popup_fa4b337e4b2b5b13218e9a86a18870cd)
+        ;
+
+        
+    
+    
+            marker_8528780f80e7c21a07c1ed6b0403eda1.bindTooltip(
+                `<div>
+                     Terminal: Tennant Creek Terminal
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8528780f80e7c21a07c1ed6b0403eda1.setIcon(icon_d9c55cb31101dfd86bddbc6b587ac041);
+            
+    
+            feature_group_e4ab764425c950c0308dea8a2ca4ffed.addTo(map_58e5de60d299a4571eabad31d503b5ba);
+        
+    
+            var layer_control_7d5a3157643720de409e282ea7478b40_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_e9e200c88e239128f645ddf5815b6c80,
+                    "Light Mode" : tile_layer_beee6f038dd31437c79367683bf3ad37,
+                    "Light Mode (Carto)" : tile_layer_8cfcca46b1f57be2eece14b3fefb61f5,
+                    "Dark Mode" : tile_layer_155bbc1ad7e9f662363d9b647b1280d3,
+                    "Terrain Mode" : tile_layer_9b94729d816284526d7d31fda5b6bffa,
+                },
+                overlays :  {
+                    "Battery Projects (42 researched)" : feature_group_1110a5b3c988191405026080dc1d798b,
+                    "Terminal Stations" : feature_group_e4ab764425c950c0308dea8a2ca4ffed,
+                },
+            };
+            let layer_control_7d5a3157643720de409e282ea7478b40 = L.control.layers(
+                layer_control_7d5a3157643720de409e282ea7478b40_layers.base_layers,
+                layer_control_7d5a3157643720de409e282ea7478b40_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_58e5de60d299a4571eabad31d503b5ba);
+
+        
+    
+            L.control.fullscreen(
+                {
+  "position": "topleft",
+  "title": "Full Screen",
+  "titleCancel": "Exit Full Screen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_58e5de60d299a4571eabad31d503b5ba);
+        
+    
+            var tile_layer_8b8a20587867ef583b766aefe20dc7ab = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors", "detect_retina": false, "max_native_zoom": 19, "max_zoom": 19, "min_zoom": 0, "no_wrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            );
+            var mini_map_93117a2414178e407c809e930a3389d3 = new L.Control.MiniMap(
+                tile_layer_8b8a20587867ef583b766aefe20dc7ab,
+                {
+  "position": "bottomright",
+  "width": 150,
+  "height": 150,
+  "collapsedWidth": 25,
+  "collapsedHeight": 25,
+  "zoomLevelOffset": -5,
+  "centerFixed": false,
+  "zoomAnimation": false,
+  "toggleDisplay": false,
+  "autoToggleDisplay": false,
+  "minimized": false,
+}
+            );
+            map_58e5de60d299a4571eabad31d503b5ba.addControl(mini_map_93117a2414178e407c809e930a3389d3);
+        
+    
+            var polygon_711f61e4d9232eeaec3e5dcbb2325c45 = L.polygon(
+                [[-10.05, 142.0], [-10.05, 153.0], [-39.0, 153.0], [-39.0, 113.0], [-10.05, 113.0], [-10.05, 142.0]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_58e5de60d299a4571eabad31d503b5ba);
+        
+    
+        var popup_b2b3c049043720cbad425a64fd91f93a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0c8c3111ea0a69e0c5afb5f94ec1fa0b = $(`<div id="html_0c8c3111ea0a69e0c5afb5f94ec1fa0b" style="width: 100.0%; height: 100.0%;">Australia</div>`)[0];
+                popup_b2b3c049043720cbad425a64fd91f93a.setContent(html_0c8c3111ea0a69e0c5afb5f94ec1fa0b);
+            
+        
+
+        polygon_711f61e4d9232eeaec3e5dcbb2325c45.bindPopup(popup_b2b3c049043720cbad425a64fd91f93a)
+        ;
+
+        
+    
+</script>
+</html>

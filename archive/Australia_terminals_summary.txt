@@ -1,0 +1,110 @@
+AUSTRALIAN TERMINALS SUMMARY
+Generated: 2026-04-08 16:05:12
+============================================================
+
+Total terminals: 90
+
+TERMINALS BY STATE:
+----------------------------------------
+Australian Capital Territory: 1
+New South Wales: 4
+Northern Territory: 2
+Queensland: 7
+South Australia: 2
+Tasmania: 4
+Victoria: 47
+Western Australia: 23
+
+
+TERMINAL LIST:
+----------------------------------------
+Canberra (Australian Capital Territory) - Lat: -35.2809, Lon: 149.13
+Liddell (New South Wales) - Lat: -32.3712280079999, Lon: 150.975044007
+Moree Solar (New South Wales) - Lat: -29.5727628189999, Lon: 149.860739678
+Tallawarra (New South Wales) - Lat: -34.5222346959999, Lon: 150.807159121
+Upper Tumut (New South Wales) - Lat: -35.910894083, Lon: 148.386042591
+Darwin (Northern Territory) - Lat: -12.4628, Lon: 130.8417
+Katherine (Northern Territory) - Lat: -14.4667, Lon: 132.2667
+Bowen North (Queensland) - Lat: -20.0178178649999, Lon: 148.167520648
+Cairns Terminal (Queensland) - Lat: -16.9462411229999, Lon: 145.755070207
+Gladstone (Queensland) - Lat: -23.849778586, Lon: 151.216681575
+Millmerran (Queensland) - Lat: -27.965235161, Lon: 151.274319079
+Oakey (Queensland) - Lat: -27.4195918889999, Lon: 151.679513829
+Swanbank A (Queensland) - Lat: -27.658245425, Lon: 152.812013533
+Swanbank E (Queensland) - Lat: -27.6551516599999, Lon: 152.81894569
+Penola West (South Australia) - Lat: -37.4570460899999, Lon: 140.781714292
+Whyalla (South Australia) - Lat: -33.00991206, Lon: 137.576689851
+Basslink Cable terminal (Tasmania) - Lat: -41.0426690629999, Lon: 146.869144085
+Meadowbank (Tasmania) - Lat: -42.609519002, Lon: 146.846334489
+Tarraleah (Tasmania) - Lat: -42.300375561, Lon: 146.457790639
+Tungatin (Tasmania) - Lat: -42.2976774699999, Lon: 146.457214611
+Ararat (Victoria) - Lat: -37.838847, Lon: 143.245636
+Axedale (Victoria) - Lat: -36.725225, Lon: 144.54545
+Ballarat (Victoria) - Lat: -37.567367901, Lon: 143.921861893
+Bendigo (Victoria) - Lat: -37.037044, Lon: 144.253589
+Berrybank (Victoria) - Lat: -36.784025, Lon: 143.45285
+Brooklyn (Victoria) - Lat: -37.772669, Lon: 144.861786
+Bulgana (Victoria) - Lat: -37.825967, Lon: 142.985036
+Carwarp (Victoria) - Lat: -37.999733, Lon: 142.234786
+Clover (Victoria) - Lat: -36.7857703559999, Lon: 147.219451235
+Cranbourne (Victoria) - Lat: -34.499106, Lon: 145.266433
+Cressy (Victoria) - Lat: -37.120567, Lon: 143.752064
+Dederang (Victoria) - Lat: -37.777564, Lon: 146.990814
+Deer Park (Victoria) - Lat: -37.729953, Lon: 144.735572
+East Rowville (Victoria) - Lat: -37.825192, Lon: 145.236342
+Elaine (Victoria) - Lat: -37.729939551, Lon: 144.011541476
+Fishermans Bend (Victoria) - Lat: -36.426831, Lon: 144.929431
+Frankston Terminal (Victoria) - Lat: -38.16294196, Lon: 145.16846103
+Golden Plains (Victoria) - Lat: -38.082625, Lon: 144.338497
+Goorambat East (Victoria) - Lat: -36.493503, Lon: 145.925653
+Haunted Gully (Victoria) - Lat: -36.722206, Lon: 143.312614
+Hazelwood (Victoria) - Lat: -38.180772, Lon: 146.428342
+Hazelwood PS (Victoria) - Lat: -38.281172, Lon: 146.392264
+Heywood (Victoria) - Lat: -38.276922, Lon: 141.639092
+Horsham (Victoria) - Lat: -37.941128, Lon: 142.247589
+Kerang (Victoria) - Lat: -35.030217, Lon: 143.933994
+Kiamal (Victoria) - Lat: -35.73, Lon: 142.293606
+Koorangie (Victoria) - Lat: -37.738239, Lon: 143.753333
+Loy Yang PS (Victoria) - Lat: -37.877828, Lon: 146.573861
+Moorabool (Victoria) - Lat: -38.062219, Lon: 144.296808
+Mortlake (Victoria) - Lat: -36.432683, Lon: 142.670381
+Morwell (Victoria) - Lat: -37.840536, Lon: 146.420847
+Murra Warra (Victoria) - Lat: -38.257164, Lon: 142.319606
+Newport (Victoria) - Lat: -36.341389, Lon: 144.894214
+Pine Lodge (Victoria) - Lat: -37.674203, Lon: 145.570008
+Plumpton (Victoria) - Lat: -34.291842, Lon: 144.734453
+Red Cliffs (Victoria) - Lat: -37.929281, Lon: 142.239322
+Shepparton (Victoria) - Lat: -37.644483, Lon: 145.414578
+Somerton (Victoria) - Lat: -37.6313563319999, Lon: 144.952983348
+Sydenham (Victoria) - Lat: -38.267861, Lon: 144.747214
+Tarrone (Victoria) - Lat: -37.748069, Lon: 142.181072
+Templestowe (Victoria) - Lat: -37.6937, Lon: 145.170536
+Terang (Victoria) - Lat: -38.179169, Lon: 142.932311
+Tyabb (Victoria) - Lat: -38.232969, Lon: 145.201553
+Waubra (Victoria) - Lat: -34.784858, Lon: 143.605914
+Wemen (Victoria) - Lat: -37.800342, Lon: 142.521461
+West Melbourne (Victoria) - Lat: -36.154814, Lon: 144.934853
+Wodonga (Victoria) - Lat: -38.174139, Lon: 146.950147
+Bluewaters (Western Australia) - Lat: -33.3318622049999, Lon: 116.23383155
+Cataby (Western Australia) - Lat: -30.6516451809999, Lon: 115.457653928
+Cockburn Terminal (Western Australia) - Lat: -32.2003091519999, Lon: 115.776074823
+Collgar (Western Australia) - Lat: -31.5420752869999, Lon: 118.456602576
+Collie (Western Australia) - Lat: -33.340900715, Lon: 116.261161243
+East Perth Terminal (Western Australia) - Lat: -31.945646606, Lon: 115.87899148
+Guildford (Western Australia) - Lat: -31.902078111, Lon: 116.003371239
+Kwinana Power Partnership (Western Australia) - Lat: -32.2231186609999, Lon: 115.766310608
+Landwehr (Western Australia) - Lat: -32.89878629, Lon: 115.817034082
+Merredin Terminal (Western Australia) - Lat: -31.539639441, Lon: 118.227438265
+Mount Lawley (Western Australia) - Lat: -31.916655404, Lon: 115.867388267
+Mungarra (Western Australia) - Lat: -28.890117502, Lon: 115.118634973
+Neerabup (Western Australia) - Lat: -31.681789158, Lon: 115.821965624
+Northern (Western Australia) - Lat: -31.8511804579999, Lon: 115.892350712
+Oakley (Western Australia) - Lat: -32.6470344969999, Lon: 115.896123666
+Pinjar (Western Australia) - Lat: -31.5576615209999, Lon: 115.822390195
+Shotts (Western Australia) - Lat: -33.3178645899999, Lon: 116.275894248
+South Fremantle (Western Australia) - Lat: -32.092071658, Lon: 115.758723029
+Three Springs (Western Australia) - Lat: -29.519223607, Lon: 115.796186428
+Wagerup (Western Australia) - Lat: -32.916238134, Lon: 115.922078907
+Wells Terminal (Western Australia) - Lat: -32.7172977719999, Lon: 116.316536748
+West Kalgoorlie (Western Australia) - Lat: -30.7813321199999, Lon: 121.42400078
+Western Terminal (Western Australia) - Lat: -31.9565995689999, Lon: 115.790298216

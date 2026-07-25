@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Australian Terminals Map</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin=""/>
+    
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin=""></script>
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        #map {
+            width: 100%;
+            height: 100vh;
+        }
+        .info {
+            padding: 6px 8px;
+            font: 14px/16px Arial, Helvetica, sans-serif;
+            background: white;
+            background: rgba(255,255,255,0.8);
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            border-radius: 5px;
+        }
+        .info h4 {
+            margin: 0 0 5px;
+            color: #777;
+        }
+        .legend {
+            line-height: 18px;
+            color: #555;
+        }
+        .legend i {
+            width: 18px;
+            height: 18px;
+            float: left;
+            margin-right: 8px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    
+    <script>
+        // Create map centered on Australia
+        var map = L.map('map').setView([-25.2744, 133.7751], 4);
+        
+        // Add OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+        
+        // Terminal data
+        var terminals = [{"name": "Canberra Terminal", "latitude": -35.2809, "longitude": 149.13, "state": "Australian Capital Territory", "locality": "Canberra", "source": "Known"}, {"name": "Liddell", "latitude": -32.3712280079999, "longitude": 150.975044007, "state": "New South Wales", "locality": "Muswellbrook", "source": "Geoscience Australia"}, {"name": "Moree Solar", "latitude": -29.5727628189999, "longitude": 149.860739678, "state": "New South Wales", "locality": "Moree", "source": "Geoscience Australia"}, {"name": "Newcastle Terminal", "latitude": -32.9283, "longitude": 151.7817, "state": "New South Wales", "locality": "Newcastle", "source": "Known"}, {"name": "Sydney Terminal", "latitude": -33.8688, "longitude": 151.2093, "state": "New South Wales", "locality": "Sydney", "source": "Known"}, {"name": "Tallawarra", "latitude": -34.5222346959999, "longitude": 150.807159121, "state": "New South Wales", "locality": "Yallah", "source": "Geoscience Australia"}, {"name": "Upper Tumut", "latitude": -35.910894083, "longitude": 148.386042591, "state": "New South Wales", "locality": "Cabramurra", "source": "Geoscience Australia"}, {"name": "Wollongong Terminal", "latitude": -34.4249, "longitude": 150.8931, "state": "New South Wales", "locality": "Wollongong", "source": "Known"}, {"name": "Alice Springs Terminal", "latitude": -23.698, "longitude": 133.8807, "state": "Northern Territory", "locality": "Alice Springs", "source": "Known"}, {"name": "Darwin Terminal", "latitude": -12.4628, "longitude": 130.8417, "state": "Northern Territory", "locality": "Darwin", "source": "Known"}, {"name": "Bowen North", "latitude": -20.0178178649999, "longitude": 148.167520648, "state": "Queensland", "locality": "Bowen", "source": "Geoscience Australia"}, {"name": "Brisbane Terminal", "latitude": -27.4698, "longitude": 153.0251, "state": "Queensland", "locality": "Brisbane", "source": "Known"}, {"name": "Cairns Terminal", "latitude": -16.9462411229999, "longitude": 145.755070207, "state": "Queensland", "locality": "Portsmith", "source": "Geoscience Australia"}, {"name": "Gladstone", "latitude": -23.849778586, "longitude": 151.216681575, "state": "Queensland", "locality": "Callemondah", "source": "Geoscience Australia"}, {"name": "Millmerran", "latitude": -27.965235161, "longitude": 151.274319079, "state": "Queensland", "locality": "Clontarf (Toowoomba)", "source": "Geoscience Australia"}, {"name": "Oakey", "latitude": -27.4195918889999, "longitude": 151.679513829, "state": "Queensland", "locality": "Oakey", "source": "Geoscience Australia"}, {"name": "Swanbank A", "latitude": -27.658245425, "longitude": 152.812013533, "state": "Queensland", "locality": "Swanbank", "source": "Geoscience Australia"}, {"name": "Swanbank E", "latitude": -27.6551516599999, "longitude": 152.81894569, "state": "Queensland", "locality": "Swanbank", "source": "Geoscience Australia"}, {"name": "Townsville Terminal", "latitude": -19.259, "longitude": 146.8169, "state": "Queensland", "locality": "Townsville", "source": "Known"}, {"name": "Adelaide Terminal", "latitude": -34.9285, "longitude": 138.6007, "state": "South Australia", "locality": "Adelaide", "source": "Known"}, {"name": "Penola West", "latitude": -37.4570460899999, "longitude": 140.781714292, "state": "South Australia", "locality": "Monbulla", "source": "Geoscience Australia"}, {"name": "Port Augusta Terminal", "latitude": -32.493, "longitude": 137.772, "state": "South Australia", "locality": "Port Augusta", "source": "Known"}, {"name": "Whyalla", "latitude": -33.00991206, "longitude": 137.576689851, "state": "South Australia", "locality": "Whyalla Barson", "source": "Geoscience Australia"}, {"name": "Basslink Cable terminal", "latitude": -41.0426690629999, "longitude": 146.869144085, "state": "Tasmania", "locality": "Low Head", "source": "Geoscience Australia"}, {"name": "Hobart Terminal", "latitude": -42.8821, "longitude": 147.3272, "state": "Tasmania", "locality": "Hobart", "source": "Known"}, {"name": "Launceston Terminal", "latitude": -41.4332, "longitude": 147.1441, "state": "Tasmania", "locality": "Launceston", "source": "Known"}, {"name": "Meadowbank", "latitude": -42.609519002, "longitude": 146.846334489, "state": "Tasmania", "locality": "Meadowbank", "source": "Geoscience Australia"}, {"name": "Tarraleah", "latitude": -42.300375561, "longitude": 146.457790639, "state": "Tasmania", "locality": "Tarraleah", "source": "Geoscience Australia"}, {"name": "Tungatin", "latitude": -42.2976774699999, "longitude": 146.457214611, "state": "Tasmania", "locality": "Tarraleah", "source": "Geoscience Australia"}, {"name": "Ararat", "latitude": -37.838847, "longitude": 143.245636, "state": "Victoria", "locality": "Ararat", "source": "AEMO Victoria"}, {"name": "Axedale", "latitude": -36.725225, "longitude": 144.54545, "state": "Victoria", "locality": "Axedale", "source": "AEMO Victoria"}, {"name": "Ballarat", "latitude": -37.885608, "longitude": 143.921856, "state": "Victoria", "locality": "Ballarat", "source": "AEMO Victoria"}, {"name": "Bendigo", "latitude": -37.037044, "longitude": 144.253589, "state": "Victoria", "locality": "Bendigo", "source": "AEMO Victoria"}, {"name": "Berrybank", "latitude": -36.784025, "longitude": 143.45285, "state": "Victoria", "locality": "Berrybank", "source": "AEMO Victoria"}, {"name": "Bookaar", "latitude": -38.1333, "longitude": 143.1, "state": "Victoria", "locality": "Bookaar", "source": "AEMO Victoria"}, {"name": "Brooklyn", "latitude": -37.772669, "longitude": 144.861786, "state": "Victoria", "locality": "Brooklyn", "source": "AEMO Victoria"}, {"name": "Bulgana", "latitude": -37.825967, "longitude": 142.985036, "state": "Victoria", "locality": "Bulgana", "source": "AEMO Victoria"}, {"name": "Carwarp", "latitude": -37.999733, "longitude": 142.234786, "state": "Victoria", "locality": "Carwarp", "source": "AEMO Victoria"}, {"name": "Clover", "latitude": -36.7857703559999, "longitude": 147.219451235, "state": "Victoria", "locality": "Bogong", "source": "Geoscience Australia"}, {"name": "Cranbourne", "latitude": -34.499106, "longitude": 145.266433, "state": "Victoria", "locality": "Cranbourne", "source": "AEMO Victoria"}, {"name": "Cressy", "latitude": -37.120567, "longitude": 143.752064, "state": "Victoria", "locality": "Cressy", "source": "AEMO Victoria"}, {"name": "Crowlands", "latitude": -37.4333, "longitude": 143.0833, "state": "Victoria", "locality": "Crowlands", "source": "AEMO Victoria"}, {"name": "Dederang", "latitude": -37.777564, "longitude": 146.990814, "state": "Victoria", "locality": "Dederang", "source": "AEMO Victoria"}, {"name": "Deer Park", "latitude": -37.729953, "longitude": 144.735572, "state": "Victoria", "locality": "Deer Park", "source": "AEMO Victoria"}, {"name": "East Rowville", "latitude": -37.825192, "longitude": 145.236342, "state": "Victoria", "locality": "East Rowville", "source": "AEMO Victoria"}, {"name": "Elaine", "latitude": -37.223708, "longitude": 144.0, "state": "Victoria", "locality": "Elaine", "source": "AEMO Victoria"}, {"name": "Fishermans Bend", "latitude": -36.426831, "longitude": 144.929431, "state": "Victoria", "locality": "Fishermans Bend", "source": "AEMO Victoria"}, {"name": "Frankston Terminal", "latitude": -38.16294196, "longitude": 145.16846103, "state": "Victoria", "locality": "Langwarrin", "source": "Geoscience Australia"}, {"name": "Glenrowan", "latitude": -38.082625, "longitude": 146.0, "state": "Victoria", "locality": "Glenrowan", "source": "AEMO Victoria"}, {"name": "Gnarwarre", "latitude": -38.007833, "longitude": 144.0, "state": "Victoria", "locality": "Gnarwarre", "source": "AEMO Victoria"}, {"name": "Golden Plains", "latitude": -38.082625, "longitude": 144.338497, "state": "Victoria", "locality": "Golden Plains", "source": "AEMO Victoria"}, {"name": "Goorambat East", "latitude": -36.493503, "longitude": 145.925653, "state": "Victoria", "locality": "Goorambat East", "source": "AEMO Victoria"}, {"name": "Haunted Gully", "latitude": -36.722206, "longitude": 143.312614, "state": "Victoria", "locality": "Haunted Gully", "source": "AEMO Victoria"}, {"name": "Hazelwood", "latitude": -38.180772, "longitude": 146.428342, "state": "Victoria", "locality": "Hazelwood", "source": "AEMO Victoria"}, {"name": "Hazelwood PS", "latitude": -38.281172, "longitude": 146.392264, "state": "Victoria", "locality": "Hazelwood PS", "source": "AEMO Victoria"}, {"name": "Heywood", "latitude": -38.276922, "longitude": 141.639092, "state": "Victoria", "locality": "Heywood", "source": "AEMO Victoria"}, {"name": "Horsham", "latitude": -37.941128, "longitude": 142.247589, "state": "Victoria", "locality": "Horsham", "source": "AEMO Victoria"}, {"name": "Jeeralang", "latitude": -38.3667, "longitude": 146.4167, "state": "Victoria", "locality": "Jeeralang", "source": "AEMO Victoria"}, {"name": "Kerang", "latitude": -35.030217, "longitude": 143.933994, "state": "Victoria", "locality": "Kerang", "source": "AEMO Victoria"}, {"name": "Kiamal", "latitude": -35.73, "longitude": 142.293606, "state": "Victoria", "locality": "Kiamal", "source": "AEMO Victoria"}, {"name": "Koorangie", "latitude": -37.738239, "longitude": 143.753333, "state": "Victoria", "locality": "Koorangie", "source": "AEMO Victoria"}, {"name": "Loy Yang PS", "latitude": -37.877828, "longitude": 146.573861, "state": "Victoria", "locality": "Loy Yang PS", "source": "AEMO Victoria"}, {"name": "Moorabool", "latitude": -38.062219, "longitude": 144.296808, "state": "Victoria", "locality": "Moorabool", "source": "AEMO Victoria"}, {"name": "Mortlake", "latitude": -36.432683, "longitude": 142.670381, "state": "Victoria", "locality": "Mortlake", "source": "AEMO Victoria"}, {"name": "Morwell", "latitude": -37.840536, "longitude": 146.420847, "state": "Victoria", "locality": "Morwell", "source": "AEMO Victoria"}, {"name": "Mount Beauty", "latitude": -38.037, "longitude": 147.0, "state": "Victoria", "locality": "Mount Beauty", "source": "AEMO Victoria"}, {"name": "Murra Warra", "latitude": -38.257164, "longitude": 142.319606, "state": "Victoria", "locality": "Murra Warra", "source": "AEMO Victoria"}, {"name": "Newport", "latitude": -36.341389, "longitude": 144.894214, "state": "Victoria", "locality": "Newport", "source": "AEMO Victoria"}, {"name": "Pine Lodge", "latitude": -37.674203, "longitude": 145.570008, "state": "Victoria", "locality": "Pine Lodge", "source": "AEMO Victoria"}, {"name": "Plumpton", "latitude": -34.291842, "longitude": 144.734453, "state": "Victoria", "locality": "Plumpton", "source": "AEMO Victoria"}, {"name": "Portland", "latitude": -38.3458, "longitude": 141.6117, "state": "Victoria", "locality": "Portland", "source": "AEMO Victoria"}, {"name": "Red Cliffs", "latitude": -37.929281, "longitude": 142.239322, "state": "Victoria", "locality": "Red Cliffs", "source": "AEMO Victoria"}, {"name": "Rowville", "latitude": -37.9333, "longitude": 145.2333, "state": "Victoria", "locality": "Rowville", "source": "AEMO Victoria"}, {"name": "Shepparton", "latitude": -37.644483, "longitude": 145.414578, "state": "Victoria", "locality": "Shepparton", "source": "AEMO Victoria"}, {"name": "Somerton", "latitude": -37.6313563319999, "longitude": 144.952983348, "state": "Victoria", "locality": "Somerton", "source": "Geoscience Australia"}, {"name": "South Morang", "latitude": -37.928183, "longitude": 145.0, "state": "Victoria", "locality": "South Morang", "source": "AEMO Victoria"}, {"name": "Springvale", "latitude": -37.676164, "longitude": 145.0, "state": "Victoria", "locality": "Springvale", "source": "AEMO Victoria"}, {"name": "Sydenham", "latitude": -38.267861, "longitude": 144.747214, "state": "Victoria", "locality": "Sydenham", "source": "AEMO Victoria"}, {"name": "Tarrone", "latitude": -37.748069, "longitude": 142.181072, "state": "Victoria", "locality": "Tarrone", "source": "AEMO Victoria"}, {"name": "Templestowe", "latitude": -37.6937, "longitude": 145.170536, "state": "Victoria", "locality": "Templestowe", "source": "AEMO Victoria"}, {"name": "Terang", "latitude": -38.179169, "longitude": 142.932311, "state": "Victoria", "locality": "Terang", "source": "AEMO Victoria"}, {"name": "Tyabb", "latitude": -38.232969, "longitude": 145.201553, "state": "Victoria", "locality": "Tyabb", "source": "AEMO Victoria"}, {"name": "Waubra", "latitude": -34.784858, "longitude": 143.605914, "state": "Victoria", "locality": "Waubra", "source": "AEMO Victoria"}, {"name": "Wemen", "latitude": -37.800342, "longitude": 142.521461, "state": "Victoria", "locality": "Wemen", "source": "AEMO Victoria"}, {"name": "West Melbourne", "latitude": -36.154814, "longitude": 144.934853, "state": "Victoria", "locality": "West Melbourne", "source": "AEMO Victoria"}, {"name": "Wodonga", "latitude": -38.174139, "longitude": 146.950147, "state": "Victoria", "locality": "Wodonga", "source": "AEMO Victoria"}, {"name": "Bluewaters", "latitude": -33.3318622049999, "longitude": 116.23383155, "state": "Western Australia", "locality": "Palmer", "source": "Geoscience Australia"}, {"name": "Cataby", "latitude": -30.6516451809999, "longitude": 115.457653928, "state": "Western Australia", "locality": "Cooljarloo", "source": "Geoscience Australia"}, {"name": "Cockburn Terminal", "latitude": -32.2003091519999, "longitude": 115.776074823, "state": "Western Australia", "locality": "Naval Base", "source": "Geoscience Australia"}, {"name": "Collgar", "latitude": -31.5420752869999, "longitude": 118.456602576, "state": "Western Australia", "locality": "Norpa", "source": "Geoscience Australia"}, {"name": "Collie", "latitude": -33.340900715, "longitude": 116.261161243, "state": "Western Australia", "locality": "Palmer", "source": "Geoscience Australia"}, {"name": "East Perth Terminal", "latitude": -31.945646606, "longitude": 115.87899148, "state": "Western Australia", "locality": "East Perth", "source": "Geoscience Australia"}, {"name": "Geraldton Terminal", "latitude": -28.7786, "longitude": 114.6146, "state": "Western Australia", "locality": "Geraldton", "source": "Known"}, {"name": "Guildford", "latitude": -31.902078111, "longitude": 116.003371239, "state": "Western Australia", "locality": "Hazelmere", "source": "Geoscience Australia"}, {"name": "Kwinana Power Partnership", "latitude": -32.2231186609999, "longitude": 115.766310608, "state": "Western Australia", "locality": "Kwinana Beach", "source": "Geoscience Australia"}, {"name": "Landwehr", "latitude": -32.89878629, "longitude": 115.817034082, "state": "Western Australia", "locality": "Wagerup", "source": "Geoscience Australia"}, {"name": "Merredin Terminal", "latitude": -31.539639441, "longitude": 118.227438265, "state": "Western Australia", "locality": "Merredin", "source": "Geoscience Australia"}, {"name": "Mount Lawley", "latitude": -31.916655404, "longitude": 115.867388267, "state": "Western Australia", "locality": "Inglewood", "source": "Geoscience Australia"}, {"name": "Mungarra", "latitude": -28.890117502, "longitude": 115.118634973, "state": "Western Australia", "locality": "West Casuarinas", "source": "Geoscience Australia"}, {"name": "Neerabup", "latitude": -31.681789158, "longitude": 115.821965624, "state": "Western Australia", "locality": "Pinjar", "source": "Geoscience Australia"}, {"name": "Northern", "latitude": -31.8511804579999, "longitude": 115.892350712, "state": "Western Australia", "locality": "Malaga", "source": "Geoscience Australia"}, {"name": "Oakley", "latitude": -32.6470344969999, "longitude": 115.896123666, "state": "Western Australia", "locality": "Fairbridge", "source": "Geoscience Australia"}, {"name": "Perth Terminal", "latitude": -31.9505, "longitude": 115.8605, "state": "Western Australia", "locality": "Perth", "source": "Known"}, {"name": "Pinjar", "latitude": -31.5576615209999, "longitude": 115.822390195, "state": "Western Australia", "locality": "Pinjar", "source": "Geoscience Australia"}, {"name": "Shotts", "latitude": -33.3178645899999, "longitude": 116.275894248, "state": "Western Australia", "locality": "Palmer", "source": "Geoscience Australia"}, {"name": "South Fremantle", "latitude": -32.092071658, "longitude": 115.758723029, "state": "Western Australia", "locality": "North Coogee", "source": "Geoscience Australia"}, {"name": "Three Springs", "latitude": -29.519223607, "longitude": 115.796186428, "state": "Western Australia", "locality": "Womarden", "source": "Geoscience Australia"}, {"name": "Wagerup", "latitude": -32.916238134, "longitude": 115.922078907, "state": "Western Australia", "locality": "Wagerup", "source": "Geoscience Australia"}, {"name": "Wells Terminal", "latitude": -32.7172977719999, "longitude": 116.316536748, "state": "Western Australia", "locality": "Mount Wells", "source": "Geoscience Australia"}, {"name": "West Kalgoorlie", "latitude": -30.7813321199999, "longitude": 121.42400078, "state": "Western Australia", "locality": "Feysville", "source": "Geoscience Australia"}, {"name": "Western Terminal", "latitude": -31.9565995689999, "longitude": 115.790298216, "state": "Western Australia", "locality": "Mount Claremont", "source": "Geoscience Australia"}];
+        
+        // Color coding by state
+        var stateColors = {
+            'New South Wales': '#1f77b4',
+            'Victoria': '#2ca02c',
+            'Queensland': '#d62728',
+            'South Australia': '#9467bd',
+            'Western Australia': '#ff7f0e',
+            'Tasmania': '#8c564b',
+            'Northern Territory': '#1f77b4',
+            'Australian Capital Territory': '#e377c2'
+        };
+        
+        // Add markers
+        terminals.forEach(function(terminal) {
+            var marker = L.marker([terminal.latitude, terminal.longitude])
+                .bindPopup(
+                    '<b>' + terminal.name + '</b><br>' +
+                    '<b>State:</b> ' + terminal.state + '<br>' +
+                    '<b>Locality:</b> ' + terminal.locality + '<br>' +
+                    '<b>Source:</b> ' + terminal.source + '<br>' +
+                    '<b>Coordinates:</b> ' + terminal.latitude.toFixed(6) + ', ' + terminal.longitude.toFixed(6)
+                );
+            
+            // Add custom icon based on state
+            var icon = L.divIcon({
+                html: '<div style="background-color: ' + (stateColors[terminal.state] || '#666') + 
+                      '; width: 12px; height: 12px; border-radius: 50%; border: 2px solid white;"></div>',
+                className: 'custom-marker',
+                iconSize: [16, 16]
+            });
+            
+            marker.setIcon(icon);
+            marker.addTo(map);
+        });
+        
+        // Add legend
+        var legend = L.control({position: 'bottomright'});
+        
+        legend.onAdd = function (map) {
+            var div = L.DomUtil.create('div', 'info legend');
+            div.innerHTML = '<h4>Terminals by State</h4>';
+            
+            for (var state in stateColors) {
+                div.innerHTML +=
+                    '<i style="background:' + stateColors[state] + '"></i> ' + state + '<br>';
+            }
+            
+            return div;
+        };
+        
+        legend.addTo(map);
+        
+        // Add info box
+        var info = L.control({position: 'topleft'});
+        
+        info.onAdd = function (map) {
+            this._div = L.DomUtil.create('div', 'info');
+            this.update();
+            return this._div;
+        };
+        
+        info.update = function (props) {
+            this._div.innerHTML = '<h4>Australian Terminals</h4>' + 
+                'Total: ' + terminals.length + ' terminals<br>' +
+                'Click on any marker for details';
+        };
+        
+        info.addTo(map);
+    </script>
+</body>
+</html>

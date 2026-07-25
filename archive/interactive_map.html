@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Australia Battery & Terminal Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        #map {
+            height: 100vh;
+            width: 100%;
+        }
+        .sidebar {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 300px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .legend {
+            margin-top: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+        }
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            border: 1px solid #333;
+            border-radius: 3px;
+        }
+        .info-panel {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            max-width: 400px;
+            display: none;
+        }
+        .info-panel h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        .info-panel table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .info-panel td {
+            padding: 5px;
+            border-bottom: 1px solid #eee;
+        }
+        .info-panel td:first-child {
+            font-weight: bold;
+            width: 120px;
+        }
+        .close-btn {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            cursor: pointer;
+            font-size: 20px;
+            color: #666;
+        }
+        .controls {
+            margin-bottom: 15px;
+        }
+        .control-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 5px;
+            font-size: 14px;
+        }
+        .control-btn:hover {
+            background: #2980b9;
+        }
+        .search-box {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    
+    <div class="sidebar">
+        <h3>Australia Battery & Terminal Map</h3>
+        <div class="controls">
+            <input type="text" id="searchBox" class="search-box" placeholder="Search projects or terminals...">
+            <div style="margin-top: 10px;">
+                <button class="control-btn" onclick="toggleBatteries()">Toggle Batteries</button>
+                <button class="control-btn" onclick="toggleTerminals()">Toggle Terminals</button>
+                <button class="control-btn" onclick="resetView()">Reset View</button>
+            </div>
+        </div>
+        
+        <div class="legend">
+            <h4>Legend</h4>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #2ecc71;"></div>
+                <span>Battery: Operating</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #e67e22;"></div>
+                <span>Battery: Construction</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #3498db;"></div>
+                <span>Battery: Announced</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #9b59b6;"></div>
+                <span>Battery: Proposed</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #e74c3c;"></div>
+                <span>Terminal: 132 kV</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #c0392b;"></div>
+                <span>Terminal: 330 kV</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #8e44ad;"></div>
+                <span>Terminal: 220 kV</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #f1c40f;"></div>
+                <span>Terminal: 110 kV</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #34495e;"></div>
+                <span>Major City</span>
+            </div>
+        </div>
+        
+        <div style="margin-top: 15px; font-size: 12px; color: #666;">
+            <p><strong>Click</strong> on any marker to see details</p>
+            <p><strong>Drag</strong> to pan the map</p>
+            <p><strong>Scroll</strong> to zoom in/out</p>
+        </div>
+    </div>
+    
+    <div class="info-panel" id="infoPanel">
+        <span class="close-btn" onclick="closeInfoPanel()">×</span>
+        <h3 id="infoTitle">Details</h3>
+        <div id="infoContent">
+            <table>
+                <tbody id="infoTable">
+                    <!-- Dynamic content will go here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Initialize map
+        const map = L.map('map').setView([-25.2744, 133.7751], 4);
+        
+        // Add OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+        
+        // Add Australia outline (simplified)
+        const australiaOutline = L.polygon([
+            [-10.05, 142.00], [-10.05, 153.00], [-39.00, 153.00], 
+            [-39.00, 113.00], [-10.05, 113.00], [-10.05, 142.00]
+        ], {
+            color: '#3498db',
+            weight: 2,
+            fillColor: '#e8f4fc',
+            fillOpacity: 0.1
+        }).addTo(map);
+        
+        // Tasmania outline
+        const tasmaniaOutline = L.polygon([
+            [-40.5, 144.0], [-40.5, 149.0], [-44.0, 149.0], 
+            [-44.0, 144.0], [-40.5, 144.0]
+        ], {
+            color: '#3498db',
+            weight: 2,
+            fillColor: '#e8f4fc',
+            fillOpacity: 0.1
+        }).addTo(map);
+        
+        // Data storage
+        let batteryMarkers = [];
+        let terminalMarkers = [];
+        let cityMarkers = [];
+        
+        // Status colors for batteries
+        const statusColors = {
+            'Operating': '#2ecc71',
+            'Construction': '#e67e22',
+            'Announced': '#3498db',
+            'Proposed': '#9b59b6',
+            'Unknown': '#95a5a6'
+        };
+        
+        // Voltage colors for terminals
+        const voltageColors = {
+            '132': '#e74c3c',
+            '330': '#c0392b',
+            '220': '#8e44ad',
+            '110': '#f1c40f',
+            '275': '#d35400',
+            '500': '#2c3e50',
+            '400': '#7f8c8d',
+            '66': '#f39c12',
+            'Unknown': '#95a5a6'
+        };
+        
+        // Major Australian cities
+        const cities = [
+            { name: 'Sydney', lat: -33.8688, lon: 151.2093 },
+            { name: 'Melbourne', lat: -37.8136, lon: 144.9631 },
+            { name: 'Brisbane', lat: -27.4698, lon: 153.0251 },
+            { name: 'Perth', lat: -31.9505, lon: 115.8575 },
+            { name: 'Adelaide', lat: -34.9285, lon: 138.6007 },
+            { name: 'Hobart', lat: -42.8821, lon: 147.3272 },
+            { name: 'Darwin', lat: -12.4634, lon: 130.8456 },
+            { name: 'Canberra', lat: -35.2809, lon: 149.1260 }
+        ];
+        
+        // Sample battery data (we'll need to get real coordinates)
+        // For now, using approximate locations for major known projects
+        const sampleBatteries = [
+            { name: 'Hornsdale Power Reserve', lat: -33.0859, lon: 138.5184, status: 'Operating', size_mw: 150, size_mwh: 194, year: 2017, technology: 'Tesla', owner: 'Neoen' },
+            { name: 'Victoria Big Battery', lat: -37.9, lon: 144.3, status: 'Operating', size_mw: 300, size_mwh: 450, year: 2021, technology: 'Tesla Megapack', owner: 'Neoen' },
+            { name: 'Kwinana Battery', lat: -32.2, lon: 115.8, status: 'Operating', size_mw: 100, size_mwh: 200, year: 2022, technology: 'CATL', owner: 'Synergy' },
+            { name: 'Eraring Battery', lat: -33.1, lon: 151.5, status: 'Operating', size_mw: 700, size_mwh: 2800, year: 2022, technology: 'Wartsila', owner: 'Origin' },
+            { name: 'Waratah Super Battery', lat: -33.4, lon: 151.3, status: 'Operating', size_mw: 850, size_mwh: 1680, year: 2025, technology: 'Powin', owner: 'Akaysha Energy' },
+            { name: 'Collie Battery', lat: -33.4, lon: 116.2, status: 'Proposed', size_mw: 800, size_mwh: 800, year: 2024, technology: 'N/A', owner: 'Sunshot Energy' },
+            { name: 'Liddell Battery', lat: -32.4, lon: 150.9, status: 'Construction', size_mw: 150, size_mwh: 150, year: 2025, technology: 'N/A', owner: 'AGL' },
+            { name: 'Torrens Island Battery', lat: -34.8, lon: 138.5, status: 'Operating', size_mw: 250, size_mwh: 250, year: 2023, technology: 'N/A', owner: 'AGL' }
+        ];
+        
+        // Terminal data from CSV (we'll parse this)
+        const terminalData = `X,Y,objectid,featuretype,class,name,operationalstatus,state,spatialconfidence,revised,ga_guid,description,voltagekv,locality,comment_,x_coordinate,y_coordinate
+115.796186428,-29.519223607,90,Substation,Terminal,Three Springs,Operational,Western Australia,5,1763510400000,{B603B25B-2BE7-4D4D-9B61-1313BD80BDB4},"A structure in which high voltage electricity supply is converted, controlled or transformed",330,Womarden,,115.79618643,-29.51922361
+115.821965624,-31.681789158,138,Substation,Terminal,Nee
+... (truncated - we'll need to parse the full CSV)`;
+        
+        // Function to add battery markers
+        function addBatteryMarkers() {
+            sampleBatteries.forEach(battery => {
+                const marker = L.circleMarker([battery.lat, battery.lon], {
+                    radius: Math.min(15, Math.max(5, battery.size_mw / 50)),
+                    fillColor: statusColors[battery.status] || statusColors['Unknown'],
+                    color: '#2c3e50',
+                    weight: 1,
+                    opacity: 1,
+                    fillOpacity: 0.8
+                }).addTo(map);
+                
+                marker.bindPopup(`
+                    <strong>${battery.name}</strong><br>
+                    Status: ${battery.status}<br>
+                    Size: ${battery.size_mw} MW / ${battery.size_mwh} MWh<br>
+                    Year: ${battery.year}<br>
+                    Technology: ${battery.technology}<br>
+                    Owner: ${battery.owner}
+                `);
+                
+                marker.on('click', function(e) {
+                    showInfoPanel({
+                        title: battery.name,
+                        type: 'Battery Project',
+                        status: battery.status,
+                        size: `${battery.size_mw} MW / ${battery.size_mwh} MWh`,
+                        year: battery.year,
+                        technology: battery.technology,
+                        owner: battery.owner,
+                        coordinates: `${battery.lat.toFixed(4)}, ${battery.lon.toFixed(4)}`
+                    });
+                });
+                
+                batteryMarkers.push(marker);
+            });
+        }
+        
+        // Function to add city markers
+        function addCityMarkers() {
+            cities.forEach(city => {
+                const marker = L.marker([city.lat, city.lon]).addTo(map);
+                marker.bindPopup(`<strong>${city.name}</strong>`);
+                cityMarkers.push(marker);
+            });
+        }
+        
+        // Function to show info panel
+        function showInfoPanel(data) {
+            document.getElementById('infoTitle').textContent = data.title;
+            const table = document.getElementById('infoTable');
+            table.innerHTML = '';
+            
+            for (const [key, value] of Object.entries(data)) {
+                if (key !== 'title') {
+                    const row = document.createElement('tr');
+                    const keyCell = document.createElement('td');
+                    const valueCell = document.createElement('td');
+                    
+                    // Format key for display
+                    const formattedKey = key.charAt(0).toUpperCase() + key.slice(1).replace(/_/g, ' ');
+                    keyCell.textContent = formattedKey + ':';
+                    valueCell.textContent = value;
+                    
+                    row.appendChild(keyCell);
+                    row.appendChild(valueCell);
+                    table.appendChild(row);
+                }
+            }
+            
+            document.getElementById('infoPanel').style.display = 'block';
+        }
+        
+        // Function to close info panel
+        function closeInfoPanel() {
+            document.getElementById('infoPanel').style.display = 'none';
+        }
+        
+        // Function to toggle battery markers
+        function toggleBatteries() {
+            batteryMarkers.forEach(marker => {
+                if (map.hasLayer(marker)) {
+                    map.removeLayer(marker);
+                } else {
+                    marker.addTo(map);
+                }
+            });
+        }
+        
+        // Function to toggle terminal markers
+        function toggleTerminals() {
+            terminalMarkers.forEach(marker => {
+                if (map.hasLayer(marker)) {
+                    map.removeLayer(marker);
+                } else {
+                    marker.addTo(map);
+                }
+            });
+        }
+        
+        // Function to reset view
+        function resetView() {
+            map.setView([-25.2744, 133.7751], 4);
+        }
+        
+        // Initialize
+        addBatteryMarkers();
+        addCityMarkers();
+        
+        // Search functionality
+        document.getElementById('searchBox').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            // Clear all highlights
+            batteryMarkers.forEach(marker => {
+                marker.setStyle({ color: '#2c3e50', weight: 1 });
+            });
+            
+            // Highlight matching markers
+            if (searchTerm.length > 2) {
+                batteryMarkers.forEach(marker => {
+                    const popupContent = marker.getPopup().getContent();
+                    if (popupContent.toLowerCase().includes(searchTerm)) {
+                        marker.setStyle({ color: '#e74c3c', weight: 3 });
+                        marker.openPopup();
+                    }
+                });
+            }
+        });
+        
+        // Close info panel when clicking on map
+        map.on('click', function() {
+            closeInfoPanel();
+        });
+    </script>
+</body>
+</html>

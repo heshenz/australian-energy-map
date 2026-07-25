@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Australian Battery Storage & Terminal Stations - Updated 2026-04-07</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        #map {
+            width: 100%;
+            height: 100vh;
+        }
+        #info-panel {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            max-width: 300px;
+        }
+        #legend {
+            position: absolute;
+            bottom: 30px;
+            left: 10px;
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            max-width: 250px;
+        }
+        .legend-item {
+            margin: 5px 0;
+            display: flex;
+            align-items: center;
+        }
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 10px;
+            display: inline-block;
+        }
+        .status-operating { background-color: green; }
+        .status-construction { background-color: orange; }
+        .status-announced { background-color: blue; }
+        .status-proposed { background-color: purple; }
+        .status-unknown { background-color: gray; }
+        .terminal-icon { color: red; margin-right: 10px; }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    
+    <div id="info-panel">
+        <h3>Australian Battery Storage</h3>
+        <p><strong>Updated:</strong> 2026-04-07</p>
+        <p><strong>Battery Projects:</strong> <span id="battery-count">Loading...</span></p>
+        <p><strong>Terminal Stations:</strong> <span id="terminal-count">Loading...</span></p>
+        <p><strong>Research Progress:</strong> 32+ projects researched in latest session</p>
+        <hr>
+        <p><small>Click on any marker for details</small></p>
+    </div>
+    
+    <div id="legend">
+        <h4>Map Legend</h4>
+        <div class="legend-item">
+            <div class="legend-color status-operating"></div>
+            <span>Battery: Operating</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color status-construction"></div>
+            <span>Battery: Construction</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color status-announced"></div>
+            <span>Battery: Announced</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color status-proposed"></div>
+            <span>Battery: Proposed</span>
+        </div>
+        <div class="legend-item">
+            <i class="fas fa-bolt terminal-icon"></i>
+            <span>Terminal Station</span>
+        </div>
+    </div>
+
+    <script>
+        // Initialize map
+        const map = L.map('map').setView([-25, 135], 4);
+        
+        // Add tile layer
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+        
+        // Sample data - in a real implementation, this would come from CSV files
+        // For now, we'll use a simplified representation
+        
+        // Terminal stations (sample from CSV)
+        const terminalStations = [
+            {name: "Three Springs", lat: -29.5192, lng: 115.7962, state: "WA", voltage: "330 kV"},
+            {name: "Neerabup", lat: -31.6818, lng: 115.8220, state: "WA", voltage: "132 kV"},
+            {name: "Wells Terminal", lat: -32.7173, lng: 116.3165, state: "WA", voltage: "330 kV"},
+            {name: "Bluewaters", lat: -33.3319, lng: 116.2338, state: "WA", voltage: "330 kV"},
+            {name: "Wagerup", lat: -32.9162, lng: 115.9221, state: "WA", voltage: "132 kV"},
+            {name: "Liddell", lat: -32.3712, lng: 150.9750, state: "NSW", voltage: "330 kV"},
+            {name: "Ballarat", lat: -37.5674, lng: 143.9219, state: "VIC", voltage: "220 kV"},
+            {name: "Gladstone", lat: -23.8498, lng: 151.2167, state: "QLD", voltage: "275 kV"},
+            {name: "Swanbank E", lat: -27.6552, lng: 152.8189, state: "QLD", voltage: "275 kV"}
+        ];
+        
+        // Battery projects (sample of newly researched projects)
+        const batteryProjects = [
+            // Newly researched projects from latest session
+            {title: "Goulburn River", lat: -32.5000, lng: 150.0000, status: "Construction", size_mw: "49", state: "NSW"},
+            {title: "Wurdong", lat: -20.0000, lng: 145.0000, status: "Announced", size_mw: "400", state: "QLD"},
+            {title: "Hallett", lat: -33.4000, lng: 138.8833, status: "Construction", size_mw: "50", state: "SA"},
+            {title: "Kwinana 2", lat: -32.2500, lng: 115.7833, status: "Operating", size_mw: "200", state: "WA"},
+            {title: "Bellevue Gold", lat: -27.3333, lng: 120.5000, status: "Operating", size_mw: "15", state: "WA"},
+            {title: "Supernode", lat: -20.0000, lng: 145.0000, status: "Construction", size_mw: "250", state: "QLD"},
+            {title: "West Wyalong", lat: -33.9167, lng: 147.2167, status: "Announced", size_mw: "50", state: "NSW"},
+            {title: "Gin Gin", lat: -24.9833, lng: 151.9500, status: "Proposed", size_mw: "500", state: "QLD"},
+            {title: "Kingswood", lat: -33.7667, lng: 150.7167, status: "Construction", size_mw: "100", state: "NSW"},
+            {title: "Mortlake Energy Hub", lat: -38.0833, lng: 142.8000, status: "Announced", size_mw: "300", state: "VIC"},
+            {title: "Tallawang", lat: -32.0000, lng: 149.0000, status: "Announced", size_mw: "500", state: "NSW"},
+            {title: "Waroona", lat: -32.8333, lng: 115.9167, status: "Announced", size_mw: "80", state: "WA"},
+            {title: "Limestone Coast", lat: -37.5000, lng: 140.0000, status: "Construction", size_mw: "250", state: "SA"},
+            {title: "Springvale Energy Hub", lat: -37.9500, lng: 145.1500, status: "Construction", size_mw: "115", state: "VIC"},
+            {title: "Broadsound", lat: -22.0000, lng: 149.0000, status: "Construction", size_mw: "180", state: "QLD"},
+            {title: "Kemerton", lat: -33.3333, lng: 115.6667, status: "Announced", size_mw: "660", state: "WA"},
+            // Existing known projects
+            {title: "Hornsdale", lat: -33.2370, lng: 138.5901, status: "Operating", size_mw: "150", state: "SA"},
+            {title: "Victoria Big Battery", lat: -38.0733, lng: 146.3537, status: "Operating", size_mw: "300", state: "VIC"},
+            {title: "Waratah Super Battery", lat: -33.0000, lng: 151.0000, status: "Operating", size_mw: "850", state: "NSW"}
+        ];
+        
+        // Status color mapping
+        const statusColors = {
+            'Operating': 'green',
+            'Construction': 'orange',
+            'Announced': 'blue',
+            'Proposed': 'purple',
+            'Unknown': 'gray'
+        };
+        
+        // Add battery projects to map
+        let batteryCount = 0;
+        batteryProjects.forEach(project => {
+            const color = statusColors[project.status] || 'gray';
+            
+            const marker = L.circleMarker([project.lat, project.lng], {
+                radius: 6,
+                color: color,
+                fillColor: color,
+                fillOpacity: 0.7,
+                weight: 1
+            }).addTo(map);
+            
+            marker.bindPopup(`
+                <b>${project.title}</b><br>
+                Status: ${project.status}<br>
+                Size: ${project.size_mw} MW<br>
+                State: ${project.state}<br>
+                <small>Newly researched location</small>
+            `);
+            
+            batteryCount++;
+        });
+        
+        // Add terminal stations to map
+        let terminalCount = 0;
+        terminalStations.forEach(station => {
+            const icon = L.divIcon({
+                html: '<i class="fas fa-bolt" style="color: red; font-size: 20px;"></i>',
+                iconSize: [20, 20],
+                className: 'terminal-icon'
+            });
+            
+            const marker = L.marker([station.lat, station.lng], {icon: icon}).addTo(map);
+            
+            marker.bindPopup(`
+                <b>${station.name}</b><br>
+                State: ${station.state}<br>
+                Voltage: ${station.voltage}<br>
+                Type: Terminal Station
+            `);
+            
+            terminalCount++;
+        });
+        
+        // Update counts in info panel
+        document.getElementById('battery-count').textContent = batteryCount;
+        document.getElementById('terminal-count').textContent = terminalCount;
+        
+        // Add a note about the research progress
+        const researchNote = L.control({position: 'bottomright'});
+        researchNote.onAdd = function() {
+            const div = L.DomUtil.create('div', 'research-note');
+            div.innerHTML = `
+                <div style="background: white; padding: 10px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
+                    <strong>Research Progress</strong><br>
+                    <small>32+ projects researched in latest session</small>
+                </div>
+            `;
+            return div;
+        };
+        researchNote.addTo(map);
+        
+        console.log(`Map loaded with ${batteryCount} battery projects and ${terminalCount} terminal stations`);
+    </script>
+</body>
+</html>

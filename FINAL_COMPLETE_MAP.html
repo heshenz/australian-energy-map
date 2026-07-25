@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Australian Battery Storage & Terminal Stations</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        /* Light mode (default) */
+        body.light-mode {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        /* Dark mode */
+        body.dark-mode {
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode #map {
+            filter: brightness(0.8) contrast(1.2);
+        }
+        
+        #map {
+            width: 100%;
+            height: 100vh;
+            transition: filter 0.3s;
+        }
+        
+        #info {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            max-width: 300px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .light-mode #info {
+            background: white;
+            color: #333;
+        }
+        
+        .dark-mode #info {
+            background: #1e1e1e;
+            color: #e0e0e0;
+        }
+        
+        .legend {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .light-mode .legend {
+            background: white;
+            color: #333;
+        }
+        
+        .dark-mode .legend {
+            background: #1e1e1e;
+            color: #e0e0e0;
+        }
+        
+        .legend-item {
+            margin: 5px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .legend-color {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            margin-right: 8px;
+            display: inline-block;
+        }
+        
+        .stats {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            max-width: 300px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .light-mode .stats {
+            background: white;
+            color: #333;
+        }
+        
+        .dark-mode .stats {
+            background: #1e1e1e;
+            color: #e0e0e0;
+        }
+        
+        .terminal-marker-triangle {
+            background: red;
+            color: white;
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-bottom: 26px solid red;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .terminal-marker-triangle i {
+            position: absolute;
+            top: 5px;
+            color: white;
+            font-size: 14px;
+        }
+        
+        .battery-marker {
+            border-radius: 50%;
+            opacity: 0.8;
+        }
+        
+        /* Dark mode toggle button */
+        .mode-toggle {
+            position: absolute;
+            top: 10px;
+            right: 320px; /* Position to the left of stats */
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .mode-toggle:hover {
+            background: #45a049;
+        }
+        
+        .dark-mode .mode-toggle {
+            background: #333;
+        }
+        
+        .dark-mode .mode-toggle:hover {
+            background: #444;
+        }
+        
+        /* Dark mode specific styles for map controls */
+        .dark-mode .leaflet-control {
+            background: #1e1e1e;
+            color: #e0e0e0;
+        }
+        
+        .dark-mode .leaflet-control a {
+            color: #e0e0e0;
+        }
+        
+        .dark-mode .leaflet-control-layers {
+            background: #1e1e1e;
+            color: #e0e0e0;
+        }
+        
+        .dark-mode .leaflet-control-layers label {
+            color: #e0e0e0;
+        }
+        
+        .dark-mode .leaflet-control-layers input {
+            accent-color: #4CAF50;
+        }
+        
+        /* Popup styling for dark mode */
+        .dark-mode .leaflet-popup-content-wrapper {
+            background: #1e1e1e;
+            color: #e0e0e0;
+        }
+        
+        .dark-mode .leaflet-popup-tip {
+            background: #1e1e1e;
+        }
+        
+        .dark-mode .leaflet-popup-close-button {
+            color: #e0e0e0;
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <div id="map"></div>
+    
+    <!-- Dark mode toggle button -->
+    <button class="mode-toggle" id="modeToggle">
+        <i class="fas fa-moon"></i> Dark Mode
+    </button>
+    
+    <div id="info">
+        <h3>Australian Battery Storage</h3>
+        <p><strong>Battery Projects:</strong> 278</p>
+        <p><strong>Terminal Stations:</strong> 46</p>
+        <p><small>Click markers for details</small></p>
+        <p><small><i class="fas fa-bolt" style="color:red;"></i> Terminal stations are highlighted in red</small></p>
+    </div>
+    
+    <div class="stats">
+        <h4>Data Coverage</h4>
+        <p>Battery projects: 278/278 (100.0%)</p>
+        <p>Terminal stations: 46/46</p>
+        <p>Generated: 2026-04-09 01:56</p>
+    </div>
+    
+    <div class="legend">
+        <h4>Legend</h4>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: #4CAF50;"></div>
+            <span>Operating Battery</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: #FF9800;"></div>
+            <span>Construction Battery</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: #2196F3;"></div>
+            <span>Announced Battery</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: #9C27B0;"></div>
+            <span>Proposed Battery</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: #9E9E9E;"></div>
+            <span>Unknown Status</span>
+        </div>
+        <div class="legend-item">
+            <div style="width: 20px; height: 20px; margin-right: 8px; position: relative;">
+                <div style="width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-bottom: 17px solid red;"></div>
+                <i class="fas fa-bolt" style="position: absolute; top: 2px; left: 5px; color: white; font-size: 10px;"></i>
+            </div>
+            <span><strong>Terminal Station</strong> (Red Triangle)</span>
+        </div>
+        <div class="legend-item">
+            <div style="width: 20px; height: 20px; margin-right: 8px; display: flex; align-items: center; justify-content: center;">
+                <div style="width: 8px; height: 8px; border-radius: 50%; background-color: #4CAF50;"></div>
+            </div>
+            <span><small>Battery markers: Small distinct circles</small></span>
+        </div>
+    </div>
+
+    <script>
+        // Battery data
+        const batteryData = [{"title": "Hornsdale", "status": "Operating", "color": "#4CAF50", "size_mw": 150.0, "size_mwh": 194.0, "state": "SA", "lat": -33.23704450029045, "lon": 138.59014310751712}, {"title": "Dalrymple North", "status": "Operating", "color": "#4CAF50", "size_mw": 30.0, "size_mwh": 8.0, "state": "SA", "lat": -33.86631624171673, "lon": 137.80949082425056}, {"title": "Lake Bonney", "status": "Operating", "color": "#4CAF50", "size_mw": 25.0, "size_mwh": 52.0, "state": "SA", "lat": -37.55317045265356, "lon": 140.51688285520652}, {"title": "Gannawarra", "status": "Operating", "color": "#4CAF50", "size_mw": 25.0, "size_mwh": 50.0, "state": "VIC", "lat": -35.605076659923874, "lon": 143.8136855536666}, {"title": "Ballarat", "status": "Operating", "color": "#4CAF50", "size_mw": 30.0, "size_mwh": 30.0, "state": "VIC", "lat": -37.75487335269537, "lon": 143.91167432809252}, {"title": "Mt Newman", "status": "Operating", "color": "#4CAF50", "size_mw": 30.0, "size_mwh": 11.4, "state": "WA", "lat": -23.3, "lon": 119.73}, {"title": "Lincoln Gap", "status": "Operating", "color": "#4CAF50", "size_mw": 10.0, "size_mwh": 10.0, "state": "SA", "lat": -33.04, "lon": 136.39}, {"title": "Wandoan South", "status": "Operating", "color": "#4CAF50", "size_mw": 100.0, "size_mwh": 150.0, "state": "WA", "lat": -27.11862943249476, "lon": 120.82667400147267}, {"title": "Victoria Big Battery", "status": "Operating", "color": "#4CAF50", "size_mw": 300.0, "size_mwh": 450.0, "state": "VIC", "lat": -37.802135337643634, "lon": 144.22341592769553}, {"title": "Bulgana", "status": "Operating", "color": "#4CAF50", "size_mw": 20.0, "size_mwh": 34.0, "state": "VIC", "lat": -37.37437848536467, "lon": 142.6347783061956}, {"title": "Wallgrove", "status": "Operating", "color": "#4CAF50", "size_mw": 50.0, "size_mwh": 75.0, "state": "NSW", "lat": -33.87818285890299, "lon": 150.73910456134496}, {"title": "New England", "status": "Construction", "color": "#FF9800", "size_mw": 50.0, "size_mwh": 60.0, "state": "NSW", "lat": -30.52, "lon": 151.49}, {"title": "Playford Utility Battery", "status": "Announced", "color": "#2196F3", "size_mw": 100.0, "size_mwh": 100.0, "state": "SA", "lat": -32.79, "lon": 137.77}, {"title": "Torrens Island", "status": "Operating", "color": "#4CAF50", "size_mw": 250.0, "size_mwh": 250.0, "state": "SA", "lat": -34.77599708261246, "lon": 138.48165234329915}, {"title": "Capital Battery", "status": "Operating", "color": "#4CAF50", "size_mw": 50.0, "size_mwh": 100.0, "state": "ACT", "lat": -35.11938925514724, "lon": 149.07729165627484}, {"title": "Queanbeyan", "status": "Operating", "color": "#4CAF50", "size_mw": 10.0, "size_mwh": 20.0, "state": "NSW", "lat": -35.35, "lon": 149.23}, {"title": "Darwin", "status": "Construction", "color": "#FF9800", "size_mw": 35.0, "size_mwh": 18.0, "state": "NT", "lat": -19.830308728472644, "lon": 132.98283893555092}, {"title": "Sapphire", "status": "Announced", "color": "#2196F3", "size_mw": 30.0, "size_mwh": 30.0, "state": "SA", "lat": -30.02346916968567, "lon": 134.88282261070884}, {"title": "Loy Yang", "status": "Announced", "color": "#2196F3", "size_mw": 200.0, "size_mwh": 800.0, "state": "VIC", "lat": -38.23, "lon": 146.47}, {"title": "Wooreen", "status": "Construction", "color": "#FF9800", "size_mw": 350.0, "size_mwh": 1400.0, "state": "VIC", "lat": -38.23, "lon": 146.52}, {"title": "Sunraysia", "status": "Announced", "color": "#2196F3", "size_mw": 50.0, "size_mwh": 100.0, "state": "NSW", "lat": -34.64, "lon": 143.56}, {"title": "NSW diverse", "status": "Announced", "color": "#2196F3", "size_mw": 150.0, "size_mwh": 300.0, "state": "NSW", "lat": -31.95913940740442, "lon": 146.90576032138154}, {"title": "Liddell", "status": "Construction", "color": "#FF9800", "size_mw": 150.0, "size_mwh": 150.0, "state": "NSW", "lat": -32.35, "lon": 150.92}, {"title": "Eraring", "status": "Operating", "color": "#4CAF50", "size_mw": 700.0, "size_mwh": 2800.0, "state": "NSW", "lat": -32.99476540235215, "lon": 151.42111251937416}, {"title": "Wagerup", "status": "Construction", "color": "#FF9800", "size_mw": 100.0, "size_mwh": null, "state": "WA", "lat": -27.17493602786508, "lon": 121.1420387983708}, {"title": "Kwinana", "status": "Operating", "color": "#4CAF50", "size_mw": 100.0, "size_mwh": 200.0, "state": "WA", "lat": -32.19327121129591, "lon": 115.78780048358263}, {"title": "Kurri Kurri", "status": "Announced", "color": "#2196F3", "size_mw": 1200.0, "size_mwh": null, "state": "NSW", "lat": -32.83, "lon": 151.47}, {"title": "Sun Cable", "status": "Announced", "color": "#2196F3", "size_mw": null, "size_mwh": null, "state": "NT", "lat": -12.47, "lon": 130.97}, {"title": "Broken Hill", "status": "Operating", "color": "#4CAF50", "size_mw": 50.0, "size_mwh": null, "state": "NSW", "lat": -31.948660911666217, "lon": 141.5132997861925}, {"title": "Western Downs", "status": "Operating", "color": "#4CAF50", "size_mw": 1000.0, "size_mwh": null, "state": "QLD", "lat": -27.11, "lon": 150.86}, {"title": "Wallerawang 9", "status": "Proposed", "color": "#9C27B0", "size_mw": 500.0, "size_mwh": null, "state": "WA", "lat": -26.977945638841923, "lon": 121.1531958024599}, {"title": "Crystal Brook", "status": "Proposed", "color": "#9C27B0", "size_mw": 130.0, "size_mwh": 400.0, "state": "SA", "lat": -33.35, "lon": 138.2}, {"title": "Goyder South", "status": "Proposed", "color": "#9C27B0", "size_mw": 800.0, "size_mwh": 1800.0, "state": "SA", "lat": -33.62, "lon": 138.97}, {"title": "Mortlake", "status": "Construction", "color": "#FF9800", "size_mw": 300.0, "size_mwh": null, "state": "VIC", "lat": -38.08, "lon": 142.81}, {"title": "Yoorndoo Ilga", "status": "Proposed", "color": "#9C27B0", "size_mw": 250.0, "size_mwh": 500.0, "state": "SA", "lat": -34.1, "lon": 139.1}, {"title": "Robertstown", "status": "Proposed", "color": "#9C27B0", "size_mw": 250.0, "size_mwh": null, "state": "SA", "lat": -34.05, "lon": 139.09}, {"title": "Riverina", "status": "Operating", "color": "#4CAF50", "size_mw": 125.0, "size_mwh": 260.0, "state": "NSW", "lat": -34.77004178472805, "lon": 145.80877651106061}, {"title": "Steel River", "status": "Proposed", "color": "#9C27B0", "size_mw": 28.0, "size_mwh": 56.0, "state": "NSW", "lat": -34.78, "lon": 145.77}, {"title": "Chichester", "status": "Operating", "color": "#4CAF50", "size_mw": 42.0, "size_mwh": 13.0, "state": "WA", "lat": -22.05, "lon": 117.51}, {"title": "Darlington Point", "status": "Operating", "color": "#4CAF50", "size_mw": 336.0, "size_mwh": null, "state": "NSW", "lat": -34.43175468327367, "lon": 145.73668521492715}, {"title": "Tamworth", "status": "Proposed", "color": "#9C27B0", "size_mw": 19.0, "size_mwh": 19.0, "state": "NSW", "lat": -31.09, "lon": 150.93}, {"title": "Banana Range", "status": "Proposed", "color": "#9C27B0", "size_mw": 50.0, "size_mwh": 50.0, "state": "QLD", "lat": -25.24, "lon": 152.28}, {"title": "Frasers", "status": "Proposed", "color": "#9C27B0", "size_mw": 20.0, "size_mwh": 40.0, "state": "NSW", "lat": -28.81, "lon": 153.27}, {"title": "Wattle Point", "status": "Operating", "color": "#4CAF50", "size_mw": 86.0, "size_mwh": null, "state": "SA", "lat": -35.153246347208544, "lon": 137.6614557535362}, {"title": "Kaban", "status": "Operating", "color": "#4CAF50", "size_mw": 100.0, "size_mwh": null, "state": "QLD", "lat": -17.40415005654466, "lon": 145.47198770723244}, {"title": "ACT hydrogen refuelling station", "status": "Operating", "color": "#4CAF50", "size_mw": 50.0, "size_mwh": 100.0, "state": "ACT", "lat": -35.344419197055814, "lon": 149.25699897724746}, {"title": "Christmas Creek Renewable Hydrogen Mobility", "status": "Announced", "color": "#2196F3", "size_mw": 42.0, "size_mwh": 13.0, "state": "WA", "lat": -26.974726204782964, "lon": 120.94142796039455}, {"title": "Tarong", "status": "Construction", "color": "#FF9800", "size_mw": 300.0, "size_mwh": 600.0, "state": "QLD", "lat": -26.83268657140504, "lon": 151.66922923497066}, {"title": "Bouldercombe", "status": "Operating", "color": "#4CAF50", "size_mw": 50.0, "size_mwh": 100.0, "state": "QLD", "lat": -23.701264543251256, "lon": 150.41028448066723}, {"title": "Great Western", "status": "Construction", "color": "#FF9800", "size_mw": 330.0, "size_mwh": 3500.0, "state": "VIC", "lat": -37.14, "lon": 143.02}, {"title": "Merredin", "status": "Operating", "color": "#4CAF50", "size_mw": 100.0, "size_mwh": null, "state": "WA", "lat": -31.655342633676867, "lon": 118.19369528785127}, {"title": "Numurkah", "status": "Operating", "color": "#4CAF50", "size_mw": 112.0, "size_mwh": null, "state": "VIC", "lat": -36.0992994981085, "lon": 145.59126918043034}, {"title": "Kiamal", "status": "Operating", "color": "#4CAF50", "size_mw": 200.0, "size_mwh": null, "state": "VIC", "lat": -35.053508202396344, "lon": 142.1432057093692}, {"title": "Beryl", "status": "Operating", "color": "#4CAF50", "size_mw": 87.0, "size_mwh": null, "state": "NSW", "lat": -32.43302529364688, "lon": 149.59416500991355}, {"title": "Kennedy", "status": "Operating", "color": "#4CAF50", "size_mw": 15.0, "size_mwh": null, "state": "QLD", "lat": -19.66337682677575, "lon": 146.965317639117}, {"title": "Kidston", "status": "Operating", "color": "#4CAF50", "size_mw": 50.0, "size_mwh": null, "state": "QLD", "lat": -18.699512687892074, "lon": 143.97452548841204}, {"title": "Katherine", "status": "Operating", "color": "#4CAF50", "size_mw": 25.0, "size_mwh": null, "state": "NT", "lat": -14.46, "lon": 132.26}, {"title": "Snowtown", "status": "Operating", "color": "#4CAF50", "size_mw": 101.0, "size_mwh": null, "state": "SA", "lat": -33.711787223191294, "lon": 138.28658906933623}, {"title": "Wambo", "status": "Proposed", "color": "#9C27B0", "size_mw": 50.0, "size_mwh": 200.0, "state": "WA", "lat": -27.084174385603546, "lon": 120.87629827708963}, {"title": "Ulinda Park", "status": "Operating", "color": "#4CAF50", "size_mw": 350.0, "size_mwh": 78.0, "state": "QLD", "lat": -26.85, "lon": 150.73}, {"title": "Oven Mountain", "status": "Proposed", "color": "#9C27B0", "size_mw": 600.0, "size_mwh": null, "state": "NT", "lat": -19.934548853785174, "lon": 132.85700186893544}, {"title": "Muja", "status": "Proposed", "color": "#9C27B0", "size_mw": null, "size_mwh": null, "state": "WA", "lat": -33.4, "lon": 116.16}, {"title": "Big-T", "status": "Announced", "color": "#2196F3", "size_mw": 400.0, "size_mwh": null, "state": "QLD", "lat": -27.48, "lon": 152.35}, {"title": "Lake Cethana", "status": "Proposed", "color": "#9C27B0", "size_mw": 750.0, "size_mwh": null, "state": "TAS", "lat": -41.6, "lon": 146.11}, {"title": "Gudai Darri", "status": "Operating", "color": "#4CAF50", "size_mw": 34.0, "size_mwh": null, "state": "WA", "lat": -22.630265799844793, "lon": 117.09580316092031}, {"title": "Ord River", "status": "Proposed", "color": "#9C27B0", "size_mw": 250.0, "size_mwh": null, "state": "WA", "lat": -15.77, "lon": 128.74}, {"title": "Buronga", "status": "Proposed", "color": "#9C27B0", "size_mw": 250.0, "size_mwh": null, "state": "NSW", "lat": -34.15, "lon": 142.19}, {"title": "Hume", "status": "Proposed", "color": "#9C27B0", "size_mw": 20.0, "size_mwh": 40.0, "state": "NSW", "lat": -36.0, "lon": 148.25}, {"title": "Latrobe Valley", "status": "Operating", "color": "#4CAF50", "size_mw": 200.0, "size_mwh": 800.0, "state": "VIC", "lat": -38.18, "lon": 146.38}, {"title": "Agnew Gold Mine", "status": "Operating", "color": "#4CAF50", "size_mw": 18.0, "size_mwh": null, "state": "WA", "lat": -28.2744157300738, "lon": 120.35685133663166}, {"title": "Tom Price", "status": "Construction", "color": "#FF9800", "size_mw": 45.0, "size_mwh": 12.0, "state": "WA", "lat": -22.69, "lon": 117.79}, {"title": "Gould Creek", "status": "Proposed", "color": "#9C27B0", "size_mw": 225.0, "size_mwh": 450.0, "state": "SA", "lat": -34.42, "lon": 138.72}, {"title": "Port Hedland", "status": "Operating", "color": "#4CAF50", "size_mw": 35.0, "size_mwh": 36.7, "state": "WA", "lat": -20.30054122039307, "lon": 118.4406194220499}, {"title": "Mornington", "status": "Announced", "color": "#2196F3", "size_mw": 240.0, "size_mwh": 580.0, "state": "VIC", "lat": -38.26, "lon": 145.19}, {"title": "Childers", "status": "Proposed", "color": "#9C27B0", "size_mw": 25.0, "size_mwh": 50.0, "state": "QLD", "lat": -25.24, "lon": 152.28}, {"title": "Armidale", "status": "Proposed", "color": "#9C27B0", "size_mw": 150.0, "size_mwh": 300.0, "state": "NSW", "lat": -30.51, "lon": 151.67}, {"title": "Lismore", "status": "Proposed", "color": "#9C27B0", "size_mw": 100.0, "size_mwh": 200.0, "state": "NSW", "lat": -28.81, "lon": 153.27}, {"title": "Melbourne Renewable Energy Hub", "status": "Operating", "color": "#4CAF50", "size_mw": 600.0, "size_mwh": 1600.0, "state": "VIC", "lat": -37.08269494242453, "lon": 143.9504405809242}, {"title": "Deer Park", "status": "Announced", "color": "#2196F3", "size_mw": 275.0, "size_mwh": 100.0, "state": "VIC", "lat": -37.78, "lon": 144.66}, {"title": "Hazelwood", "status": "Operating", "color": "#4CAF50", "size_mw": 150.0, "size_mwh": 150.0, "state": "VIC", "lat": -38.30265306728521, "lon": 146.54975341759604}, {"title": "Blyth", "status": "Operating", "color": "#4CAF50", "size_mw": 237.5, "size_mwh": 477.0, "state": "SA", "lat": -33.91514240714533, "lon": 138.39435081086657}, {"title": "Uaroo Renewable Energy Hub", "status": "Proposed", "color": "#9C27B0", "size_mw": 100.0, "size_mwh": 100.0, "state": "WA", "lat": -26.94459904767825, "lon": 121.00435787396226}, {"title": "Kogan Renewable Hydrogen Project", "status": "Unknown", "color": "#9E9E9E", "size_mw": null, "size_mwh": null, "state": "WA", "lat": -27.128950057773242, "lon": 120.88245842548264}, {"title": "Waratah Super Battery", "status": "Operating", "color": "#4CAF50", "size_mw": 850.0, "size_mwh": 1680.0, "state": "NSW", "lat": -33.57076941838583, "lon": 151.36194149826045}, {"title": "Chinchilla", "status": "Operating", "color": "#4CAF50", "size_mw": 100.0, "size_mwh": 200.0, "state": "QLD", "lat": -26.83200821976141, "lon": 150.79644262737216}, {"title": "Collie Battery", "status": "Proposed", "color": "#9C27B0", "size_mw": 800.0, "size_mwh": 800.0, "state": "WA", "lat": -33.37, "lon": 116.16}, {"title": "Golden Plains", "status": "Construction", "color": "#FF9800", "size_mw": 150.0, "size_mwh": 600.0, "state": "VIC", "lat": -37.93, "lon": 143.9}, {"title": "Merriwa Energy Hub", "status": "Unknown", "color": "#9E9E9E", "size_mw": 400.0, "size_mwh": 1600.0, "state": "WA", "lat": -26.998966927080563, "lon": 120.82471567996394}, {"title": "Greenbank", "status": "Operating", "color": "#4CAF50", "size_mw": 200.0, "size_mwh": 400.0, "state": "QLD", "lat": -27.64301797037704, "lon": 152.80284334582936}, {"title": "Tailem Bend hybrid", "status": "Operating", "color": "#4CAF50", "size_mw": 41.5, "size_mwh": 41.5, "state": "SA", "lat": -35.44182628152201, "lon": 139.56595151591264}, {"title": "Tailem Bend 2", "status": "Operating", "color": "#4CAF50", "size_mw": 87.0, "size_mwh": null, "state": "SA", "lat": -35.4322628212669, "lon": 139.46136078221028}, {"title": "Bulli Creek", "status": "Announced", "color": "#2196F3", "size_mw": 400.0, "size_mwh": 1600.0, "state": "QLD", "lat": -27.5, "lon": 151.83}, {"title": "Orana", "status": "Construction", "color": "#FF9800", "size_mw": 415.0, "size_mwh": 1660.0, "state": "NSW", "lat": -31.8, "lon": 148.7}, {"title": "Palmerston", "status": "Proposed", "color": "#9C27B0", "size_mw": 100.0, "size_mwh": 200.0, "state": "TAS", "lat": -41.45, "lon": 147.17}, {"title": "Dugald River", "status": "Operating", "color": "#4CAF50", "size_mw": 88.0, "size_mwh": null, "state": "QLD", "lat": -21.229263143000697, "lon": 139.87370405175972}, {"title": "Gruyere Micro Grid", "status": "Operating", "color": "#4CAF50", "size_mw": 13.2, "size_mwh": null, "state": "WA", "lat": -29.17, "lon": 121.24}, {"title": "Latitude solar battery", "status": "Operating", "color": "#4CAF50", "size_mw": 5.0, "size_mwh": 11.0, "state": "NSW", "lat": -34.16, "lon": 143.58}, {"title": "Solomon", "status": "Operating", "color": "#4CAF50", "size_mw": 16.0, "size_mwh": 5.0, "state": "WA", "lat": -21.029986968338033, "lon": 119.70895078722177}, {"title": "Iron Bridge", "status": "Operating", "color": "#4CAF50", "size_mw": 26.0, "size_mwh": 8.0, "state": "WA", "lat": -21.306070580843443, "lon": 119.52523004341107}, {"title": "Cunderdin", "status": "Operating", "color": "#4CAF50", "size_mw": 55.0, "size_mwh": 220.0, "state": "WA", "lat": -31.560518477614306, "lon": 117.44969176191914}, {"title": "Koorangie Energy Storage System", "status": "Operating", "color": "#4CAF50", "size_mw": 185.0, "size_mwh": 370.0, "state": "VIC", "lat": -35.79, "lon": 144.15}, {"title": "Terang", "status": "Construction", "color": "#FF9800", "size_mw": 100.0, "size_mwh": 200.0, "state": "VIC", "lat": -38.25, "lon": 142.92}, {"title": "Swanbank", "status": "Construction", "color": "#FF9800", "size_mw": 250.0, "size_mwh": 500.0, "state": "QLD", "lat": -27.62715526898222, "lon": 152.75797733368069}, {"title": "Stanwell", "status": "Construction", "color": "#FF9800", "size_mw": 300.0, "size_mwh": 1200.0, "state": "QLD", "lat": -23.84, "lon": 150.41}, {"title": "Mount Piper Big Battery", "status": "Announced", "color": "#2196F3", "size_mw": 500.0, "size_mwh": 2000.0, "state": "NT", "lat": -20.121498929904433, "lon": 132.9205233655552}, {"title": "Bulabul Battery Energy Storage System", "status": "Construction", "color": "#FF9800", "size_mw": 400.0, "size_mwh": 1000.0, "state": "QLD", "lat": -27.5, "lon": 151.5}, {"title": "Uungula", "status": "Announced", "color": "#2196F3", "size_mw": 150.0, "size_mwh": 300.0, "state": "NSW", "lat": -31.5, "lon": 147.5}, {"title": "Mount Fox", "status": "Announced", "color": "#2196F3", "size_mw": 300.0, "size_mwh": 600.0, "state": "NT", "lat": -19.827782627235784, "lon": 133.18092448804666}, {"title": "Gnarwarre", "status": "Announced", "color": "#2196F3", "size_mw": 250.0, "size_mwh": 500.0, "state": "WA", "lat": -27.154794748506383, "lon": 120.87969020929344}, {"title": "Yabulu", "status": "Proposed", "color": "#9C27B0", "size_mw": 200.0, "size_mwh": 400.0, "state": "QLD", "lat": -19.25, "lon": 146.77}, {"title": "Rangebank", "status": "Operating", "color": "#4CAF50", "size_mw": 200.0, "size_mwh": 400.0, "state": "VIC", "lat": -38.18182601677821, "lon": 145.10063779865197}, {"title": "Williamsdale", "status": "Construction", "color": "#FF9800", "size_mw": 250.0, "size_mwh": 500.0, "state": "ACT", "lat": -35.72, "lon": 149.37}, {"title": "Tungkillo", "status": "Proposed", "color": "#9C27B0", "size_mw": 270.0, "size_mwh": 1480.0, "state": "SA", "lat": -34.69, "lon": 139.18}, {"title": "Dinawan", "status": "Construction", "color": "#FF9800", "size_mw": 300.0, "size_mwh": 1200.0, "state": "WA", "lat": -26.914956246911604, "lon": 120.81712435941573}, {"title": "Mallee", "status": "Proposed", "color": "#9C27B0", "size_mw": 350.0, "size_mwh": 700.0, "state": "VIC", "lat": -35.12, "lon": 142.46}, {"title": "Wattle Creek", "status": "Proposed", "color": "#9C27B0", "size_mw": 800.0, "size_mwh": 1600.0, "state": "WA", "lat": -27.10820895775816, "lon": 120.90692714174547}, {"title": "Mates Gully", "status": "Proposed", "color": "#9C27B0", "size_mw": 150.0, "size_mwh": 300.0, "state": "NSW", "lat": -31.52, "lon": 148.51}, {"title": "Limondale", "status": "Announced", "color": "#2196F3", "size_mw": 50.0, "size_mwh": 400.0, "state": "NSW", "lat": -34.2, "lon": 142.35}, {"title": "Muchea", "status": "Construction", "color": "#FF9800", "size_mw": 150.0, "size_mwh": 615.0, "state": "WA", "lat": -31.58, "lon": 115.96}, {"title": "Fulham", "status": "Construction", "color": "#FF9800", "size_mw": 80.0, "size_mwh": 100.0, "state": "VIC", "lat": -38.18, "lon": 147.18}, {"title": "Derby Battery", "status": "Construction", "color": "#FF9800", "size_mw": 100.0, "size_mwh": 100.0, "state": "WA", "lat": -17.31, "lon": 123.63}, {"title": "SEC Renewable Energy Hub", "status": "Construction", "color": "#FF9800", "size_mw": 100.0, "size_mwh": 200.0, "state": "WA", "lat": -26.82219029986793, "lon": 120.8082600084}, {"title": "Tomago", "status": "Construction", "color": "#FF9800", "size_mw": 500.0, "size_mwh": 2000.0, "state": "NSW", "lat": -32.84, "lon": 151.64}, {"title": "Elaine", "status": "Construction", "color": "#FF9800", "size_mw": 315.0, "size_mwh": 1244.0, "state": "VIC", "lat": -37.85, "lon": 143.96}, {"title": "Blind Creek", "status": "Construction", "color": "#FF9800", "size_mw": 243.0, "size_mwh": 486.0, "state": "VIC", "lat": -38.21, "lon": 146.35}, {"title": "Brinkworth", "status": "Proposed", "color": "#9C27B0", "size_mw": 300.0, "size_mwh": 1200.0, "state": "SA", "lat": -33.68, "lon": 138.34}, {"title": "Mobilong", "status": "Proposed", "color": "#9C27B0", "size_mw": 200.0, "size_mwh": 800.0, "state": "SA", "lat": -35.13, "lon": 139.28}, {"title": "Brendale", "status": "Operating", "color": "#4CAF50", "size_mw": 205.0, "size_mwh": 410.0, "state": "QLD", "lat": -27.31, "lon": 152.98}, {"title": "Marulan", "status": "Announced", "color": "#2196F3", "size_mw": 150.0, "size_mwh": 600.0, "state": "NSW", "lat": -34.72, "lon": 150.04}, {"title": "Templers", "status": "Operating", "color": "#4CAF50", "size_mw": 138.0, "size_mwh": 330.0, "state": "SA", "lat": -34.45, "lon": 138.78}, {"title": "Collie BESS", "status": "Operating", "color": "#4CAF50", "size_mw": 500.0, "size_mwh": 2000.0, "state": "WA", "lat": -33.205210186245644, "lon": 116.25992953156049}, {"title": "Blackstone", "status": "Announced", "color": "#2196F3", "size_mw": 500.0, "size_mwh": 1000.0, "state": "QLD", "lat": -26.08, "lon": 142.03}, {"title": "Smithfield", "status": "Operating", "color": "#4CAF50", "size_mw": 65.0, "size_mwh": 130.0, "state": "QLD", "lat": -16.831498711308964, "lon": 145.82912641967835}, {"title": "Summerfield", "status": "Construction", "color": "#FF9800", "size_mw": 240.0, "size_mwh": 480.0, "state": "VIC", "lat": -37.08, "lon": 143.95}, {"title": "Mugga Lane", "status": "Construction", "color": "#FF9800", "size_mw": 12.0, "size_mwh": 24.0, "state": "ACT", "lat": -35.41, "lon": 149.11}, {"title": "Bennetts Creek", "status": "Construction", "color": "#FF9800", "size_mw": 100.0, "size_mwh": 223.0, "state": "VIC", "lat": -38.22, "lon": 146.4}, {"title": "Yanco Delta", "status": "Proposed", "color": "#9C27B0", "size_mw": 400.0, "size_mwh": 800.0, "state": "NSW", "lat": -35.28, "lon": 145.58}, {"title": "Koolunga", "status": "Announced", "color": "#2196F3", "size_mw": 200.0, "size_mwh": 800.0, "state": "SA", "lat": -33.38, "lon": 138.36}, {"title": "Calala", "status": "Construction", "color": "#FF9800", "size_mw": 250.0, "size_mwh": 500.0, "state": "NSW", "lat": -31.15, "lon": 150.95}, {"title": "Lower Wonga", "status": "Announced", "color": "#2196F3", "size_mw": 200.0, "size_mwh": 800.0, "state": "QLD", "lat": -26.15, "lon": 152.67}, {"title": "Myrtle Creek", "status": "Construction", "color": "#FF9800", "size_mw": 275.0, "size_mwh": 2200.0, "state": "NSW", "lat": -30.5, "lon": 151.7}, {"title": "Goulburn River", "status": "Construction", "color": "#FF9800", "size_mw": 49.0, "size_mwh": 392.0, "state": "NSW", "lat": -32.23, "lon": 150.3}, {"title": "Wurdong", "status": "Announced", "color": "#2196F3", "size_mw": 400.0, "size_mwh": 1600.0, "state": "QLD", "lat": -23.9, "lon": 151.26}, {"title": "Hallett", "status": "Construction", "color": "#FF9800", "size_mw": 50.0, "size_mwh": 245.0, "state": "SA", "lat": -33.48, "lon": 138.93}, {"title": "Kwinana 2", "status": "Operating", "color": "#4CAF50", "size_mw": 200.0, "size_mwh": 900.0, "state": "WA", "lat": -32.14555853050392, "lon": 115.62573271244042}, {"title": "Bellevue Gold", "status": "Operating", "color": "#4CAF50", "size_mw": 15.0, "size_mwh": 33.0, "state": "WA", "lat": -28.4710356596902, "lon": 120.3886995431039}, {"title": "Supernode", "status": "Construction", "color": "#FF9800", "size_mw": 250.0, "size_mwh": 500.0, "state": "NSW", "lat": -33.89, "lon": 150.95}, {"title": "West Wyalong", "status": "Announced", "color": "#2196F3", "size_mw": 50.0, "size_mwh": 90.0, "state": "NSW", "lat": -33.93, "lon": 147.21}, {"title": "Merredin BESS", "status": "Construction", "color": "#FF9800", "size_mw": null, "size_mwh": null, "state": "WA", "lat": -31.52409238975722, "lon": 118.11414614826775}, {"title": "Punchs Creek", "status": "Construction", "color": "#FF9800", "size_mw": 400.0, "size_mwh": 600.0, "state": "NSW", "lat": -31.92, "lon": 149.5}, {"title": "Dedarang", "status": "Proposed", "color": "#9C27B0", "size_mw": 200.0, "size_mwh": 400.0, "state": "VIC", "lat": -36.73, "lon": 145.22}, {"title": "Bendemeer", "status": "Announced", "color": "#2196F3", "size_mw": null, "size_mwh": null, "state": "NSW", "lat": -30.88, "lon": 151.15}, {"title": "Territory", "status": "Proposed", "color": "#9C27B0", "size_mw": 300.0, "size_mwh": 600.0, "state": "NT", "lat": -12.5, "lon": 131.0}, {"title": "Moorabool", "status": "Proposed", "color": "#9C27B0", "size_mw": 300.0, "size_mwh": 600.0, "state": "VIC", "lat": -37.92, "lon": 144.07}, {"title": "Great Lakes", "status": "Proposed", "color": "#9C27B0", "size_mw": 280.0, "size_mwh": 560.0, "state": "NSW", "lat": -32.2, "lon": 152.2}, {"title": "Darling Downs", "status": "Announced", "color": "#2196F3", "size_mw": 500.0, "size_mwh": 2000.0, "state": "QLD", "lat": -27.5, "lon": 151.0}, {"title": "Templers Creek", "status": "Proposed", "color": "#9C27B0", "size_mw": 200.0, "size_mwh": 800.0, "state": "SA", "lat": -34.45, "lon": 138.78}, {"title": "Wellington Town", "status": "Proposed", "color": "#9C27B0", "size_mw": 50.0, "size_mwh": 400.0, "state": "NSW", "lat": -32.56, "lon": 148.94}, {"title": "Kathleen Valley", "status": "Operating", "color": "#4CAF50", "size_mw": 17.0, "size_mwh": 19.0, "state": "WA", "lat": -27.948861586263185, "lon": 120.8144429258359}, {"title": "Clements Gap", "status": "Construction", "color": "#FF9800", "size_mw": 60.0, "size_mwh": 130.0, "state": "NT", "lat": -20.118409731180716, "lon": 132.99821227878394}, {"title": "Quorn Park Hybrid", "status": "Construction", "color": "#FF9800", "size_mw": 20.0, "size_mwh": 40.0, "state": "SA", "lat": -32.34, "lon": 138.03}, {"title": "Cobbora", "status": "Announced", "color": "#2196F3", "size_mw": 400.0, "size_mwh": 1600.0, "state": "NSW", "lat": -32.78, "lon": 149.37}, {"title": "Hughes Road", "status": "Announced", "color": "#2196F3", "size_mw": 200.0, "size_mwh": 800.0, "state": "NSW", "lat": -34.52, "lon": 147.18}, {"title": "Wimmera Plains", "status": "Announced", "color": "#2196F3", "size_mw": 100.0, "size_mwh": 400.0, "state": "VIC", "lat": -36.53, "lon": 142.42}, {"title": "Gin Gin", "status": "Proposed", "color": "#9C27B0", "size_mw": 500.0, "size_mwh": 400.0, "state": "QLD", "lat": -25.0, "lon": 151.96}, {"title": "Kingswood", "status": "Construction", "color": "#FF9800", "size_mw": 100.0, "size_mwh": 1080.0, "state": "NSW", "lat": -33.75, "lon": 150.71}, {"title": "Mortlake Energy Hub", "status": "Announced", "color": "#2196F3", "size_mw": 300.0, "size_mwh": 600.0, "state": "VIC", "lat": -38.08, "lon": 142.81}, {"title": "Tallawang", "status": "Announced", "color": "#2196F3", "size_mw": 500.0, "size_mwh": 1000.0, "state": "WA", "lat": -27.11520848722491, "lon": 121.01341364389967}, {"title": "Waroona", "status": "Announced", "color": "#2196F3", "size_mw": 80.0, "size_mwh": 320.0, "state": "WA", "lat": -26.990099763856183, "lon": 120.8129074398419}, {"title": "Limestone Coast", "status": "Construction", "color": "#FF9800", "size_mw": 250.0, "size_mwh": 750.0, "state": "SA", "lat": -37.85, "lon": 140.79}, {"title": "Springvale Energy Hub", "status": "Construction", "color": "#FF9800", "size_mw": 115.0, "size_mwh": 230.0, "state": "VIC", "lat": -37.95, "lon": 145.15}, {"title": "Broadsound", "status": "Construction", "color": "#FF9800", "size_mw": 180.0, "size_mwh": 360.0, "state": "QLD", "lat": -22.5, "lon": 149.5}, {"title": "Kemerton", "status": "Announced", "color": "#2196F3", "size_mw": 660.0, "size_mwh": 640.0, "state": "WA", "lat": -33.35, "lon": 115.79}, {"title": "Portland Energy Park", "status": "Announced", "color": "#2196F3", "size_mw": null, "size_mwh": 500.0, "state": "VIC", "lat": -38.34, "lon": 141.6}, {"title": "Pottinger Energy Park", "status": "Announced", "color": "#2196F3", "size_mw": 400.0, "size_mwh": 600.0, "state": "NSW", "lat": -33.78, "lon": 149.3}, {"title": "The Plains", "status": "Announced", "color": "#2196F3", "size_mw": 400.0, "size_mwh": 600.0, "state": "VIC", "lat": -34.78, "lon": 142.5}, {"title": "Goyder North", "status": "Construction", "color": "#FF9800", "size_mw": 226.0, "size_mwh": 866.0, "state": "SA", "lat": -33.52, "lon": 138.73}, {"title": "Tramway Road", "status": "Announced", "color": "#2196F3", "size_mw": 300.0, "size_mwh": 1200.0, "state": "WA", "lat": -26.948430428697016, "lon": 120.94249148990299}, {"title": "Solar River", "status": "Construction", "color": "#FF9800", "size_mw": 170.0, "size_mwh": 653.0, "state": "SA", "lat": -34.04, "lon": 138.78}, {"title": "Conargo", "status": "Proposed", "color": "#9C27B0", "size_mw": 150.0, "size_mwh": 1200.0, "state": "NSW", "lat": -35.28, "lon": 145.14}, {"title": "Maison Dieu", "status": "Announced", "color": "#2196F3", "size_mw": 40.0, "size_mwh": 80.0, "state": "NSW", "lat": -31.07, "lon": 151.6}, {"title": "Capricorn", "status": "Announced", "color": "#2196F3", "size_mw": 300.0, "size_mwh": 200.0, "state": "QLD", "lat": -23.38, "lon": 150.51}, {"title": "Barwon", "status": "Construction", "color": "#FF9800", "size_mw": 250.0, "size_mwh": 500.0, "state": "VIC", "lat": -38.14, "lon": 144.35}, {"title": "Glanmire", "status": "Construction", "color": "#FF9800", "size_mw": 52.0, "size_mwh": 104.0, "state": "NSW", "lat": -30.46, "lon": 152.52}, {"title": "Barnawartha", "status": "Construction", "color": "#FF9800", "size_mw": 64.0, "size_mwh": 148.0, "state": "WA", "lat": -26.863132453956435, "lon": 120.95613718852746}, {"title": "Junction Rivers", "status": "Construction", "color": "#FF9800", "size_mw": 250.0, "size_mwh": 500.0, "state": "QLD", "lat": -28.5, "lon": 152.0}, {"title": "Majors Creek", "status": "Construction", "color": "#FF9800", "size_mw": 150.0, "size_mwh": 600.0, "state": "NSW", "lat": -35.56, "lon": 149.52}, {"title": "Emeroo", "status": "Announced", "color": "#2196F3", "size_mw": 200.0, "size_mwh": 900.0, "state": "NSW", "lat": -32.3, "lon": 148.8}, {"title": "Clare", "status": "Proposed", "color": "#9C27B0", "size_mw": 100.0, "size_mwh": 200.0, "state": "SA", "lat": -33.83, "lon": 138.61}, {"title": "Samsung Romani", "status": "Announced", "color": "#2196F3", "size_mw": 350.0, "size_mwh": 400.0, "state": "SA", "lat": -29.878645582654496, "lon": 135.07226130613554}, {"title": "Cooma", "status": "Proposed", "color": "#9C27B0", "size_mw": 80.0, "size_mwh": 320.0, "state": "NSW", "lat": -36.24, "lon": 148.71}, {"title": "Deargee", "status": "Announced", "color": "#2196F3", "size_mw": 700.0, "size_mwh": 2800.0, "state": "NSW", "lat": -31.5, "lon": 150.98}, {"title": "West Mokoan", "status": "Construction", "color": "#FF9800", "size_mw": 160.0, "size_mwh": 560.0, "state": "VIC", "lat": -36.44, "lon": 145.97}, {"title": "Ganymirra", "status": "Construction", "color": "#FF9800", "size_mw": 150.0, "size_mwh": 600.0, "state": "VIC", "lat": -36.51, "lon": 145.42}, {"title": "Swallow Tail", "status": "Announced", "color": "#2196F3", "size_mw": 375.0, "size_mwh": 1500.0, "state": "WA", "lat": -26.95977260639384, "lon": 121.09990193669924}, {"title": "Wunghnu", "status": "Operating", "color": "#4CAF50", "size_mw": 76.0, "size_mwh": null, "state": "VIC", "lat": -36.26, "lon": 145.46}, {"title": "Glenellen", "status": "Construction", "color": "#FF9800", "size_mw": null, "size_mwh": null, "state": "VIC", "lat": -36.82, "lon": 142.39}, {"title": "Horsham", "status": "Construction", "color": "#FF9800", "size_mw": 118.0, "size_mwh": null, "state": "VIC", "lat": -36.71, "lon": 142.21}, {"title": "Wellington North", "status": "Operating", "color": "#4CAF50", "size_mw": 112.0, "size_mwh": null, "state": "NSW", "lat": -32.59, "lon": 149.04}, {"title": "Derby", "status": "Construction", "color": "#FF9800", "size_mw": 95.0, "size_mwh": null, "state": "VIC", "lat": -36.5, "lon": 146.3}, {"title": "Quorn Park", "status": "Construction", "color": "#FF9800", "size_mw": 80.0, "size_mwh": null, "state": "SA", "lat": -32.34, "lon": 138.03}, {"title": "Meadow Creek", "status": "Announced", "color": "#2196F3", "size_mw": 250.0, "size_mwh": 1000.0, "state": "VIC", "lat": -37.5, "lon": 144.9}, {"title": "Cellars Hill", "status": "Announced", "color": "#2196F3", "size_mw": 600.0, "size_mwh": 2400.0, "state": "SA", "lat": -36.9, "lon": 140.6}, {"title": "Bremer", "status": "Announced", "color": "#2196F3", "size_mw": 850.0, "size_mwh": 400.0, "state": "SA", "lat": -35.18, "lon": 139.28}, {"title": "St Ives", "status": "Construction", "color": "#FF9800", "size_mw": 42.0, "size_mwh": null, "state": "WA", "lat": -30.47, "lon": 121.36}, {"title": "Baranduda", "status": "Announced", "color": "#2196F3", "size_mw": 400.0, "size_mwh": 1800.0, "state": "VIC", "lat": -36.15, "lon": 146.94}, {"title": "Armidale East BESS", "status": "Construction", "color": "#FF9800", "size_mw": 315.0, "size_mwh": 1440.0, "state": "NSW", "lat": -30.52, "lon": 151.9}, {"title": "Sunny Corner", "status": "Proposed", "color": "#9C27B0", "size_mw": 500.0, "size_mwh": 2000.0, "state": "NSW", "lat": -33.15, "lon": 149.63}, {"title": "Griffith", "status": "Construction", "color": "#FF9800", "size_mw": 100.0, "size_mwh": 800.0, "state": "NSW", "lat": -34.29, "lon": 146.04}, {"title": "Stoney Creek", "status": "Construction", "color": "#FF9800", "size_mw": 125.0, "size_mwh": 1000.0, "state": "VIC", "lat": -36.59, "lon": 146.48}, {"title": "Phoenix", "status": "Construction", "color": "#FF9800", "size_mw": 800.0, "size_mwh": 1200.0, "state": "NSW", "lat": -32.72, "lon": 151.59}, {"title": "Barn Hill", "status": "Announced", "color": "#2196F3", "size_mw": 270.0, "size_mwh": 1090.0, "state": "NSW", "lat": -35.05, "lon": 147.53}, {"title": "Bell Bay", "status": "Announced", "color": "#2196F3", "size_mw": 100.0, "size_mwh": 400.0, "state": "TAS", "lat": -41.15, "lon": 146.87}, {"title": "Bundey", "status": "Construction", "color": "#FF9800", "size_mw": 300.0, "size_mwh": 1200.0, "state": "SA", "lat": -33.13, "lon": 138.7}, {"title": "Bungaban", "status": "Announced", "color": "#2196F3", "size_mw": 350.0, "size_mwh": 1400.0, "state": "QLD", "lat": -26.85, "lon": 150.29}, {"title": "Theodore", "status": "Announced", "color": "#2196F3", "size_mw": 240.0, "size_mwh": 960.0, "state": "QLD", "lat": -24.92, "lon": 150.08}, {"title": "Gara", "status": "Announced", "color": "#2196F3", "size_mw": 400.0, "size_mwh": 1760.0, "state": "NSW", "lat": -30.61, "lon": 151.65}, {"title": "Denman", "status": "Announced", "color": "#2196F3", "size_mw": 400.0, "size_mwh": 800.0, "state": "NSW", "lat": -32.39, "lon": 150.69}, {"title": "Maryvale", "status": "Construction", "color": "#FF9800", "size_mw": 172.0, "size_mwh": 408.0, "state": "VIC", "lat": -38.14, "lon": 146.34}, {"title": "Smoky Creek and Guthrie's Gap", "status": "Announced", "color": "#2196F3", "size_mw": 600.0, "size_mwh": 400.0, "state": "QLD", "lat": -28.5, "lon": 152.0}, {"title": "Valley of the Winds", "status": "Announced", "color": "#2196F3", "size_mw": 320.0, "size_mwh": 640.0, "state": "NSW", "lat": -30.01, "lon": 141.53}, {"title": "Boddington", "status": "Construction", "color": "#FF9800", "size_mw": 324.0, "size_mwh": 200.0, "state": "WA", "lat": -32.8, "lon": 116.47}, {"title": "Aurora", "status": "Announced", "color": "#2196F3", "size_mw": 140.0, "size_mwh": 2800.0, "state": "SA", "lat": -35.12, "lon": 140.15}, {"title": "Bookham", "status": "Announced", "color": "#2196F3", "size_mw": 250.0, "size_mwh": 1000.0, "state": "NSW", "lat": -34.84, "lon": 148.69}, {"title": "Burroway", "status": "Announced", "color": "#2196F3", "size_mw": 100.0, "size_mwh": 400.0, "state": "WA", "lat": -27.114940030443503, "lon": 120.89029896010257}, {"title": "Tropicana", "status": "Operating", "color": "#4CAF50", "size_mw": 13.0, "size_mwh": 4.0, "state": "WA", "lat": -30.40668657718144, "lon": 122.45419178554334}, {"title": "Peninsula", "status": "Announced", "color": "#2196F3", "size_mw": 80.0, "size_mwh": 160.0, "state": "VIC", "lat": -38.26, "lon": 145.19}, {"title": "Pleystowe", "status": "Announced", "color": "#2196F3", "size_mw": 200.0, "size_mwh": 800.0, "state": "QLD", "lat": -21.06, "lon": 148.79}, {"title": "Mccullys Gap", "status": "Proposed", "color": "#9C27B0", "size_mw": 300.0, "size_mwh": 1600.0, "state": "NSW", "lat": -32.29, "lon": 150.49}, {"title": "Bannaby", "status": "Construction", "color": "#FF9800", "size_mw": 233.0, "size_mwh": 2676.0, "state": "NSW", "lat": -34.6, "lon": 149.85}, {"title": "Mannum", "status": "Construction", "color": "#FF9800", "size_mw": 100.0, "size_mwh": 200.0, "state": "SA", "lat": -34.92, "lon": 139.32}, {"title": "Blue Grass", "status": "Construction", "color": "#FF9800", "size_mw": 148.0, "size_mwh": 296.0, "state": "SA", "lat": -33.7, "lon": 138.82}, {"title": "South Coree", "status": "Announced", "color": "#2196F3", "size_mw": 80.0, "size_mwh": 320.0, "state": "NSW", "lat": -30.12, "lon": 145.66}, {"title": "Joel Joel", "status": "Announced", "color": "#2196F3", "size_mw": 250.0, "size_mwh": 1000.0, "state": "NSW", "lat": -36.59, "lon": 147.6}, {"title": "Pottinger", "status": "Construction", "color": "#FF9800", "size_mw": 832.0, "size_mwh": null, "state": "NSW", "lat": -36.25, "lon": 148.11}, {"title": "Eurimbula", "status": "Construction", "color": "#FF9800", "size_mw": 666.0, "size_mwh": 1332.0, "state": "QLD", "lat": -24.01, "lon": 151.58}, {"title": "Reeves Plains Energy Hub", "status": "Construction", "color": "#FF9800", "size_mw": 500.0, "size_mwh": 2000.0, "state": "SA", "lat": -34.3, "lon": 138.62}, {"title": "Tarrone", "status": "Announced", "color": "#2196F3", "size_mw": 200.0, "size_mwh": 400.0, "state": "VIC", "lat": -38.29, "lon": 142.34}, {"title": "Tall Tree", "status": "Announced", "color": "#2196F3", "size_mw": 200.0, "size_mwh": 800.0, "state": "NSW", "lat": -33.5, "lon": 148.8}, {"title": "Culcairn", "status": "Announced", "color": "#2196F3", "size_mw": 350.0, "size_mwh": 904.0, "state": "NSW", "lat": -35.67, "lon": 147.04}, {"title": "Kiar", "status": "Announced", "color": "#2196F3", "size_mw": 1000.0, "size_mwh": 4000.0, "state": "NSW", "lat": -30.5, "lon": 151.7}, {"title": "Canyonleigh", "status": "Announced", "color": "#2196F3", "size_mw": 300.0, "size_mwh": 1200.0, "state": "NSW", "lat": -34.59, "lon": 150.18}, {"title": "Nowingi", "status": "Announced", "color": "#2196F3", "size_mw": 300.0, "size_mwh": 2400.0, "state": "VIC", "lat": -34.98, "lon": 142.39}, {"title": "Summerville", "status": "Announced", "color": "#2196F3", "size_mw": 90.0, "size_mwh": 3600.0, "state": "VIC", "lat": -36.02, "lon": 146.55}, {"title": "Sunshine State", "status": "Announced", "color": "#2196F3", "size_mw": 128.0, "size_mwh": 256.0, "state": "QLD", "lat": -25.0, "lon": 151.99}, {"title": "Bowmans Creek", "status": "Construction", "color": "#FF9800", "size_mw": 250.0, "size_mwh": 2414.0, "state": "NSW", "lat": -32.21, "lon": 150.88}, {"title": "Teebar", "status": "Construction", "color": "#FF9800", "size_mw": 400.0, "size_mwh": 1600.0, "state": "QLD", "lat": -24.01, "lon": 151.58}, {"title": "Heywood", "status": "Announced", "color": "#2196F3", "size_mw": 300.0, "size_mwh": 1200.0, "state": "VIC", "lat": -38.13, "lon": 141.63}, {"title": "Mulwala", "status": "Construction", "color": "#FF9800", "size_mw": 20.0, "size_mwh": 40.0, "state": "WA", "lat": -26.951090447489378, "lon": 121.10359463537183}, {"title": "Forest Glen", "status": "Construction", "color": "#FF9800", "size_mw": 25.0, "size_mwh": 25.0, "state": "QLD", "lat": -26.69, "lon": 152.96}, {"title": "Port Latta", "status": "Construction", "color": "#FF9800", "size_mw": 21.0, "size_mwh": null, "state": "TAS", "lat": -40.87, "lon": 145.28}, {"title": "Kerang", "status": "Announced", "color": "#2196F3", "size_mw": 103.0, "size_mwh": 206.0, "state": "VIC", "lat": -35.73, "lon": 143.92}, {"title": "Kerang Solar Hybrid", "status": "Announced", "color": "#2196F3", "size_mw": 55.0, "size_mwh": 110.0, "state": "VIC", "lat": -35.73, "lon": 143.92}, {"title": "Blanche", "status": "Announced", "color": "#2196F3", "size_mw": 125.0, "size_mwh": 500.0, "state": "SA", "lat": -37.43, "lon": 140.84}, {"title": "Harrogate", "status": "Announced", "color": "#2196F3", "size_mw": 270.0, "size_mwh": 1080.0, "state": "SA", "lat": -34.94, "lon": 139.13}, {"title": "Exmouth Power Project", "status": "Construction", "color": "#FF9800", "size_mw": 10.0, "size_mwh": 49.0, "state": "WA", "lat": -21.93, "lon": 114.12}, {"title": "Belah", "status": "Announced", "color": "#2196F3", "size_mw": 400.0, "size_mwh": 1600.0, "state": "NSW", "lat": -31.22, "lon": 148.47}, {"title": "Jundee", "status": "Operating", "color": "#4CAF50", "size_mw": 12.0, "size_mwh": 12.0, "state": "WA", "lat": -26.522441736682342, "lon": 120.82893262224006}, {"title": "Mt Weld", "status": "Construction", "color": "#FF9800", "size_mw": 12.0, "size_mwh": 12.0, "state": "WA", "lat": -28.24, "lon": 122.09}, {"title": "Middlebrook", "status": "Construction", "color": "#FF9800", "size_mw": 320.0, "size_mwh": 813.0, "state": "NSW", "lat": -32.64, "lon": 149.8}, {"title": "Corop", "status": "Construction", "color": "#FF9800", "size_mw": 290.0, "size_mwh": 704.0, "state": "VIC", "lat": -36.38, "lon": 144.84}, {"title": "Merino", "status": "Construction", "color": "#FF9800", "size_mw": 450.0, "size_mwh": 800.0, "state": "VIC", "lat": -37.73, "lon": 141.53}, {"title": "Gawara Baya", "status": "Construction", "color": "#FF9800", "size_mw": 104.0, "size_mwh": 217.0, "state": "WA", "lat": -26.923118866077115, "lon": 121.10937136658818}, {"title": "Pelican Point", "status": "Construction", "color": "#FF9800", "size_mw": 200.0, "size_mwh": 400.0, "state": "NT", "lat": -20.068218150450527, "lon": 132.86642423750757}, {"title": "Eliwana", "status": "Announced", "color": "#2196F3", "size_mw": 120.0, "size_mwh": 120.0, "state": "WA", "lat": -27.038756109452176, "lon": 121.11158734275554}, {"title": "North Star Junction", "status": "Construction", "color": "#FF9800", "size_mw": 50.0, "size_mwh": 250.0, "state": "NSW", "lat": -32.88, "lon": 149.64}, {"title": "Tailem Bend 3", "status": "Construction", "color": "#FF9800", "size_mw": 41.5, "size_mwh": 41.5, "state": "SA", "lat": -35.33136350871432, "lon": 139.5318748428394}, {"title": "Kalgoorlie Regional Renewable Energy Project", "status": "Announced", "color": "#2196F3", "size_mw": 130.0, "size_mwh": 300.0, "state": "WA", "lat": -26.937292632441874, "lon": 120.82668094065818}, {"title": "Tully", "status": "Announced", "color": "#2196F3", "size_mw": 200.0, "size_mwh": 800.0, "state": "QLD", "lat": -17.93, "lon": 145.93}, {"title": "Meering West", "status": "Announced", "color": "#2196F3", "size_mw": 500.0, "size_mwh": null, "state": "VIC", "lat": -36.7, "lon": 143.44}, {"title": "Paterson", "status": "Announced", "color": "#2196F3", "size_mw": 150.0, "size_mwh": 600.0, "state": "NSW", "lat": -32.62, "lon": 151.6}, {"title": "Strontian", "status": "Announced", "color": "#2196F3", "size_mw": 333.0, "size_mwh": 364.0, "state": "NT", "lat": -19.84418037352971, "lon": 132.80332251538974}, {"title": "Carmody's Hill", "status": "Construction", "color": "#FF9800", "size_mw": 257.0, "size_mwh": null, "state": "NSW", "lat": -33.58, "lon": 148.51}, {"title": "Hazelwood East", "status": "Announced", "color": "#2196F3", "size_mw": 500.0, "size_mwh": null, "state": "VIC", "lat": -38.07325883208127, "lon": 146.3537153160737}, {"title": "Ebor", "status": "Construction", "color": "#FF9800", "size_mw": 100.0, "size_mwh": 870.0, "state": "NSW", "lat": -30.41, "lon": 152.38}, {"title": "Vales Point", "status": "Announced", "color": "#2196F3", "size_mw": 400.0, "size_mwh": 800.0, "state": "NT", "lat": -19.945017535386864, "lon": 133.05033722271884}, {"title": "Dunmore", "status": "Announced", "color": "#2196F3", "size_mw": 150.0, "size_mwh": 300.0, "state": "NSW", "lat": -33.37, "lon": 150.61}, {"title": "Hanworth", "status": "Announced", "color": "#2196F3", "size_mw": 1200.0, "size_mwh": 4800.0, "state": "NSW", "lat": -32.45, "lon": 149.87}];
+        
+        // Terminal data
+        const terminalData = [{"name": "Three Springs", "state": "Western Australia", "voltage": "330", "status": "Operational", "lat": -29.519223607, "lon": 115.796186428}, {"name": "Neerabup", "state": "Western Australia", "voltage": "132", "status": "Operational", "lat": -31.681789158, "lon": 115.821965624}, {"name": "Wells Terminal", "state": "Western Australia", "voltage": "330", "status": "Operational", "lat": -32.7172977719999, "lon": 116.316536748}, {"name": "Bluewaters", "state": "Western Australia", "voltage": "330", "status": "Operational", "lat": -33.3318622049999, "lon": 116.23383155}, {"name": "Wagerup", "state": "Western Australia", "voltage": "132", "status": "Operational", "lat": -32.916238134, "lon": 115.922078907}, {"name": "Oakley", "state": "Western Australia", "voltage": "330", "status": "Operational", "lat": -32.6470344969999, "lon": 115.896123666}, {"name": "Cockburn Terminal", "state": "Western Australia", "voltage": "330", "status": "Operational", "lat": -32.2003091519999, "lon": 115.776074823}, {"name": "Guildford", "state": "Western Australia", "voltage": "330", "status": "Operational", "lat": -31.902078111, "lon": 116.003371239}, {"name": "Meadowbank", "state": "Tasmania", "voltage": "110", "status": "Operational", "lat": -42.609519002, "lon": 146.846334489}, {"name": "Tarraleah", "state": "Tasmania", "voltage": "110", "status": "Operational", "lat": -42.300375561, "lon": 146.457790639}, {"name": "Liddell", "state": "New South Wales", "voltage": "330", "status": "Operational", "lat": -32.3712280079999, "lon": 150.975044007}, {"name": "Tallawarra", "state": "New South Wales", "voltage": "132", "status": "Operational", "lat": -34.5222346959999, "lon": 150.807159121}, {"name": "Clover", "state": "Victoria", "voltage": "220", "status": "Operational", "lat": -36.7857703559999, "lon": 147.219451235}, {"name": "Somerton", "state": "Victoria", "voltage": "500", "status": "Operational", "lat": -37.6313563319999, "lon": 144.952983348}, {"name": "Tungatin", "state": "Tasmania", "voltage": "110", "status": "Operational", "lat": -42.2976774699999, "lon": 146.457214611}, {"name": "Kwinana Power Partnership", "state": "Western Australia", "voltage": "132", "status": "Operational", "lat": -32.2231186609999, "lon": 115.766310608}, {"name": "South Fremantle", "state": "Western Australia", "voltage": "132", "status": "Operational", "lat": -32.092071658, "lon": 115.758723029}, {"name": "Mount Lawley", "state": "Western Australia", "voltage": "132", "status": "Operational", "lat": -31.916655404, "lon": 115.867388267}, {"name": "Ballarat", "state": "Victoria", "voltage": "220", "status": "Operational", "lat": -37.567367901, "lon": 143.921861893}, {"name": "Upper Tumut", "state": "New South Wales", "voltage": "330", "status": "Operational", "lat": -35.910894083, "lon": 148.386042591}, {"name": "Landwehr", "state": "Western Australia", "voltage": "330", "status": "Operational", "lat": -32.89878629, "lon": 115.817034082}, {"name": "Penola West", "state": "South Australia", "voltage": "132", "status": "Operational", "lat": -37.4570460899999, "lon": 140.781714292}, {"name": "Cataby", "state": "Western Australia", "voltage": "132", "status": "Operational", "lat": -30.6516451809999, "lon": 115.457653928}, {"name": "Mungarra", "state": "Western Australia", "voltage": "132", "status": "Operational", "lat": -28.890117502, "lon": 115.118634973}, {"name": "Whyalla", "state": "South Australia", "voltage": "132", "status": "Operational", "lat": -33.00991206, "lon": 137.576689851}, {"name": "Merredin Terminal", "state": "Western Australia", "voltage": "220", "status": "Operational", "lat": -31.539639441, "lon": 118.227438265}, {"name": "Shotts", "state": "Western Australia", "voltage": "330", "status": "Operational", "lat": -33.3178645899999, "lon": 116.275894248}, {"name": "Collgar", "state": "Western Australia", "voltage": "220", "status": "Operational", "lat": -31.5420752869999, "lon": 118.456602576}, {"name": "West Kalgoorlie", "state": "Western Australia", "voltage": "220", "status": "Operational", "lat": -30.7813321199999, "lon": 121.42400078}, {"name": "East Perth Terminal", "state": "Western Australia", "voltage": "132", "status": "Operational", "lat": -31.945646606, "lon": 115.87899148}, {"name": "Western Terminal", "state": "Western Australia", "voltage": "132", "status": "Operational", "lat": -31.9565995689999, "lon": 115.790298216}, {"name": "Pinjar", "state": "Western Australia", "voltage": "330", "status": "Operational", "lat": -31.5576615209999, "lon": 115.822390195}, {"name": "Northern", "state": "Western Australia", "voltage": "330", "status": "Operational", "lat": -31.8511804579999, "lon": 115.892350712}, {"name": "Elaine", "state": "Victoria", "voltage": "220", "status": "Operational", "lat": -37.729939551, "lon": 144.011541476}, {"name": "Moree Solar", "state": "New South Wales", "voltage": "132", "status": "Operational", "lat": -29.5727628189999, "lon": 149.860739678}, {"name": "Collie", "state": "Western Australia", "voltage": "330", "status": "Operational", "lat": -33.340900715, "lon": 116.261161243}, {"name": "Bowen North", "state": "Queensland", "voltage": "132", "status": "Operational", "lat": -20.0178178649999, "lon": 148.167520648}, {"name": "Gladstone", "state": "Queensland", "voltage": "275", "status": "Operational", "lat": -23.849778586, "lon": 151.216681575}, {"name": "Gladstone", "state": "Queensland", "voltage": "275", "status": "Operational", "lat": -23.85070103, "lon": 151.216882008}, {"name": "Oakey", "state": "Queensland", "voltage": "110", "status": "Operational", "lat": -27.4195918889999, "lon": 151.679513829}, {"name": "Millmerran", "state": "Queensland", "voltage": "330", "status": "Operational", "lat": -27.965235161, "lon": 151.274319079}, {"name": "Cairns Terminal", "state": "Queensland", "voltage": "132", "status": "Operational", "lat": -16.9462411229999, "lon": 145.755070207}, {"name": "Swanbank A", "state": "Queensland", "voltage": "110", "status": "Non-Operational", "lat": -27.658245425, "lon": 152.812013533}, {"name": "Swanbank E", "state": "Queensland", "voltage": "275", "status": "Operational", "lat": -27.6551516599999, "lon": 152.81894569}, {"name": "Frankston Terminal", "state": "Victoria", "voltage": "66", "status": "Operational", "lat": -38.16294196, "lon": 145.16846103}, {"name": "Basslink Cable terminal", "state": "Tasmania", "voltage": "400", "status": "Operational", "lat": -41.0426690629999, "lon": 146.869144085}];
+        
+        // Initialize map
+        const map = L.map('map').setView([-25, 135], 4);
+        
+        // Add tile layers for light and dark mode
+        const lightTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors',
+            maxZoom: 18,
+            name: 'Light Map'
+        });
+        
+        const darkTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors, © CARTO',
+            maxZoom: 18,
+            name: 'Dark Map'
+        });
+        
+        // Start with light tiles
+        lightTiles.addTo(map);
+        
+        // Create custom terminal icon (red triangle with lightning bolt)
+        const TerminalIcon = L.DivIcon.extend({
+            options: {
+                html: `
+                    <div class="terminal-marker-triangle">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                `,
+                iconSize: [30, 30],
+                iconAnchor: [15, 26],
+                popupAnchor: [0, -26],
+                className: 'terminal-icon-marker'
+            }
+        });
+        
+        // Add battery projects as SMALL DISTINCT CIRCLES (no clustering)
+        const batteryLayer = L.layerGroup();
+        batteryData.forEach(project => {
+            const marker = L.circleMarker([project.lat, project.lon], {
+                radius: 5,  // Small distinct circles
+                color: project.color,
+                fillColor: project.color,
+                fillOpacity: 0.7,
+                weight: 1,
+                className: 'battery-marker'
+            });
+            
+            const sizeInfo = project.size_mw ? 
+                `<p><strong>Size:</strong> ${project.size_mw} MW${project.size_mwh ? ' / ' + project.size_mwh + ' MWh' : ''}</p>` : 
+                '';
+            
+            marker.bindPopup(`
+                <div style="max-width: 300px;">
+                    <h4>${project.title}</h4>
+                    <p><strong>Status:</strong> ${project.status}</p>
+                    ${sizeInfo}
+                    <p><strong>State:</strong> ${project.state}</p>
+                    <p><small>Coordinates: ${project.lat.toFixed(4)}, ${project.lon.toFixed(4)}</small></p>
+                </div>
+            `);
+            
+            batteryLayer.addLayer(marker);
+        });
+        
+        // Add battery layer to map
+        map.addLayer(batteryLayer);
+        
+        // Add terminal stations with custom icon (larger and more visible)
+        const terminalLayer = L.layerGroup();
+        terminalData.forEach(station => {
+            const icon = new TerminalIcon();
+            
+            const marker = L.marker([station.lat, station.lon], {
+                icon: icon,
+                zIndexOffset: 1000  // Make terminals appear above batteries
+            });
+            
+            marker.bindPopup(`
+                <div style="max-width: 300px;">
+                    <h4><i class="fas fa-bolt" style="color:red;"></i> ${station.name}</h4>
+                    <p><strong>Type:</strong> Terminal Station</p>
+                    <p><strong>State:</strong> ${station.state}</p>
+                    <p><strong>Voltage:</strong> ${station.voltage} kV</p>
+                    <p><strong>Status:</strong> ${station.status}</p>
+                    <p><small>Coordinates: ${station.lat.toFixed(4)}, ${station.lon.toFixed(4)}</small></p>
+                </div>
+            `);
+            
+            // Add hover effect
+            marker.on('mouseover', function() {
+                this.openPopup();
+            });
+            
+            terminalLayer.addLayer(marker);
+        });
+        
+        // Add terminal layer to map
+        map.addLayer(terminalLayer);
+        
+        // Fit bounds to show all markers
+        if (batteryData.length > 0 || terminalData.length > 0) {
+            const bounds = L.latLngBounds(
+                batteryData.concat(terminalData).map(item => [item.lat, item.lon])
+            );
+            map.fitBounds(bounds.pad(0.1));
+        }
+        
+        // Add layer control
+        const overlayMaps = {
+            "Battery Projects (Small Circles)": batteryLayer,
+            "Terminal Stations (Red Triangles)": terminalLayer
+        };
+        
+        const baseMaps = {
+            "Light Map": lightTiles,
+            "Dark Map": darkTiles
+        };
+        
+        L.control.layers(baseMaps, overlayMaps, { collapsed: false }).addTo(map);
+        
+        // Add zoom control
+        L.control.zoom({ position: 'topright' }).addTo(map);
+        
+        // Add scale control
+        L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map);
+        
+        // Dark mode toggle functionality
+        const modeToggle = document.getElementById('modeToggle');
+        const body = document.body;
+        
+        // Check for saved preference
+        const savedMode = localStorage.getItem('mapMode');
+        if (savedMode === 'dark') {
+            enableDarkMode();
+        }
+        
+        modeToggle.addEventListener('click', function() {
+            if (body.classList.contains('dark-mode')) {
+                disableDarkMode();
+            } else {
+                enableDarkMode();
+            }
+        });
+        
+        function enableDarkMode() {
+            body.classList.remove('light-mode');
+            body.classList.add('dark-mode');
+            darkTiles.addTo(map);
+            lightTiles.remove();
+            modeToggle.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+            localStorage.setItem('mapMode', 'dark');
+        }
+        
+        function disableDarkMode() {
+            body.classList.remove('dark-mode');
+            body.classList.add('light-mode');
+            lightTiles.addTo(map);
+            darkTiles.remove();
+            modeToggle.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+            localStorage.setItem('mapMode', 'light');
+        }
+        
+        console.log(`Map loaded with ${batteryData.length} battery projects and ${terminalData.length} terminal stations`);
+        console.log(`NO CLUSTERING: Each battery location is a distinct small circle`);
+        console.log(`Light/Dark mode toggle enabled`);
+    </script>
+</body>
+</html>

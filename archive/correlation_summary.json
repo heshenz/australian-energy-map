@@ -1,0 +1,45 @@
+{
+  "battery_projects": {
+    "total": 278,
+    "by_state": {
+      "Unknown": 246,
+      "Western Australia": 28,
+      "Victoria": 1,
+      "South Australia": 2,
+      "New South Wales": 1
+    },
+    "by_status": {
+      "Operating": 65,
+      "Construction": 83,
+      "Announced": 85,
+      "Proposed": 43,
+      "Unknown": 2
+    },
+    "total_capacity_mw": 62412.7
+  },
+  "terminal_stations": {
+    "total": 46,
+    "by_state": {
+      "Western Australia": 23,
+      "Tasmania": 4,
+      "New South Wales": 4,
+      "Victoria": 5,
+      "South Australia": 2,
+      "Queensland": 8
+    },
+    "by_status": {
+      "Operational": 45,
+      "Non-Operational": 1
+    },
+    "by_voltage": {
+      "330": 14,
+      "132": 15,
+      "110": 5,
+      "220": 6,
+      "500": 1,
+      "275": 3,
+      "66": 1,
+      "400": 1
+    }
+  }
+}

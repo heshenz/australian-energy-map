@@ -1,0 +1,74 @@
+ALL AUSTRALIAN TERMINAL STATIONS
+================================
+
+Total terminals extracted: 46
+
+Distribution by state:
+  Western Australia: 23
+  Queensland: 8
+  Victoria: 5
+  Tasmania: 4
+  New South Wales: 4
+  South Australia: 2
+
+Distribution by voltage (kV):
+  110 kV: 5
+  132 kV: 15
+  220 kV: 6
+  275 kV: 3
+  330 kV: 14
+  400 kV: 1
+  500 kV: 1
+  66 kV: 1
+
+Distribution by operational status:
+  Operational: 45
+  Non-Operational: 1
+
+List of all terminal stations:
+  1. Three Springs (Western Australia) - 330 kV - Operational
+  2. Neerabup (Western Australia) - 132 kV - Operational
+  3. Wells Terminal (Western Australia) - 330 kV - Operational
+  4. Bluewaters (Western Australia) - 330 kV - Operational
+  5. Wagerup (Western Australia) - 132 kV - Operational
+  6. Oakley (Western Australia) - 330 kV - Operational
+  7. Cockburn Terminal (Western Australia) - 330 kV - Operational
+  8. Guildford (Western Australia) - 330 kV - Operational
+  9. Meadowbank (Tasmania) - 110 kV - Operational
+ 10. Tarraleah (Tasmania) - 110 kV - Operational
+ 11. Liddell (New South Wales) - 330 kV - Operational
+ 12. Tallawarra (New South Wales) - 132 kV - Operational
+ 13. Clover (Victoria) - 220 kV - Operational
+ 14. Somerton (Victoria) - 500 kV - Operational
+ 15. Tungatin (Tasmania) - 110 kV - Operational
+ 16. Kwinana Power Partnership (Western Australia) - 132 kV - Operational
+ 17. South Fremantle (Western Australia) - 132 kV - Operational
+ 18. Mount Lawley (Western Australia) - 132 kV - Operational
+ 19. Ballarat (Victoria) - 220 kV - Operational
+ 20. Upper Tumut (New South Wales) - 330 kV - Operational
+ 21. Landwehr (Western Australia) - 330 kV - Operational
+ 22. Penola West (South Australia) - 132 kV - Operational
+ 23. Cataby (Western Australia) - 132 kV - Operational
+ 24. Mungarra (Western Australia) - 132 kV - Operational
+ 25. Whyalla (South Australia) - 132 kV - Operational
+ 26. Merredin Terminal (Western Australia) - 220 kV - Operational
+ 27. Shotts (Western Australia) - 330 kV - Operational
+ 28. Collgar (Western Australia) - 220 kV - Operational
+ 29. West Kalgoorlie (Western Australia) - 220 kV - Operational
+ 30. East Perth Terminal (Western Australia) - 132 kV - Operational
+ 31. Western Terminal (Western Australia) - 132 kV - Operational
+ 32. Pinjar (Western Australia) - 330 kV - Operational
+ 33. Northern (Western Australia) - 330 kV - Operational
+ 34. Elaine (Victoria) - 220 kV - Operational
+ 35. Moree Solar (New South Wales) - 132 kV - Operational
+ 36. Collie (Western Australia) - 330 kV - Operational
+ 37. Bowen North (Queensland) - 132 kV - Operational
+ 38. Gladstone (Queensland) - 275 kV - Operational
+ 39. Gladstone (Queensland) - 275 kV - Operational
+ 40. Oakey (Queensland) - 110 kV - Operational
+ 41. Millmerran (Queensland) - 330 kV - Operational
+ 42. Cairns Terminal (Queensland) - 132 kV - Operational
+ 43. Swanbank A (Queensland) - 110 kV - Non-Operational
+ 44. Swanbank E (Queensland) - 275 kV - Operational
+ 45. Frankston Terminal (Victoria) - 66 kV - Operational
+ 46. Basslink Cable terminal (Tasmania) - 400 kV - Operational

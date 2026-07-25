@@ -1,0 +1,279 @@
+title,status,size_mw,size_mwh,year_operational,technology,owner,categories,latitude,longitude,state,location_source
+Hornsdale,Operating,150.0,194.0,2017.0,Tesla,Neoen,1.0,-33.237,138.5901,SA,known_real
+Dalrymple North,Operating,30.0,8.0,2018.0,Samsung,ElectraNet,1.0,-33.8663,137.8095,SA,known_real
+Lake Bonney ,Operating,25.0,52.0,2019.0,Tesla,Infigen,1.0,,,Unknown,needs_research
+Gannawarra,Operating,25.0,50.0,2019.0,Tesla,Edify,1.0,-35.6051,143.8137,VIC,known_real
+Ballarat,Operating,30.0,30.0,2019.0,Fluence,Ausnet,1.0,-37.7549,143.9117,VIC,known_real
+Mt Newman,Operating,30.0,11.4,2018.0,Kokam,Alinta,1.0,-23.3561,119.7372,WA,known_real
+Lincoln Gap,Operating,10.0,10.0,2021.0,Fluence,Nexif,1.0,-32.5,137.7667,SA,researched
+Wandoan South,Operating,100.0,150.0,2021.0,Doosan ,Vena Energy,1.0,-26.1333,149.9667,QLD,known_real
+Victoria Big Battery,Operating,300.0,450.0,2021.0,Tesla Megapack,Neoen,1.0,-38.0733,146.3537,VIC,researched
+Bulgana,Operating,20.0,34.0,2021.0,Tesla,Neoen,1.0,-37.3744,142.6348,VIC,researched
+Wallgrove,Operating,50.0,75.0,2021.0,Tesla Megapack,Transgrid,1.0,-33.7833,150.85,NSW,researched
+New England,Construction,50.0,60.0,2022.0,Energy Vault,UPC/AC,3.0,-30.5,151.6667,NSW,researched
+Playford Utility Battery,Announced,100.0,100.0,2022.0,,GFG,2.0,-34.85,138.5,SA,researched
+Torrens Island,Operating,250.0,250.0,2023.0,,AGL,1.0,-34.8056,138.5228,SA,researched
+Capital Battery,Operating,50.0,100.0,2023.0,Doosan,Neoen,1.0,-35.2809,149.13,ACT,researched
+Queanbeyan,Operating,10.0,20.0,2022.0,Ingeteam,GPG,1.0,-35.3542,149.232,NSW,researched
+Darwin,Construction,35.0,18.0,2022.0,Hitachi Energy,Tender,3.0,-12.4634,130.8456,NT,researched
+Sapphire,Announced,30.0,30.0,2022.0,,CWP,2.0,-29.4333,153.35,NSW,researched
+Loy Yang,Announced,200.0,800.0,,,AGL,2.0,-38.2425,146.575,VIC,researched
+Wooreen,Construction,350.0,1400.0,2026.0,,EnergyAustralia,3.0,,,Unknown,needs_research
+Sunraysia,Announced,50.0,100.0,2023.0,,Maoneng,2.0,,,Unknown,needs_research
+NSW diverse,Announced,150.0,300.0,2023.0,,Maoneng,2.0,,,Unknown,needs_research
+Liddell,Construction,150.0,150.0,2025.0,,AGL,3.0,,,Unknown,needs_research
+Eraring,Operating,700.0,2800.0,2022.0,Wartsila,Origin,1.0,,,Unknown,needs_research
+Wagerup,Construction,100.0,,2025.0,Shanghai Electric,Alinta,3.0,,,Unknown,needs_research
+Kwinana,Operating,100.0,200.0,2022.0,CATL,Synergy,1.0,-32.25,115.7833,WA,known_real
+Kurri Kurri,Announced,1200.0,,,,CEP Energy,2.0,,,Unknown,needs_research
+Sun Cable,Announced,,,,,Sun Cable,2.0,,,Unknown,needs_research
+Broken Hill,Operating,50.0,,2024.0,Fluence,AGL,1.0,,,Unknown,needs_research
+Western Downs,Operating,1000.0,,2025.0,Tesla,Neoen,1.0,,,Unknown,needs_research
+Wallerawang 9,Proposed,500.0,,2024.0,Lithium ion,Neoen,4.0,,,Unknown,needs_research
+Crystal Brook,Proposed,130.0,400.0,2023.0,,Neoen,4.0,,,Unknown,needs_research
+Goyder South,Proposed,800.0,1800.0,,,Neoen,4.0,,,Unknown,needs_research
+Mortlake,Construction,300.0,,2026.0,Fluence,Origin Energy,3.0,-38.0833,142.8,VIC,researched
+Yoorndoo Ilga ,Proposed,250.0,500.0,,,AMP Energy,4.0,,,Unknown,needs_research
+Robertstown,Proposed,250.0,,,,AMP Energy,4.0,,,Unknown,needs_research
+Riverina,Operating,125.0,260.0,2023.0,,Edify,1.0,,,Unknown,needs_research
+Steel River,Proposed,28.0,56.0,,,Edify,4.0,,,Unknown,needs_research
+Chichester,Operating,42.0,13.0,2023.0,,Fortescue Metals,11.0,,,Unknown,needs_research
+Darlington Point,Operating,336.0,,2021.0,,Edify,11.0,-34.5667,145.9833,NSW,known_real
+Tamworth ,Proposed,19.0,19.0,,N/A?,Tamworth Solar ,4.0,,,Unknown,needs_research
+Banana Range,Proposed,50.0,50.0,,,EDF Renewables,4.0,,,Unknown,needs_research
+Frasers,Proposed,20.0,40.0,,,South Energy,4.0,,,Unknown,needs_research
+Wattle Point,Operating,86.0,,2018.0,Samsung,ElectraNet,11.0,,,Unknown,needs_research
+Kaban,Operating,100.0,,2023.0,Vestas,Neoen,11.0,,,Unknown,needs_research
+ACT hydrogen refuelling station,Operating,50.0,100.0,2023.0,Nel electrolyser,Neoen,11.0,,,Unknown,needs_research
+Christmas Creek Renewable Hydrogen Mobility,Announced,42.0,13.0,2023.0,,Fortescue Metals,14.0,,,Unknown,needs_research
+Tarong,Construction,300.0,600.0,2025.0,,Stanwell Corp,3.0,,,Unknown,needs_research
+Bouldercombe,Operating,50.0,100.0,,Tesla Megapack.,Genex,1.0,,,Unknown,needs_research
+Great Western,Construction,330.0,3500.0,,,Neoen,3.0,,,Unknown,needs_research
+Merredin,Operating,100.0,,2020.0,Risen,Sun Energy,11.0,,,Unknown,needs_research
+Numurkah,Operating,112.0,,2019.0,,Neoen,11.0,,,Unknown,needs_research
+Kiamal,Operating,200.0,,2020.0,Single axis tracking,Total Eren,11.0,,,Unknown,needs_research
+Beryl,Operating,87.0,,2019.0,,New Energy Solar,11.0,,,Unknown,needs_research
+Kennedy,Operating,15.0,,2022.0,,Windlab,11.0,,,Unknown,needs_research
+Kidston,Operating,50.0,,2020.0,,Genex,11.0,,,Unknown,needs_research
+Katherine,Operating,25.0,,2024.0,,ENI,11.0,-14.4667,132.2667,NT,known_real
+Snowtown,Operating,101.0,,2008.0,Suzlon,Tilt,11.0,,,Unknown,needs_research
+Wambo,Proposed,50.0,200.0,,,Renewable Energy Partners and Cubico.,4.0,,,Unknown,needs_research
+Ulinda Park,Operating,350.0,78.0,,Powiń,Akaysha Energy,1.0,,,Unknown,needs_research
+Oven Mountain,Proposed,600.0,,,,OMPS and Alinta,12.0,,,Unknown,needs_research
+Muja ,Proposed,,,,,Seven,12.0,,,Unknown,needs_research
+Big-T,Announced,400.0,,2024.0,,BE Power,14.0,,,Unknown,needs_research
+Lake Cethana,Proposed,750.0,,2031.0,,Hydro Tasmania,12.0,,,Unknown,needs_research
+Gudai Darri,Operating,34.0,,2021.0,,Rio Tinto,11.0,,,Unknown,needs_research
+Ord River,Proposed,250.0,,2023.0,Pumped h ydro,Pacific Hydro,12.0,,,Unknown,needs_research
+Buronga,Proposed,250.0,,2026.0,Flow Battery,Energy Estate,4.0,,,Unknown,needs_research
+Hume,Proposed,20.0,40.0,,,Meridian Energy,4.0,,,Unknown,needs_research
+Latrobe Valley,Operating,200.0,800.0,,Fluence,Tilt,1.0,,,Unknown,needs_research
+Agnew Gold Mine,Operating,18.0,,2020.0,Goldwind,EDL,11.0,,,Unknown,needs_research
+Tom Price,Construction,45.0,12.0,2022.0,,Rio Tinto,3.0,,,Unknown,needs_research
+Gould Creek,Proposed,225.0,450.0,2023.0,,Maoneng,4.0,,,Unknown,needs_research
+Port Hedland,Operating,35.0,36.7,2024.0,UGL,Alinta,1.0,,,Unknown,needs_research
+Mornington,Announced,240.0,580.0,2029.0,,Verdant,2.0,,,Unknown,needs_research
+Childers,Proposed,25.0,50.0,2022.0,,Elliott Green Power,4.0,,,Unknown,needs_research
+Armidale,Proposed,150.0,300.0,2022.0,,Maoneng,4.0,,,Unknown,needs_research
+Lismore,Proposed,100.0,200.0,2026.0,,Maoneng,4.0,,,Unknown,needs_research
+Melbourne Renewable Energy Hub,Operating,600.0,1600.0,2025.0,Tesla,"Equis Development, SEC.",1.0,-37.8136,144.9631,VIC,known_real
+Deer Park ,Announced,275.0,100.0,2027.0,,Akaysha Energy,2.0,,,Unknown,needs_research
+Hazelwood,Operating,150.0,150.0,2023.0,Fluence,Engie and Eku Energy.,1.0,,,Unknown,needs_research
+Blyth,Operating,237.5,477.0,2025.0,"CATL, Power Electronics",Neoen,1.0,,,Unknown,needs_research
+Uaroo Renewable Energy Hub,Proposed,100.0,100.0,2030.0,,Fortescue Future Industries,4.0,,,Unknown,needs_research
+Kogan Renewable Hydrogen Project,Unknown,,,2022.0,Renewable hydrogen electrolyser and fuel cell,CS Energy,,,,Unknown,needs_research
+Waratah Super Battery,Operating,850.0,1680.0,2025.0,Powin,Akaysha Energy,1.0,,,Unknown,needs_research
+Chinchilla,Operating,100.0,200.0,2024.0,Tesla Megapack,CS Energy,1.0,,,Unknown,needs_research
+Collie Battery,Proposed,800.0,800.0,2024.0,,Sunshot Energy,4.0,,,Unknown,needs_research
+Golden Plains,Construction,150.0,600.0,2027.0,Tesla,"TAG Energy, West wind",3.0,,,Unknown,needs_research
+Merriwa Energy Hub,Unknown,400.0,1600.0,2025.0,,Maoneng,,,,Unknown,needs_research
+Greenbank,Operating,200.0,400.0,2024.0,,CS Energy,1.0,,,Unknown,needs_research
+Tailem Bend hybrid,Operating,41.5,41.5,2024.0,Doosan,Vena Energy,1.0,,,Unknown,needs_research
+Tailem Bend 2,Operating,87.0,,2024.0,,Vena Energy,11.0,,,Unknown,needs_research
+Bulli Creek,Announced,400.0,1600.0,2025.0,,Genex Power,2.0,,,Unknown,needs_research
+Orana,Construction,415.0,1660.0,2025.0,,BlackRock/Akaysha Energy,3.0,,,Unknown,needs_research
+Palmerston,Proposed,100.0,200.0,,,BlackRock/Akaysha Energy,4.0,,,Unknown,needs_research
+Dugald River,Operating,88.0,,2023.0,,APA,11.0,,,Unknown,needs_research
+Gruyere Micro Grid,Operating,13.2,,2022.0,,APA,11.0,,,Unknown,needs_research
+Latitude solar battery,Operating,5.0,11.0,2017.0,Tesla,Byron Bay Solar Farm Holdings,1.0,,,Unknown,needs_research
+Solomon,Operating,16.0,5.0,2024.0,,Fortescue Metals,1.0,,,Unknown,needs_research
+Iron Bridge,Operating,26.0,8.0,2023.0,,Fortescue,1.0,,,Unknown,needs_research
+Cunderdin,Operating,55.0,220.0,2024.0,Sungrow,Naturgy,1.0,,,Unknown,needs_research
+Koorangie Energy Storage System,Operating,185.0,370.0,2025.0,Tesla Megapack,Sostoneo,1.0,,,Unknown,needs_research
+Terang,Construction,100.0,200.0,2025.0,Lithium-ion,FRV,3.0,,,Unknown,needs_research
+Swanbank,Construction,250.0,500.0,2024.0,Lithium-ion,CleanCo,3.0,,,Unknown,needs_research
+Stanwell,Construction,300.0,1200.0,2027.0,Tesla Megapack,Stanwell,3.0,,,Unknown,needs_research
+Mount Piper Big Battery,Announced,500.0,2000.0,2028.0,Not specified,EnergyAustralia,2.0,,,Unknown,needs_research
+Bulabul Battery Energy Storage System,Construction,400.0,1000.0,2027.0,Fluence,Ampyr Energy JV,3.0,,,Unknown,needs_research
+Uungula,Announced,150.0,300.0,2026.0,Not specified,Squadron Energy,2.0,,,Unknown,needs_research
+Mount Fox,Announced,300.0,600.0,2025.0,Not specified,TagEnergy,2.0,,,Unknown,needs_research
+Gnarwarre,Announced,250.0,500.0,2025.0,Not specified,FRV,2.0,,,Unknown,needs_research
+Yabulu,Proposed,200.0,400.0,2024.0,Not specified,Ace Energy,4.0,,,Unknown,needs_research
+Rangebank,Operating,200.0,400.0,2024.0,Fluence,"Shell, Eku Energy.",1.0,,,Unknown,needs_research
+Williamsdale,Construction,250.0,500.0,2026.0,Tesla,Eku Energy.,3.0,,,Unknown,needs_research
+Tungkillo,Proposed,270.0,1480.0,2025.0,,RES,4.0,,,Unknown,needs_research
+Dinawan,Construction,300.0,1200.0,2029.0,,Spark Renewables,3.0,,,Unknown,needs_research
+Mallee,Proposed,350.0,700.0,2026.0,,Spark Renewables,4.0,,,Unknown,needs_research
+Wattle Creek,Proposed,800.0,1600.0,2027.0,,Spark Renewables,4.0,,,Unknown,needs_research
+Mates Gully,Proposed,150.0,300.0,2027.0,,Spark Renewables,4.0,,,Unknown,needs_research
+Limondale,Announced,50.0,400.0,2025.0,,RWE,2.0,,,Unknown,needs_research
+Muchea ,Construction,150.0,615.0,2027.0,Unspecified,Neoen,3.0,,,Unknown,needs_research
+Fulham,Construction,80.0,100.0,2025.0,SMA,Octopus,3.0,,,Unknown,needs_research
+Derby Battery,Construction,100.0,100.0,2024.0,,Sungrow,3.0,,,Unknown,needs_research
+SEC Renewable Energy Hub,Construction,100.0,200.0,2027.0,Energy Vault.,SEC.,3.0,,,Unknown,needs_research
+Tomago,Construction,500.0,2000.0,2027.0,Fluence,AGL,3.0,,,Unknown,needs_research
+Elaine,Construction,315.0,1244.0,,Tesla,Akaysha Energy,3.0,,,Unknown,needs_research
+Blind Creek,Construction,243.0,486.0,2027.0,"Wartsila, SMA","Octopus Australia, CEFC",3.0,,,Unknown,needs_research
+Brinkworth,Proposed,300.0,1200.0,,,Akaysha Energy,4.0,,,Unknown,needs_research
+Mobilong,Proposed,200.0,800.0,,,Akaysha Energy,4.0,,,Unknown,needs_research
+Brendale,Operating,205.0,410.0,2025.0,Tesla Megapack,Akaysha Energy,1.0,,,Unknown,needs_research
+Marulan,Announced,150.0,600.0,,,Terrain Solar,2.0,,,Unknown,needs_research
+Templers,Operating,138.0,330.0,2025.0,Sungrow,Zen Energy,1.0,,,Unknown,needs_research
+Collie BESS,Operating,500.0,2000.0,2025.0,CATL,Synergy,1.0,,,Unknown,needs_research
+Blackstone,Announced,500.0,1000.0,2025.0,Lithium-ion,Octopus,2.0,,,Unknown,needs_research
+Smithfield,Operating,65.0,130.0,2025.0,,Iberdrola,1.0,,,Unknown,needs_research
+Summerfield,Construction,240.0,480.0,2027.0,Canadian Solar,CIP,3.0,,,Unknown,needs_research
+Mugga Lane,Construction,12.0,24.0,2024.0,Tesla Megapack,LGI,3.0,,,Unknown,needs_research
+Bennetts Creek,Construction,100.0,223.0,2027.0,Wartsila.,Flow Power,3.0,,,Unknown,needs_research
+Yanco Delta,Proposed,400.0,800.0,2027.0,,Origin Energy,4.0,,,Unknown,needs_research
+Koolunga,Announced,200.0,800.0,2028.0,,Equis,2.0,,,Unknown,needs_research
+Calala,Construction,250.0,500.0,2027.0,Tesla,Equis Developments,3.0,,,Unknown,needs_research
+Lower Wonga,Announced,200.0,800.0,2027.0,,Equis Developments,2.0,,,Unknown,needs_research
+Myrtle Creek ,Construction,275.0,2200.0,2026.0,LFP,Ark Energy,3.0,,,Unknown,needs_research
+Goulburn River,Construction,49.0,392.0,2026.0,,Lightsource Development,3.0,,,Unknown,needs_research
+Wurdong,Announced,400.0,1600.0,,,Akaysha Energy,2.0,,,Unknown,needs_research
+Hallett,Construction,50.0,245.0,2027.0,NHOA,EnergyAustralia,3.0,,,Unknown,needs_research
+Kwinana 2,Operating,200.0,900.0,2025.0,CATL,Synergy,1.0,,,Unknown,needs_research
+Bellevue Gold,Operating,15.0,33.0,2025.0,,Bellevue Gold,1.0,,,Unknown,needs_research
+Supernode,Construction,250.0,500.0,2025.0,Tesla Megapack,Quinbrook,3.0,,,Unknown,needs_research
+West Wyalong,Announced,50.0,90.0,2026.0,,Lightsource bp.,2.0,,,Unknown,needs_research
+Merredin BESS,Construction,,,,,,3.0,,,Unknown,needs_research
+Punchs Creek,Construction,400.0,600.0,2028.0,,EDPR,3.0,,,Unknown,needs_research
+Dedarang,Proposed,200.0,400.0,2027.0,,Mint Renewables,4.0,,,Unknown,needs_research
+Bendemeer,Announced,,,2028.0,,Athena Renewables,2.0,,,Unknown,needs_research
+Territory,Proposed,300.0,600.0,2028.0,,Neoen,4.0,,,Unknown,needs_research
+Moorabool,Proposed,300.0,600.0,2028.0,,Neoen,4.0,,,Unknown,needs_research
+Great Lakes,Proposed,280.0,560.0,2028.0,,Neoen,4.0,,,Unknown,needs_research
+Darling Downs,Announced,500.0,2000.0,2027.0,,Origin Energy,2.0,,,Unknown,needs_research
+Templers Creek,Proposed,200.0,800.0,,,Origin Energy,4.0,,,Unknown,needs_research
+Wellington Town,Proposed,50.0,400.0,2027.0,,RWE,4.0,,,Unknown,needs_research
+Kathleen Valley,Operating,17.0,19.0,2024.0,,Liontown Resources,1.0,,,Unknown,needs_research
+Clements Gap,Construction,60.0,130.0,2026.0,,Pacific Blue,3.0,,,Unknown,needs_research
+Quorn Park Hybrid,Construction,20.0,40.0,2026.0,,Enel Green Power Australia.,3.0,,,Unknown,needs_research
+Cobbora,Announced,400.0,1600.0,,,Pacific Partnerships.,2.0,,,Unknown,needs_research
+Hughes Road,Announced,200.0,800.0,,,Bay-Wa,2.0,,,Unknown,needs_research
+Wimmera Plains,Announced,100.0,400.0,,,Bay-Wa,2.0,,,Unknown,needs_research
+Gin Gin,Proposed,500.0,400.0,,,Iberdrola,4.0,,,Unknown,needs_research
+Kingswood,Construction,100.0,1080.0,,,Iberdrola,3.0,,,Unknown,needs_research
+Mortlake Energy Hub,Announced,300.0,600.0,2026.0,,BrightNight,2.0,,,Unknown,needs_research
+Tallawang,Announced,500.0,1000.0,,,Enel Green Power,2.0,,,Unknown,needs_research
+Waroona,Announced,80.0,320.0,,,Frontier Energy,2.0,,,Unknown,needs_research
+Limestone Coast,Construction,250.0,750.0,2026.0,Trina,Pacific Green.,3.0,,,Unknown,needs_research
+Springvale Energy Hub,Construction,115.0,230.0,2027.0,,Progress Power.,3.0,,,Unknown,needs_research
+Broadsound,Construction,180.0,360.0,2026.0,,Iberdrola.,3.0,,,Unknown,needs_research
+Kemerton,Announced,660.0,640.0,,,Trina Solar,2.0,,,Unknown,needs_research
+Portland Energy Park,Announced,,500.0,,,Pacific Green,2.0,,,Unknown,needs_research
+Pottinger Energy Park,Announced,400.0,600.0,,,Someva Renewables and AGL Energy.,2.0,,,Unknown,needs_research
+The Plains,Announced,400.0,600.0,,,Engie,2.0,,,Unknown,needs_research
+Goyder North,Construction,226.0,866.0,2029.0,,Neoen,3.0,,,Unknown,needs_research
+Tramway Road,Announced,300.0,1200.0,2026.0,,Eku Energy.,2.0,,,Unknown,needs_research
+Solar River,Construction,170.0,653.0,2026.0,,Zen Energy,3.0,,,Unknown,needs_research
+Conargo,Proposed,150.0,1200.0,2029.0,,Squadron Energy,4.0,,,Unknown,needs_research
+Maison Dieu,Announced,40.0,80.0,2027.0,,Terrain Solar,2.0,,,Unknown,needs_research
+Capricorn,Announced,300.0,200.0,,,Potentia Energy,2.0,,,Unknown,needs_research
+Barwon ,Construction,250.0,500.0,2027.0,,Elgin Energy,3.0,,,Unknown,needs_research
+Glanmire,Construction,52.0,104.0,2027.0,,Elgin Energy,3.0,,,Unknown,needs_research
+Barnawartha,Construction,64.0,148.0,2027.0,,Petronas,3.0,,,Unknown,needs_research
+Junction Rivers,Construction,250.0,500.0,2027.0,,Windlab,3.0,,,Unknown,needs_research
+Majors Creek ,Construction,150.0,600.0,2027.0,,Edify Energy,3.0,,,Unknown,needs_research
+Emeroo,Announced,200.0,900.0,2027.0,,Potentia Energy,2.0,,,Unknown,needs_research
+Clare,Proposed,100.0,200.0,,,Potentia Energy,4.0,,,Unknown,needs_research
+Samsung Romani,Announced,350.0,400.0,,Samsung,Samsung,2.0,,,Unknown,needs_research
+Cooma,Proposed,80.0,320.0,,,Acen Renewables,4.0,,,Unknown,needs_research
+Deargee,Announced,700.0,2800.0,,,Acen Renewables,2.0,,,Unknown,needs_research
+West Mokoan,Construction,160.0,560.0,2027.0,,Lightsource BP,3.0,,,Unknown,needs_research
+Ganymirra,Construction,150.0,600.0,2027.0,,Edify Energy,3.0,,,Unknown,needs_research
+Swallow Tail,Announced,375.0,1500.0,2027.0,,Ampyr Energy,2.0,,,Unknown,needs_research
+Wunghnu,Operating,76.0,,2024.0,,Lightsource bp,11.0,,,Unknown,needs_research
+Glenellen,Construction,,,2025.0,,GPG,13.0,,,Unknown,needs_research
+Horsham,Construction,118.0,,2025.0,,SEC,13.0,,,Unknown,needs_research
+Wellington North,Operating,112.0,,2024.0,,:Lightsource bp,11.0,,,Unknown,needs_research
+Derby,Construction,95.0,,2025.0,,Sungrow,13.0,,,Unknown,needs_research
+Quorn Park,Construction,80.0,,2026.0,,Potentia Energy,13.0,,,Unknown,needs_research
+Meadow Creek,Announced,250.0,1000.0,,Energy Vault,Meadow Creek Solar,2.0,,,Unknown,needs_research
+Cellars Hill,Announced,600.0,2400.0,,,Cellars Hill Wind Farm,2.0,,,Unknown,needs_research
+Bremer,Announced,850.0,400.0,,,Libra Energy,2.0,,,Unknown,needs_research
+St Ives,Construction,42.0,,2026.0,Goldwind,Goldfields,13.0,,,Unknown,needs_research
+Baranduda,Announced,400.0,1800.0,,Catl,Birdwood Energy,2.0,,,Unknown,needs_research
+Armidale East BESS,Construction,315.0,1440.0,,Not yet announced,FRV Australia,3.0,,,Unknown,needs_research
+Sunny Corner,Proposed,500.0,2000.0,,Not yet announced,"Mainstream, Someva",4.0,,,Unknown,needs_research
+Griffith,Construction,100.0,800.0,,Not yet announced,Eku Energy,3.0,,,Unknown,needs_research
+Stoney Creek ,Construction,125.0,1000.0,2027.0,Energy Vault,Enervest,3.0,,,Unknown,needs_research
+Phoenix,Construction,800.0,1200.0,2031.0,,Acen Renewables.,13.0,,,Unknown,needs_research
+Barn Hill,Announced,270.0,1090.0,2028.0,,AGL Energy.,2.0,,,Unknown,needs_research
+Bell Bay,Announced,100.0,400.0,2027.0,,Equis Energy.,2.0,,,Unknown,needs_research
+Bundey,Construction,300.0,1200.0,2029.0,,Genaspi Energy Group,3.0,,,Unknown,needs_research
+Bungaban,Announced,350.0,1400.0,2027.0,,Windland.,2.0,,,Unknown,needs_research
+Theodore,Announced,240.0,960.0,2029.0,,RWE,2.0,,,Unknown,needs_research
+Gara,Announced,400.0,1760.0,2026.0,,ACEnergy,2.0,,,Unknown,needs_research
+Denman,Announced,400.0,800.0,2028.0,,Metlen Group,2.0,,,Unknown,needs_research
+Maryvale,Construction,172.0,408.0,2026.0,Catl,Gentari,3.0,,,Unknown,needs_research
+Smoky Creek and Guthrie's Gap,Announced,600.0,400.0,2028.0,,Edify Energy,2.0,,,Unknown,needs_research
+Valley of the Winds,Announced,320.0,640.0,2026.0,,Acen Renewables,2.0,,,Unknown,needs_research
+Boddington,Construction,324.0,200.0,2027.0,,PGS,3.0,,,Unknown,needs_research
+Aurora,Announced,140.0,2800.0,2029.0,,"Vast Solar, 1414",2.0,,,Unknown,needs_research
+Bookham,Announced,250.0,1000.0,2027.0,Not specified,Squadron Energy,2.0,,,Unknown,needs_research
+Burroway,Announced,100.0,400.0,,Not specified,Edify Energy,2.0,,,Unknown,needs_research
+Tropicana ,Operating,13.0,4.0,2025.0,,"Ashanti, Pacific Energy.",1.0,,,Unknown,needs_research
+Peninsula,Announced,80.0,160.0,,Not specified,Edify Energy,2.0,,,Unknown,needs_research
+Pleystowe,Announced,200.0,800.0,,Not specified,Trina Solar,2.0,,,Unknown,needs_research
+Mccullys Gap,Proposed,300.0,1600.0,2028.0,Not specified,BW ESS,4.0,,,Unknown,needs_research
+Bannaby,Construction,233.0,2676.0,,Not specified,BW BESS,3.0,,,Unknown,needs_research
+Mannum,Construction,100.0,200.0,2025.0,,Epic Energy,3.0,,,Unknown,needs_research
+Blue Grass,Construction,148.0,296.0,2025.0,,X-Elio,3.0,,,Unknown,needs_research
+South Coree,Announced,80.0,320.0,,,Samsung,2.0,,,Unknown,needs_research
+Joel Joel,Announced,250.0,1000.0,2027.0,,ACEnergy,2.0,,,Unknown,needs_research
+Pottinger ,Construction,832.0,,,,Someva Renewables and AGL Energy.,13.0,,,Unknown,needs_research
+Eurimbula,Construction,666.0,1332.0,2027.0,SMA,Elements Green,3.0,,,Unknown,needs_research
+Reeves Plains Energy Hub,Construction,500.0,2000.0,2028.0,CATL,Alinta Energy,3.0,,,Unknown,needs_research
+Tarrone,Announced,200.0,400.0,2027.0,,GPG,2.0,,,Unknown,needs_research
+Tall Tree,Announced,200.0,800.0,2027.0,,Acciona,2.0,,,Unknown,needs_research
+Culcairn,Announced,350.0,904.0,2027.0,,Neoen,2.0,,,Unknown,needs_research
+Kiar,Announced,1000.0,4000.0,2027.0,,Bid Energy,2.0,,,Unknown,needs_research
+Canyonleigh,Announced,300.0,1200.0,2027.0,Not specified,X-Elio,2.0,,,Unknown,needs_research
+Nowingi,Announced,300.0,2400.0,2027.0,Not specified,Edify Energy,2.0,,,Unknown,needs_research
+Summerville,Announced,90.0,3600.0,2027.0,Not specified,OX2,2.0,,,Unknown,needs_research
+Sunshine State,Announced,128.0,256.0,2029.0,Not specified,OX2,2.0,,,Unknown,needs_research
+Bowmans Creek,Construction,250.0,2414.0,2028.0,,Ark Energy,3.0,,,Unknown,needs_research
+Teebar,Construction,400.0,1600.0,,,Atmos Renewables,3.0,,,Unknown,needs_research
+Heywood,Announced,300.0,1200.0,2027.0,,Atmos Renewables,2.0,,,Unknown,needs_research
+Mulwala,Construction,20.0,40.0,2026.0,,European Energy,3.0,,,Unknown,needs_research
+Forest Glen,Construction,25.0,25.0,2026.0,,X-Elio,3.0,,,Unknown,needs_research
+Port Latta,Construction,21.0,,2026.0,,Aquila Group,13.0,,,Unknown,needs_research
+Kerang,Announced,103.0,206.0,,,Banpu,2.0,-35.7333,143.9167,VIC,known_real
+Kerang Solar Hybrid,Announced,55.0,110.0,2027.0,,Ace Power,2.0,,,Unknown,needs_research
+Blanche,Announced,125.0,500.0,2027.0,,Potentia Energy,2.0,,,Unknown,needs_research
+Harrogate,Announced,270.0,1080.0,2028.0,,Potentia Energy,2.0,,,Unknown,needs_research
+Exmouth Power Project,Construction,10.0,49.0,2026.0,,Pacific Energy,3.0,,,Unknown,needs_research
+Belah,Announced,400.0,1600.0,2028.0,,LP Renewables and Eku Energy,2.0,,,Unknown,needs_research
+Jundee,Operating,12.0,12.0,2025.0,,Pacific Energy.,1.0,,,Unknown,needs_research
+Mt Weld,Construction,12.0,12.0,2025.0,,Pacific Energy.,3.0,,,Unknown,needs_research
+Middlebrook,Construction,320.0,813.0,2029.0,,TotalEnergies.,3.0,,,Unknown,needs_research
+Corop,Construction,290.0,704.0,2029.0,,BNRG Leeson.,3.0,,,Unknown,needs_research
+Merino,Construction,450.0,800.0,2029.0,,EDPR,3.0,,,Unknown,needs_research
+Gawara Baya,Construction,104.0,217.0,2029.0,,Windlab.,3.0,,,Unknown,needs_research
+Pelican Point,Construction,200.0,400.0,2027.0,Sungrow,Engie.,3.0,,,Unknown,needs_research
+Eliwana,Announced,120.0,120.0,,,Fortescue,2.0,,,Unknown,needs_research
+North Star Junction,Construction,50.0,250.0,,,Fortescue,3.0,,,Unknown,needs_research
+Tailem Bend 3,Construction,41.5,41.5,2027.0,Canadian Solar e-Storage,Vena Energy,3.0,,,Unknown,needs_research
+Kalgoorlie Regional Renewable Energy Project,Announced,130.0,300.0,2027.0,,Zenith Energy,2.0,,,Unknown,needs_research
+Tully,Announced,200.0,800.0,2028.0,,RWE,2.0,,,Unknown,needs_research
+Meering West,Announced,500.0,,2028.0,,Meering West-Virya Energy.,2.0,,,Unknown,needs_research
+Paterson,Announced,150.0,600.0,2027.0,,TagEnergy,2.0,,,Unknown,needs_research
+Strontian,Announced,333.0,364.0,2028.0,,Grupo Cobra,2.0,,,Unknown,needs_research
+Carmody's Hill,Construction,257.0,,2027.0,,Aula Energy,13.0,,,Unknown,needs_research
+Hazelwood East,Announced,500.0,,2028.0,Voyager Renewables,Voyager Renewables,2.0,,,Unknown,needs_research
+Ebor,Construction,100.0,870.0,2028.0,,"Bridge, Energy Vault",3.0,,,Unknown,needs_research
+Vales Point,Announced,400.0,800.0,2028.0,Samsung,Delta Energy,2.0,,,Unknown,needs_research
+Dunmore,Announced,150.0,300.0,2029.0,Lithium-ion,Octopus,2.0,,,Unknown,needs_research
+Hanworth,Announced,1200.0,4800.0,2029.0,Lithium-ion,Octopus,2.0,,,Unknown,needs_research

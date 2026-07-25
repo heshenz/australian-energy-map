@@ -1,0 +1,112 @@
+code,name,latitude,longitude,operator,status,state,featuretype,class,voltagekv,locality,source
+,Canberra Terminal,-35.2809,149.13,,Operational,Australian Capital Territory,Terminal,Terminal,,Canberra,Known
+,Liddell,-32.3712280079999,150.975044007,,Operational,New South Wales,Substation,Terminal,330,Muswellbrook,Geoscience Australia
+,Moree Solar,-29.5727628189999,149.860739678,,Operational,New South Wales,Substation,Terminal,132,Moree,Geoscience Australia
+,Newcastle Terminal,-32.9283,151.7817,,Operational,New South Wales,Terminal,Terminal,,Newcastle,Known
+,Sydney Terminal,-33.8688,151.2093,,Operational,New South Wales,Terminal,Terminal,,Sydney,Known
+,Tallawarra,-34.5222346959999,150.807159121,,Operational,New South Wales,Substation,Terminal,132,Yallah,Geoscience Australia
+,Upper Tumut,-35.910894083,148.386042591,,Operational,New South Wales,Substation,Terminal,330,Cabramurra,Geoscience Australia
+,Wollongong Terminal,-34.4249,150.8931,,Operational,New South Wales,Terminal,Terminal,,Wollongong,Known
+,Alice Springs Terminal,-23.698,133.8807,,Operational,Northern Territory,Terminal,Terminal,,Alice Springs,Known
+,Darwin Terminal,-12.4628,130.8417,,Operational,Northern Territory,Terminal,Terminal,,Darwin,Known
+,Bowen North,-20.0178178649999,148.167520648,,Operational,Queensland,Substation,Terminal,132,Bowen,Geoscience Australia
+,Brisbane Terminal,-27.4698,153.0251,,Operational,Queensland,Terminal,Terminal,,Brisbane,Known
+,Cairns Terminal,-16.9462411229999,145.755070207,,Operational,Queensland,Substation,Zone,132,Portsmith,Geoscience Australia
+,Gladstone,-23.849778586,151.216681575,,Operational,Queensland,Substation,Terminal,275,Callemondah,Geoscience Australia
+,Millmerran,-27.965235161,151.274319079,,Operational,Queensland,Substation,Terminal,330,Clontarf (Toowoomba),Geoscience Australia
+,Oakey,-27.4195918889999,151.679513829,,Operational,Queensland,Substation,Terminal,110,Oakey,Geoscience Australia
+,Swanbank A,-27.658245425,152.812013533,,Non-Operational,Queensland,Substation,Terminal,110,Swanbank,Geoscience Australia
+,Swanbank E,-27.6551516599999,152.81894569,,Operational,Queensland,Substation,Terminal,275,Swanbank,Geoscience Australia
+,Townsville Terminal,-19.259,146.8169,,Operational,Queensland,Terminal,Terminal,,Townsville,Known
+,Adelaide Terminal,-34.9285,138.6007,,Operational,South Australia,Terminal,Terminal,,Adelaide,Known
+,Penola West,-37.4570460899999,140.781714292,,Operational,South Australia,Substation,Terminal,132,Monbulla,Geoscience Australia
+,Port Augusta Terminal,-32.493,137.772,,Operational,South Australia,Terminal,Terminal,,Port Augusta,Known
+,Whyalla,-33.00991206,137.576689851,,Operational,South Australia,Substation,Terminal,132,Whyalla Barson,Geoscience Australia
+,Basslink Cable terminal,-41.0426690629999,146.869144085,,Operational,Tasmania,Substation,Zone,400,Low Head,Geoscience Australia
+,Hobart Terminal,-42.8821,147.3272,,Operational,Tasmania,Terminal,Terminal,,Hobart,Known
+,Launceston Terminal,-41.4332,147.1441,,Operational,Tasmania,Terminal,Terminal,,Launceston,Known
+,Meadowbank,-42.609519002,146.846334489,,Operational,Tasmania,Substation,Terminal,110,Meadowbank,Geoscience Australia
+,Tarraleah,-42.300375561,146.457790639,,Operational,Tasmania,Substation,Terminal,110,Tarraleah,Geoscience Australia
+,Tungatin,-42.2976774699999,146.457214611,,Operational,Tasmania,Substation,Terminal,110,Tarraleah,Geoscience Australia
+ARTS,Ararat,-37.838847,143.245636,AusNet,In operation,Victoria,Terminal,Terminal,,Ararat,AEMO Victoria
+ADTS,Axedale,-36.725225,144.54545,,In operation,Victoria,Terminal,Terminal,,Axedale,AEMO Victoria
+BATS,Ballarat,-37.885608,143.921856,Lumea,In operation,Victoria,Terminal,Terminal,,Ballarat,AEMO Victoria
+BETS,Bendigo,-37.037044,144.253589,AusNet,In operation,Victoria,Terminal,Terminal,,Bendigo,AEMO Victoria
+BBTS,Berrybank,-36.784025,143.45285,AusNet,In operation,Victoria,Terminal,Terminal,,Berrybank,AEMO Victoria
+BKTS,Bookaar,-38.1333,143.1,,Active,Victoria,Terminal,Terminal,,Bookaar,AEMO Victoria
+BLTS,Brooklyn,-37.772669,144.861786,AusNet,In operation,Victoria,Terminal,Terminal,,Brooklyn,AEMO Victoria
+BGTS,Bulgana,-37.825967,142.985036,AusNet,In operation,Victoria,Terminal,Terminal,,Bulgana,AEMO Victoria
+CPTS,Carwarp,-37.999733,142.234786,Ausnet,In operation,Victoria,Terminal,Terminal,,Carwarp,AEMO Victoria
+,Clover,-36.7857703559999,147.219451235,,Operational,Victoria,Substation,Terminal,220,Bogong,Geoscience Australia
+CBTS,Cranbourne,-34.499106,145.266433,AusNet,Proposed operational,Victoria,Terminal,Terminal,,Cranbourne,AEMO Victoria
+CRTS,Cressy,-37.120567,143.752064,AusNet,In operation,Victoria,Terminal,Terminal,,Cressy,AEMO Victoria
+CWTS,Crowlands,-37.4333,143.0833,,Unknown,Victoria,Terminal,Terminal,,Crowlands,AEMO Victoria
+DDTS,Dederang,-37.777564,146.990814,Lumea,In operation,Victoria,Terminal,Terminal,,Dederang,AEMO Victoria
+DPTS,Deer Park,-37.729953,144.735572,,In operation,Victoria,Terminal,Terminal,,Deer Park,AEMO Victoria
+ERTS,East Rowville,-37.825192,145.236342,AusNet,In operation,Victoria,Terminal,Terminal,,East Rowville,AEMO Victoria
+ELTS,Elaine,-37.223708,144.0,AusNet,In operation,Victoria,Terminal,Terminal,,Elaine,AEMO Victoria
+FBTS,Fishermans Bend,-36.426831,144.929431,AusNet,Proposed operational,Victoria,Terminal,Terminal,,Fishermans Bend,AEMO Victoria
+,Frankston Terminal,-38.16294196,145.16846103,,Operational,Victoria,Substation,Zone,66,Langwarrin,Geoscience Australia
+GNTS,Glenrowan,-38.082625,146.0,AusNet,In operation,Victoria,Terminal,Terminal,,Glenrowan,AEMO Victoria
+GWTS,Gnarwarre,-38.007833,144.0,AusNet,In operation,Victoria,Terminal,Terminal,,Gnarwarre,AEMO Victoria
+GPTS,Golden Plains,-38.082625,144.338497,AusNet,In operation,Victoria,Terminal,Terminal,,Golden Plains,AEMO Victoria
+GETS,Goorambat East,-36.493503,145.925653,AusNet,In operation,Victoria,Terminal,Terminal,,Goorambat East,AEMO Victoria
+HGTS,Haunted Gully,-36.722206,143.312614,AusNet,In operation,Victoria,Terminal,Terminal,,Haunted Gully,AEMO Victoria
+HWTS,Hazelwood,-38.180772,146.428342,AusNet,In operation,Victoria,Terminal,Terminal,,Hazelwood,AEMO Victoria
+HWPS,Hazelwood PS,-38.281172,146.392264,AusNet,In operation,Victoria,Terminal,Terminal,,Hazelwood PS,AEMO Victoria
+HYTS,Heywood,-38.276922,141.639092,AusNet,In operation,Victoria,Terminal,Terminal,,Heywood,AEMO Victoria
+HOTS,Horsham,-37.941128,142.247589,AusNet,In operation,Victoria,Terminal,Terminal,,Horsham,AEMO Victoria
+JLTS,Jeeralang,-38.3667,146.4167,,Unknown,Victoria,Terminal,Terminal,,Jeeralang,AEMO Victoria
+KGTS,Kerang,-35.030217,143.933994,Lumea,In operation,Victoria,Terminal,Terminal,,Kerang,AEMO Victoria
+KMTS,Kiamal,-35.73,142.293606,AusNet,In operation,Victoria,Terminal,Terminal,,Kiamal,AEMO Victoria
+KOTS,Koorangie,-37.738239,143.753333,AusNet,In operation,Victoria,Terminal,Terminal,,Koorangie,AEMO Victoria
+LYPS,Loy Yang PS,-37.877828,146.573861,AusNet,In operation,Victoria,Terminal,Terminal,,Loy Yang PS,AEMO Victoria
+MLTS,Moorabool,-38.062219,144.296808,AusNet,In operation,Victoria,Terminal,Terminal,,Moorabool,AEMO Victoria
+MOPS,Mortlake,-36.432683,142.670381,AusNet,In operation,Victoria,Terminal,Terminal,,Mortlake,AEMO Victoria
+MWTS,Morwell,-37.840536,146.420847,AusNet,In operation,Victoria,Terminal,Terminal,,Morwell,AEMO Victoria
+MBTS,Mount Beauty,-38.037,147.0,AusNet,In operation,Victoria,Terminal,Terminal,,Mount Beauty,AEMO Victoria
+MRTS,Murra Warra,-38.257164,142.319606,AusNet,In operation,Victoria,Terminal,Terminal,,Murra Warra,AEMO Victoria
+NPSD,Newport,-36.341389,144.894214,AusNet,Proposed operational,Victoria,Terminal,Terminal,,Newport,AEMO Victoria
+PLTS,Pine Lodge,-37.674203,145.570008,Lumea,Proposed operational,Victoria,Terminal,Terminal,,Pine Lodge,AEMO Victoria
+PRTS,Plumpton,-34.291842,144.734453,AusNet,In operation,Victoria,Terminal,Terminal,,Plumpton,AEMO Victoria
+POTS,Portland,-38.3458,141.6117,,Active,Victoria,Terminal,Terminal,,Portland,AEMO Victoria
+RCTS,Red Cliffs,-37.929281,142.239322,AusNet,In operation,Victoria,Terminal,Terminal,,Red Cliffs,AEMO Victoria
+ROTS,Rowville,-37.9333,145.2333,,Unknown,Victoria,Terminal,Terminal,,Rowville,AEMO Victoria
+SHTS,Shepparton,-37.644483,145.414578,AusNet,In operation,Victoria,Terminal,Terminal,,Shepparton,AEMO Victoria
+,Somerton,-37.6313563319999,144.952983348,,Operational,Victoria,Substation,Terminal,500,Somerton,Geoscience Australia
+SMTS,South Morang,-37.928183,145.0,AusNet,In operation,Victoria,Terminal,Terminal,,South Morang,AEMO Victoria
+SVTS,Springvale,-37.676164,145.0,AusNet,In operation,Victoria,Terminal,Terminal,,Springvale,AEMO Victoria
+SYTS,Sydenham,-38.267861,144.747214,AusNet,In operation,Victoria,Terminal,Terminal,,Sydenham,AEMO Victoria
+TRTS,Tarrone,-37.748069,142.181072,AusNet,In operation,Victoria,Terminal,Terminal,,Tarrone,AEMO Victoria
+TSTS,Templestowe,-37.6937,145.170536,AusNet,In operation,Victoria,Terminal,Terminal,,Templestowe,AEMO Victoria
+TGTS,Terang,-38.179169,142.932311,AusNet,In operation,Victoria,Terminal,Terminal,,Terang,AEMO Victoria
+TBTS,Tyabb,-38.232969,145.201553,AusNet,In operation,Victoria,Terminal,Terminal,,Tyabb,AEMO Victoria
+WBTS,Waubra,-34.784858,143.605914,AusNet,In operation,Victoria,Terminal,Terminal,,Waubra,AEMO Victoria
+WETS,Wemen,-37.800342,142.521461,AusNet,In operation,Victoria,Terminal,Terminal,,Wemen,AEMO Victoria
+WMTS,West Melbourne,-36.154814,144.934853,AusNet,In operation,Victoria,Terminal,Terminal,,West Melbourne,AEMO Victoria
+WOTS,Wodonga,-38.174139,146.950147,AusNet,In operation,Victoria,Terminal,Terminal,,Wodonga,AEMO Victoria
+,Bluewaters,-33.3318622049999,116.23383155,,Operational,Western Australia,Substation,Terminal,330,Palmer,Geoscience Australia
+,Cataby,-30.6516451809999,115.457653928,,Operational,Western Australia,Substation,Terminal,132,Cooljarloo,Geoscience Australia
+,Cockburn Terminal,-32.2003091519999,115.776074823,,Operational,Western Australia,Substation,Switchyard,330,Naval Base,Geoscience Australia
+,Collgar,-31.5420752869999,118.456602576,,Operational,Western Australia,Substation,Terminal,220,Norpa,Geoscience Australia
+,Collie,-33.340900715,116.261161243,,Operational,Western Australia,Substation,Terminal,330,Palmer,Geoscience Australia
+,East Perth Terminal,-31.945646606,115.87899148,,Operational,Western Australia,Substation,Terminal,132,East Perth,Geoscience Australia
+,Geraldton Terminal,-28.7786,114.6146,,Operational,Western Australia,Terminal,Terminal,,Geraldton,Known
+,Guildford,-31.902078111,116.003371239,,Operational,Western Australia,Substation,Terminal,330,Hazelmere,Geoscience Australia
+,Kwinana Power Partnership,-32.2231186609999,115.766310608,,Operational,Western Australia,Substation,Terminal,132,Kwinana Beach,Geoscience Australia
+,Landwehr,-32.89878629,115.817034082,,Operational,Western Australia,Substation,Terminal,330,Wagerup,Geoscience Australia
+,Merredin Terminal,-31.539639441,118.227438265,,Operational,Western Australia,Substation,Terminal,220,Merredin,Geoscience Australia
+,Mount Lawley,-31.916655404,115.867388267,,Operational,Western Australia,Substation,Terminal,132,Inglewood,Geoscience Australia
+,Mungarra,-28.890117502,115.118634973,,Operational,Western Australia,Substation,Terminal,132,West Casuarinas,Geoscience Australia
+,Neerabup,-31.681789158,115.821965624,,Operational,Western Australia,Substation,Terminal,132,Pinjar,Geoscience Australia
+,Northern,-31.8511804579999,115.892350712,,Operational,Western Australia,Substation,Terminal,330,Malaga,Geoscience Australia
+,Oakley,-32.6470344969999,115.896123666,,Operational,Western Australia,Substation,Terminal,330,Fairbridge,Geoscience Australia
+,Perth Terminal,-31.9505,115.8605,,Operational,Western Australia,Terminal,Terminal,,Perth,Known
+,Pinjar,-31.5576615209999,115.822390195,,Operational,Western Australia,Substation,Terminal,330,Pinjar,Geoscience Australia
+,Shotts,-33.3178645899999,116.275894248,,Operational,Western Australia,Substation,Terminal,330,Palmer,Geoscience Australia
+,South Fremantle,-32.092071658,115.758723029,,Operational,Western Australia,Substation,Terminal,132,North Coogee,Geoscience Australia
+,Three Springs,-29.519223607,115.796186428,,Operational,Western Australia,Substation,Terminal,330,Womarden,Geoscience Australia
+,Wagerup,-32.916238134,115.922078907,,Operational,Western Australia,Substation,Terminal,132,Wagerup,Geoscience Australia
+,Wells Terminal,-32.7172977719999,116.316536748,,Operational,Western Australia,Substation,Terminal,330,Mount Wells,Geoscience Australia
+,West Kalgoorlie,-30.7813321199999,121.42400078,,Operational,Western Australia,Substation,Terminal,220,Feysville,Geoscience Australia
+,Western Terminal,-31.9565995689999,115.790298216,,Operational,Western Australia,Substation,Terminal,132,Mount Claremont,Geoscience Australia

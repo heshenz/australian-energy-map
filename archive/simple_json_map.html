@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Australian Battery Storage - Simple JSON Map</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        #map {
+            width: 100%;
+            height: 100vh;
+        }
+        #info {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            max-width: 300px;
+        }
+        #loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 1001;
+        }
+        .legend {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .legend-item {
+            margin: 5px 0;
+            display: flex;
+            align-items: center;
+        }
+        .legend-color {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            margin-right: 8px;
+            display: inline-block;
+        }
+        .terminal-icon {
+            color: red;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div id="loading">
+        <h3>Loading map data...</h3>
+        <p id="status">Initializing...</p>
+    </div>
+    
+    <div id="map"></div>
+    
+    <div id="info" style="display: none;">
+        <h3>Australian Battery Storage</h3>
+        <p><strong>Battery Projects:</strong> <span id="battery-count">0</span></p>
+        <p><strong>Terminal Stations:</strong> <span id="terminal-count">0</span></p>
+        <p><small>Click markers for details</small></p>
+    </div>
+    
+    <div class="legend" style="display: none;">
+        <h4>Legend</h4>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: #4CAF50;"></div>
+            <span>Operating Battery</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: #FF9800;"></div>
+            <span>Construction Battery</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: #2196F3;"></div>
+            <span>Announced Battery</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: #9C27B0;"></div>
+            <span>Proposed Battery</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: #9E9E9E;"></div>
+            <span>Unknown Status</span>
+        </div>
+        <div class="legend-item">
+            <span class="terminal-icon">⚡</span>
+            <span>Terminal Station</span>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let map;
+        let batteryMarkers = [];
+        let terminalMarkers = [];
+        
+        // Status colors
+        const statusColors = {
+            'Operating': '#4CAF50',
+            'Construction': '#FF9800',
+            'Announced': '#2196F3',
+            'Proposed': '#9C27B0',
+            'Unknown': '#9E9E9E'
+        };
+        
+        // Update loading status
+        function updateStatus(message) {
+            document.getElementById('status').textContent = message;
+            console.log(message);
+        }
+        
+        // Load JSON data
+        async function loadJSON(url) {
+            try {
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return await response.json();
+            } catch (error) {
+                console.error(`Error loading ${url}:`, error);
+                throw error;
+            }
+        }
+        
+        // Initialize map
+        function initMap() {
+            updateStatus("Creating map...");
+            
+            // Create map centered on Australia
+            map = L.map('map').setView([-25, 135], 4);
+            
+            // Add tile layer
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors',
+                maxZoom: 18
+            }).addTo(map);
+            
+            updateStatus("Map created");
+        }
+        
+        // Add battery projects to map
+        function addBatteryProjects(data) {
+            updateStatus(`Adding ${data.projects.length} battery projects...`);
+            
+            let added = 0;
+            data.projects.forEach(project => {
+                if (project.has_coordinates && project.latitude && project.longitude) {
+                    // Create circle marker
+                    const marker = L.circleMarker([project.latitude, project.longitude], {
+                        radius: 6,
+                        color: project.color,
+                        fillColor: project.color,
+                        fillOpacity: 0.7,
+                        weight: 1
+                    }).addTo(map);
+                    
+                    // Create popup content
+                    const popupContent = `
+                        <div style="max-width: 300px;">
+                            <h4 style="margin: 0 0 10px 0;">${project.title}</h4>
+                            <p style="margin: 5px 0;"><strong>Status:</strong> ${project.status}</p>
+                            ${project.size_mw ? `<p style="margin: 5px 0;"><strong>Size:</strong> ${project.size_mw} MW${project.size_mwh ? ` / ${project.size_mwh} MWh` : ''}</p>` : ''}
+                            <p style="margin: 5px 0;"><strong>State:</strong> ${project.state}</p>
+                            <p style="margin: 5px 0;"><strong>Source:</strong> ${project.location_source}</p>
+                        </div>
+                    `;
+                    
+                    marker.bindPopup(popupContent);
+                    batteryMarkers.push(marker);
+                    added++;
+                }
+            });
+            
+            updateStatus(`Added ${added} battery projects`);
+            return added;
+        }
+        
+        // Add terminal stations to map
+        function addTerminalStations(data) {
+            updateStatus(`Adding ${data.stations.length} terminal stations...`);
+            
+            let added = 0;
+            data.stations.forEach(station => {
+                if (station.has_coordinates && station.latitude && station.longitude) {
+                    // Create marker with custom icon
+                    const icon = L.divIcon({
+                        html: '⚡',
+                        iconSize: [20, 20],
+                        className: 'terminal-icon'
+                    });
+                    
+                    const marker = L.marker([station.latitude, station.longitude], {
+                        icon: icon
+                    }).addTo(map);
+                    
+                    // Create popup content
+                    const popupContent = `
+                        <div style="max-width: 300px;">
+                            <h4 style="margin: 0 0 10px 0;">${station.name}</h4>
+                            <p style="margin: 5px 0;"><strong>State:</strong> ${station.state}</p>
+                            <p style="margin: 5px 0;"><strong>Voltage:</strong> ${station.voltagekv}</p>
+                            <p style="margin: 5px 0;"><strong>Status:</strong> ${station.operationalstatus}</p>
+                        </div>
+                    `;
+                    
+                    marker.bindPopup(popupContent);
+                    terminalMarkers.push(marker);
+                    added++;
+                }
+            });
+            
+            updateStatus(`Added ${added} terminal stations`);
+            return added;
+        }
+        
+        // Update UI with counts
+        function updateUI(batteryCount, terminalCount, batteryData) {
+            document.getElementById('battery-count').textContent = batteryCount;
+            document.getElementById('terminal-count').textContent = terminalCount;
+            
+            // Show info and legend
+            document.getElementById('info').style.display = 'block';
+            document.querySelector('.legend').style.display = 'block';
+            
+            // Hide loading
+            document.getElementById('loading').style.display = 'none';
+            
+            updateStatus(`Map ready! ${batteryCount} batteries, ${terminalCount} terminals`);
+        }
+        
+        // Main initialization
+        async function initialize() {
+            try {
+                updateStatus("Starting initialization...");
+                
+                // Initialize map
+                initMap();
+                
+                // Load battery data
+                updateStatus("Loading battery data...");
+                const batteryData = await loadJSON('battery_projects_data.json');
+                
+                // Load terminal data
+                updateStatus("Loading terminal data...");
+                const terminalData = await loadJSON('terminal_stations_data.json');
+                
+                // Add data to map
+                const batteryCount = addBatteryProjects(batteryData);
+                const terminalCount = addTerminalStations(terminalData);
+                
+                // Update UI
+                updateUI(batteryCount, terminalCount, batteryData);
+                
+                // Fit bounds to show all markers
+                if (batteryMarkers.length > 0 || terminalMarkers.length > 0) {
+                    const group = new L.featureGroup([...batteryMarkers, ...terminalMarkers]);
+                    map.fitBounds(group.getBounds().pad(0.1));
+                }
+                
+            } catch (error) {
+                updateStatus(`Error: ${error.message}`);
+                console.error("Initialization error:", error);
+                
+                // Show error message
+                document.getElementById('loading').innerHTML = `
+                    <h3>Error Loading Map</h3>
+                    <p>${error.message}</p>
+                    <p>Please check if JSON files exist in the same directory.</p>
+                    <p>Files needed:</p>
+                    <ul>
+                        <li>battery_projects_data.json</li>
+                        <li>terminal_stations_data.json</li>
+                    </ul>
+                `;
+            }
+        }
+        
+        // Start when page loads
+        document.addEventListener('DOMContentLoaded', initialize);
+    </script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Australian Battery Storage Map</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        body { margin: 0; padding: 0; }
+        #map { width: 100%; height: 100vh; }
+        #info {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <div id="info">
+        <h3>Australian Battery Storage</h3>
+        <p>Loading data...</p>
+    </div>
+
+    <script>
+        // Initialize map
+        const map = L.map('map').setView([-25, 135], 4);
+        
+        // Add tile layer
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+        
+        // Status colors
+        const statusColors = {
+            'Operating': '#4CAF50',
+            'Construction': '#FF9800',
+            'Announced': '#2196F3',
+            'Proposed': '#9C27B0',
+            'Unknown': '#9E9E9E'
+        };
+        
+        // Load and display data
+        async function loadData() {
+            const infoDiv = document.getElementById('info');
+            
+            try {
+                // Load battery data
+                infoDiv.innerHTML = '<h3>Australian Battery Storage</h3><p>Loading battery data...</p>';
+                const batteryResponse = await fetch('battery_projects_data.json');
+                const batteryData = await batteryResponse.json();
+                
+                // Load terminal data
+                infoDiv.innerHTML = '<h3>Australian Battery Storage</h3><p>Loading terminal data...</p>';
+                const terminalResponse = await fetch('terminal_stations_data.json');
+                const terminalData = await terminalResponse.json();
+                
+                // Add battery markers
+                let batteryCount = 0;
+                batteryData.projects.forEach(project => {
+                    const marker = L.circleMarker([project.latitude, project.longitude], {
+                        radius: 6,
+                        color: project.color,
+                        fillColor: project.color,
+                        fillOpacity: 0.7,
+                        weight: 1
+                    }).addTo(map);
+                    
+                    const popupContent = `
+                        <div style="max-width: 300px;">
+                            <h4 style="margin: 0 0 10px 0;">${project.title}</h4>
+                            <p style="margin: 5px 0;"><strong>Status:</strong> ${project.status}</p>
+                            ${project.size_mw ? `<p style="margin: 5px 0;"><strong>Size:</strong> ${project.size_mw} MW${project.size_mwh ? ` / ${project.size_mwh} MWh` : ''}</p>` : ''}
+                            <p style="margin: 5px 0;"><strong>State:</strong> ${project.state}</p>
+                        </div>
+                    `;
+                    
+                    marker.bindPopup(popupContent);
+                    batteryCount++;
+                });
+                
+                // Add terminal markers
+                let terminalCount = 0;
+                terminalData.stations.forEach(station => {
+                    const icon = L.divIcon({
+                        html: '⚡',
+                        iconSize: [20, 20],
+                        className: 'terminal-icon'
+                    });
+                    
+                    const marker = L.marker([station.latitude, station.longitude], {
+                        icon: icon
+                    }).addTo(map);
+                    
+                    const popupContent = `
+                        <div style="max-width: 300px;">
+                            <h4 style="margin: 0 0 10px 0;">${station.name}</h4>
+                            <p style="margin: 5px 0;"><strong>State:</strong> ${station.state}</p>
+                            <p style="margin: 5px 0;"><strong>Voltage:</strong> ${station.voltagekv}</p>
+                        </div>
+                    `;
+                    
+                    marker.bindPopup(popupContent);
+                    terminalCount++;
+                });
+                
+                // Update info
+                infoDiv.innerHTML = `
+                    <h3>Australian Battery Storage</h3>
+                    <p><strong>Battery Projects:</strong> ${batteryCount}</p>
+                    <p><strong>Terminal Stations:</strong> ${terminalCount}</p>
+                    <p><small>Click markers for details</small></p>
+                `;
+                
+                console.log(`Loaded ${batteryCount} battery projects and ${terminalCount} terminal stations`);
+                
+            } catch (error) {
+                console.error('Error loading data:', error);
+                infoDiv.innerHTML = `
+                    <h3>Error Loading Map</h3>
+                    <p>${error.message}</p>
+                    <p>Please make sure JSON files exist in the same directory.</p>
+                    <p>Run: python create_json_directly.py</p>
+                `;
+            }
+        }
+        
+        // Start loading data
+        loadData();
+    </script>
+</body>
+</html>

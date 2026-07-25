@@ -1,0 +1,26 @@
+{
+  "generated": "2026-04-07T16:50:00.613219",
+  "battery_projects": {
+    "total_in_csv": 278,
+    "with_coordinates": 278,
+    "by_status": {
+      "Announced": 85,
+      "Construction": 83,
+      "Operating": 65,
+      "Proposed": 43,
+      "Unknown": 2
+    }
+  },
+  "terminal_stations": {
+    "total_in_csv": 46,
+    "with_coordinates": 46,
+    "by_state": {
+      "Western Australia": 23,
+      "Queensland": 8,
+      "Victoria": 5,
+      "Tasmania": 4,
+      "New South Wales": 4,
+      "South Australia": 2
+    }
+  }
+}

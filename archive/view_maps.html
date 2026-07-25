@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Australia Battery & Terminal Maps</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+        }
+        .map-container {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 5px;
+        }
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+            border: 1px solid #333;
+            border-radius: 3px;
+        }
+        .stats {
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid #3498db;
+        }
+        .stats h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        .key-findings {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid #ffc107;
+        }
+        .key-findings h3 {
+            margin-top: 0;
+            color: #856404;
+        }
+        ul {
+            line-height: 1.6;
+        }
+        .note {
+            font-style: italic;
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Australia Battery Storage & Terminal Station Maps</h1>
+        
+        <div class="stats">
+            <h3>📊 Data Summary</h3>
+            <p><strong>Battery Projects:</strong> 623 projects with coordinates</p>
+            <p><strong>Terminal Stations:</strong> 46 terminals across Australia</p>
+            <p><strong>Visualization Created:</strong> April 7, 2026</p>
+        </div>
+        
+        <div class="key-findings">
+            <h3>🔍 Key Findings from the Maps</h3>
+            <ul>
+                <li>Battery projects are concentrated in southern and eastern Australia</li>
+                <li>Terminal stations are distributed across all states, with higher density in WA</li>
+                <li>Major terminals (330kV+) are labeled for easy identification</li>
+                <li>Operating batteries (green) are visible across multiple states</li>
+                <li>Many battery projects under construction (orange) or announced (blue)</li>
+            </ul>
+        </div>
+        
+        <h2>1. Main Australia Map</h2>
+        <div class="map-container">
+            <img src="australia_battery_terminals_map.png" alt="Australia Battery and Terminal Map">
+            <p class="note">Main map showing all battery projects and terminal stations across Australia</p>
+        </div>
+        
+        <div class="legend">
+            <h3 style="width: 100%; text-align: center; margin-bottom: 10px;">Map Legend</h3>
+            
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: green;"></div>
+                <span>Battery: Operating</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: orange;"></div>
+                <span>Battery: Construction</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: blue;"></div>
+                <span>Battery: Announced</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: purple;"></div>
+                <span>Battery: Proposed</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: red;"></div>
+                <span>Terminal: 132 kV</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: darkred;"></div>
+                <span>Terminal: 330 kV</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: brown;"></div>
+                <span>Terminal: 220 kV</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: lightcoral;"></div>
+                <span>Terminal: 110 kV</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: black; color: white; text-align: center; line-height: 20px;">△</div>
+                <span>Terminal Station Marker</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: black; color: white; text-align: center; line-height: 20px;">●</div>
+                <span>Battery Project Marker</span>
+            </div>
+        </div>
+        
+        <h2>2. State-by-State Detailed Maps</h2>
+        <div class="map-container">
+            <img src="state_inset_maps.png" alt="State Inset Maps">
+            <p class="note">Detailed maps showing battery projects and terminal stations by state</p>
+        </div>
+        
+        <div class="stats">
+            <h3>🗺️ State Distribution</h3>
+            <p>The state maps show:</p>
+            <ul>
+                <li><strong>Western Australia:</strong> High terminal density, scattered battery projects</li>
+                <li><strong>South Australia:</strong> Battery cluster around Adelaide region</li>
+                <li><strong>Victoria:</strong> Concentrated around Melbourne and major transmission lines</li>
+                <li><strong>New South Wales:</strong> Distributed across the state with major terminals</li>
+                <li><strong>Queensland:</strong> Terminals along the coast, batteries in development</li>
+                <li><strong>Tasmania:</strong> Limited but strategic terminal locations</li>
+            </ul>
+        </div>
+        
+        <div class="key-findings">
+            <h3>📋 How to Use These Maps</h3>
+            <ul>
+                <li><strong>For Investment Analysis:</strong> Identify regions with terminal infrastructure but few batteries</li>
+                <li><strong>For Grid Planning:</strong> See where battery projects are clustering relative to terminals</li>
+                <li><strong>For Project Development:</strong> Find optimal locations near existing transmission infrastructure</li>
+                <li><strong>For Policy Making:</strong> Identify gaps in infrastructure coverage across states</li>
+            </ul>
+        </div>
+        
+        <div class="note">
+            <p><strong>Note:</strong> These maps were generated from the following data sources:</p>
+            <ul>
+                <li>Battery Projects: australia_battery_storage_complete.csv (623 projects with coordinates)</li>
+                <li>Terminal Stations: all_australian_terminals.csv (46 national terminals)</li>
+                <li>Coordinates are in decimal degrees (longitude, latitude)</li>
+                <li>Major terminals (330kV and above) are labeled by name</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

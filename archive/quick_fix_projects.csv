@@ -1,0 +1,7 @@
+index,title,current_state,found_location,suggested_latitude,suggested_longitude,suggested_state,use_suggestion,notes
+40,Tamworth,Unknown,Tamworth,-31.0906,150.9292,NSW,YES,Project name contains 'Tamworth'
+56,Katherine,Unknown,Katherine,-14.4667,132.2667,NT,YES,Project name contains 'Katherine'
+75,Armidale,Unknown,Armidale,-30.5142,151.6644,NSW,YES,Project name contains 'Armidale'
+76,Lismore,Unknown,Lismore,-28.8139,153.2778,NSW,YES,Project name contains 'Lismore'
+141,Goulburn River,Unknown,Goulburn,-34.7544,149.7206,NSW,YES,Project name contains 'Goulburn'
+206,Armidale East BESS,Unknown,Armidale,-30.5142,151.6644,NSW,YES,Project name contains 'Armidale'
